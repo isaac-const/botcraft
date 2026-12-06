@@ -27,7 +27,9 @@ class Servico : Service() {
             Preparo.copiar(this, base)
             val status = File(filesDir, "status.log")
             Thread {
-                Node.start(arrayOf("node", File(base, "main.js").path, File(filesDir, "auth").path, status.path))
+                val work = File(filesDir, "work").also { it.mkdirs() }
+                Figurinhas(work).start()
+                Node.start(arrayOf("node", File(base, "main.js").path, File(filesDir, "auth").path, status.path, work.path))
                 node = false
             }.apply { name = "node"; start() }
         }

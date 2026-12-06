@@ -61,7 +61,7 @@ private fun Raiz(l: Loja) {
     val ir: (String) -> Unit = { t -> tela = t; if (t != "ajustes") sub = null }
     BackHandler(enabled = tela == "ajustes" || tela == "conectar") { if (tela == "ajustes" && sub != null) sub = null else tela = if (tela == "conectar" && !ciente) "boas" else "home" }
 
-    if (tela == "boas") { TelaBoas(ciente, { if (it) l.ciente() }, { tela = if (conectado) "home" else "conectar" }); return }
+    if (tela == "boas") { Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) { TelaBoas(ciente, { if (it) l.ciente() }, { tela = if (conectado) "home" else "conectar" }) }; return }
     val atencao = (if (conectado && estado != EstadoBot.CONECTADO && estado != EstadoBot.DESCONECTADO) 1 else 0) + (if (!bateriaOk) 1 else 0)
     val titulo = when (tela) { "conectar" -> t("con.titulo"); "ajustes" -> if (sub == null) t("aj.titulo") else t(when (sub) { "bot" -> "aj.s.bot"; "dados" -> "aj.s.dados"; "app" -> "aj.pers"; "ajuda" -> "aj.s.ajuda"; "sobre" -> "aj.s.sobre"; else -> "aj.s.risco" }); else -> t("app.nome") }
     val voltar = tela == "conectar" || tela == "ajustes"

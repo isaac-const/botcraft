@@ -23,7 +23,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
 (async () => {
   const B = await import('@whiskeysockets/baileys');
   const pino = require('pino');
-  let auth, sock = null, tentativas = 0, abrindo = false, pedidoCodigo = null, abertoEm = 0, pedindo = false, prontoParaCodigo = false;
+  let auth, sock = null, tentativas = 0, abrindo = false, pedidoCodigo = null, abertoEm = 0, pedindo = false, prontoParaCodigo = false, reabrir = false;
   const carregarAuth = async () => { auth = await B.useMultiFileAuthState(authDir); est.registrado = !!auth.state.creds.registered; };
   await carregarAuth(); salvar();
   const grupos = new Map(), contagem = new Map();
@@ -84,7 +84,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   function abrir() {
     if (sock || abrindo) return; abrindo = true; abertoEm = Date.now();
     const s = B.makeWASocket({ auth: auth.state, logger: pino({ level: 'silent' }), printQRInTerminal: false, browser: B.Browsers.ubuntu('Chrome') });
-    sock = s; abrindo = false; prontoParaCodigo = false;
+    sock = s; abrindo = false; prontoParaCodigo = false; reabrir = false;
     s.ev.on('creds.update', async () => { await auth.saveCreds(); est.registrado = !!auth.state.creds.registered; salvar(); });
     s.ev.on('messages.upsert', aoReceber);
     s.ev.on('connection.update', async (u) => {
@@ -94,16 +94,16 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
       if (u.connection === 'open') { tentativas = 0; pedidoCodigo = null; poe({ estado: 'conectado', codigo: null, erro: null, registrado: true, numero: '+' + (s.user?.id || '').split(':')[0].split('@')[0].replace(/\d(?=\d{4})/g, '•') }); log('conectado'); }
       if (u.connection === 'close') {
         sock = null; const c = u.lastDisconnect?.error?.output?.statusCode; log('fechou ' + c);
-        if (c === B.DisconnectReason.loggedOut) { await limparSessao(); poe({ estado: 'expirada', codigo: null, numero: null }); return; }
+        if (c === B.DisconnectReason.loggedOut) { const estava = est.registrado; await limparSessao(); pedidoCodigo = null; poe(estava ? { estado: 'expirada', codigo: null, numero: null } : { estado: 'desconectado', codigo: null, erro: 'codigo' }); return; }
         if (c === 405 || c === B.DisconnectReason.forbidden) { poe({ estado: 'recusada' }); return; }
         if (c !== B.DisconnectReason.restartRequired && !cfg.ligado && !pedidoCodigo) { poe({ estado: 'desconectado' }); return; }
-        poe({ estado: 'reconectando' });
+        reabrir = true; poe({ estado: 'reconectando' });
         await sleep(c === B.DisconnectReason.restartRequired ? 500 : 3000 + 3000 * Math.min(tentativas++, 6)); abrirSeDeve();
       }
     });
   }
   const fechar = () => { const s = sock; sock = null; try { s?.end(undefined); } catch {} };
-  const abrirSeDeve = () => { if (!sock && (cfg.ligado || pedidoCodigo) && est.estado !== 'expirada' && est.estado !== 'recusada') abrir(); };
+  const abrirSeDeve = () => { if (!sock && (cfg.ligado || pedidoCodigo || reabrir) && est.estado !== 'expirada' && est.estado !== 'recusada') abrir(); };
   async function limparSessao() { try { fs.rmSync(authDir, { recursive: true, force: true }); } catch {} await carregarAuth(); poe({ registrado: false }); }
 
   // Laço de 1 segundo: lê pedidos do Kotlin.

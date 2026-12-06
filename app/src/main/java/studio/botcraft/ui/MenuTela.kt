@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import studio.botcraft.Loja
 import studio.botcraft.dados.*
@@ -35,37 +36,50 @@ fun TelaMenu(l: Loja) {
     val secoes by l.secoes.collectAsState(); val pacotes by l.pacotes.collectAsState(); val prefixo by l.prefixo.collectAsState(); val aberturaS by l.abertura.collectAsState()
     val abertura = aberturaS ?: t("menu.padrao")
     var ampla by rememberSaveable { mutableStateOf(false) }
+    var editando by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { l.visitou("menu") }
     fun nome(s: Secao) = s.nome.ifBlank { tx(ctx, "pk.${s.id}") }
+    val aliasMenu = pacotes.flatMap { it.cmds }.first { it.k == "menu" }.aliases.first()
 
-    Column(Modifier.fillMaxSize().verticalScrollCol().padding(horizontal = 18.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // prévia do que o grupo vai ver
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(t("menu.previa"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-            TextButton({ ampla = !ampla }) { Icon(if (ampla) Icons.Rounded.UnfoldLess else Icons.Rounded.UnfoldMore, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(t(if (ampla) "menu.reduzir" else "menu.ampliar")) }
-        }
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 6.dp, topEnd = 22.dp, bottomEnd = 22.dp, bottomStart = 22.dp)).background(e.chatBg).padding(14.dp)
-            .animateContentSize().heightIn(max = if (ampla) 460.dp else 190.dp).verticalScrollCol(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(abertura, style = MaterialTheme.typography.bodyMedium)
-            secoes.filter { it.vis }.forEach { s ->
-                val cs = pacotes.first { it.id == s.id }.cmds.filter { it.on }
-                if (cs.isNotEmpty()) {
-                    Text(nome(s), style = MaterialTheme.typography.labelLarge, color = m.primary)
-                    Text(cs.joinToString("  ") { prefixo + it.aliases.first() }, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
+    Column(Modifier.fillMaxSize()) {
+        // Prévia fixa no topo: o que o grupo vai ver.
+        Column(Modifier.background(m.background).padding(horizontal = 18.dp).padding(bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(t("menu.previa"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = m.onSurfaceVariant)
+                FilledTonalButton({ ampla = !ampla }, shape = RoundedCornerShape(24.dp), contentPadding = PaddingValues(horizontal = 16.dp)) { Text(t(if (ampla) "menu.reduzir" else "menu.ampliar"), style = MaterialTheme.typography.labelMedium) }
+            }
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(e.chatBg).animateContentSize().heightIn(max = if (ampla) 440.dp else 200.dp).verticalScrollCol().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(prefixo + aliasMenu, Modifier.align(Alignment.End).clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomStart = 22.dp, bottomEnd = 6.dp)).background(m.primary).padding(horizontal = 14.dp, vertical = 8.dp),
+                    style = MaterialTheme.typography.bodyMedium, color = m.onPrimary)
+                Column(Modifier.fillMaxWidth(0.92f).clip(RoundedCornerShape(topStart = 6.dp, topEnd = 22.dp, bottomStart = 22.dp, bottomEnd = 22.dp)).background(m.surface).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(abertura, style = MaterialTheme.typography.bodyMedium)
+                    secoes.filter { it.vis }.forEach { s ->
+                        val cs = pacotes.first { it.id == s.id }.cmds.filter { it.on }
+                        if (cs.isNotEmpty()) {
+                            Text(nome(s).uppercase(), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, color = m.primary, letterSpacing = 0.8.sp)
+                            cs.forEach { c -> Text(prefixo + c.aliases.first(), Modifier.fillMaxWidth().heightIn(min = 32.dp).clickable { editando = c.k }.wrapContentHeight(Alignment.CenterVertically),
+                                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)) }
+                        }
+                    }
+                    Text(t("menu.chamar"), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
                 }
             }
-            Text(t("menu.chamar"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
+            Text(t("menu.toque"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
         }
-
-        OutlinedTextField(prefixo, { if (it.length <= 2) l.prefixo(it.ifBlank { "!" }) }, Modifier.fillMaxWidth(), label = { Text(t("menu.prefixo")) }, singleLine = true, shape = RoundedCornerShape(22.dp))
-        OutlinedTextField(aberturaS ?: "", { l.abertura(it.ifBlank { null }) }, Modifier.fillMaxWidth(), label = { Text(t("menu.abertura")) }, placeholder = { Text(t("menu.padrao")) }, minLines = 2, shape = RoundedCornerShape(22.dp))
-
-        Secao(t("menu.secoes"))
-        Text(t("menu.arrastar"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
-        ListaArrastavel(secoes, { l.secoes(it) }, ::nome)
-        TextButton({ l.restaurarMenu() }) { Icon(Icons.Rounded.RestartAlt, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(t("menu.restaurar")) }
-        Spacer(Modifier.height(8.dp))
+        Column(Modifier.weight(1f).verticalScrollCol().padding(horizontal = 18.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(t("menu.prefixo"), style = MaterialTheme.typography.titleSmall)
+                Segmentado(listOf("!", ".", "/").map { it to it }, prefixo, { l.prefixo(it) }, t("menu.prefixo"))
+            }
+            OutlinedTextField(aberturaS ?: abertura, { l.abertura(it.ifBlank { null }) }, Modifier.fillMaxWidth(), label = { Text(t("menu.abertura")) }, minLines = 2, shape = RoundedCornerShape(22.dp))
+            Text(t("menu.secoes"), style = MaterialTheme.typography.titleSmall)
+            Text(t("menu.arrastar"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
+            ListaArrastavel(secoes, { l.secoes(it) }, ::nome)
+            TextButton({ l.restaurarMenu() }) { Icon(Icons.Rounded.RestartAlt, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(t("menu.restaurar")) }
+            Spacer(Modifier.height(8.dp))
+        }
     }
+    editando?.let { k -> pacotes.flatMap { it.cmds }.firstOrNull { it.k == k }?.let { FolhaComando(it, prefixo, l) { editando = null } } }
 }
 
 @Composable
@@ -103,9 +117,11 @@ private fun ListaArrastavel(itens: List<Secao>, aoMudar: (List<Secao>) -> Unit, 
                         onDragEnd = { mover(i, alvo.coerceAtLeast(0)); arrastando = -1; deslocamento = 0f },
                         onDragCancel = { arrastando = -1; deslocamento = 0f })
                 }, contentAlignment = Alignment.Center) { Icon(Icons.Rounded.DragIndicator, t("menu.arrastar"), tint = m.onSurfaceVariant) }
-                Text(nome(s), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1)
-                IconButton({ mover(i, i - 1) }, enabled = i > 0) { Icon(Icons.Rounded.KeyboardArrowUp, t("menu.subir")) }
-                IconButton({ mover(i, i + 1) }, enabled = i < itens.lastIndex) { Icon(Icons.Rounded.KeyboardArrowDown, t("menu.descer")) }
+                val (kc, ko) = corPacote(s.id)
+                Box(Modifier.size(36.dp).clip(androidx.compose.foundation.shape.CircleShape).background(kc), contentAlignment = Alignment.Center) { Icon(iconeDe(s.id), null, Modifier.size(20.dp), tint = ko) }
+                Spacer(Modifier.width(10.dp))
+                androidx.compose.foundation.text.BasicTextField(nome(s), { v -> aoMudar(itens.map { if (it.id == s.id) it.copy(nome = v) else it }) }, Modifier.weight(1f).semantics { contentDescription = nome(s) },
+                    singleLine = true, textStyle = MaterialTheme.typography.titleSmall.copy(color = m.onSurface), cursorBrush = androidx.compose.ui.graphics.SolidColor(m.primary))
                 Interruptor(s.vis, t("menu.mostrar"), { v -> aoMudar(itens.map { if (it.id == s.id) it.copy(vis = v) else it }) })
             }
         }

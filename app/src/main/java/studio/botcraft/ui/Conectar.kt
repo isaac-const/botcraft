@@ -32,6 +32,7 @@ fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
     LaunchedEffect(erro) { if (erro != null) pediu = false }
     val clip = LocalClipboardManager.current
     var copiado by remember { mutableStateOf(false) }
+    var digitei by remember(codigo) { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScrollCol().padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         Text(t("con.passo", passo), style = MaterialTheme.typography.labelMedium, color = m.onSurfaceVariant)
         Passos(passo)
@@ -57,12 +58,17 @@ fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
                             }
                         }
                     }
-                    BotaoSuave(if (copiado) t("con.copiado") else t("con.copiar"), { clip.setText(AnnotatedString(c)); copiado = true }, Modifier.fillMaxWidth(), Icons.Rounded.ContentCopy)
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        BotaoSuave(if (copiado) t("con.copiado") else t("con.copiar"), { clip.setText(AnnotatedString(c)); copiado = true }, Modifier.weight(1f), Icons.Rounded.ContentCopy)
+                        BotaoSuave(t("con.novo"), { copiado = false; motor.gerarCodigo(numero.let { if (it.startsWith("55") && it.length > 11) it else "55$it" }) }, Modifier.weight(1f), Icons.Rounded.Refresh)
+                    }
                     Cartao { listOf("con.s1", "con.s2", "con.s3", "con.s4").forEachIndexed { i, k ->
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
                             Box(Modifier.size(26.dp).clip(CircleShape).background(m.primary), contentAlignment = Alignment.Center) { Text("${i + 1}", color = m.onPrimary, style = MaterialTheme.typography.labelMedium) }
                             Text(t(k), style = MaterialTheme.typography.bodyLarge)
                         } } }
+                    if (digitei) Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp); Text(t("est.conectandoD"), style = MaterialTheme.typography.bodyMedium) }
+                    else Botao(t("con.digitei"), { digitei = true }, Modifier.fillMaxWidth())
                     Text(t("con.dica"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
                 }
                 TextButton({ pediu = false; motor.desconectar() }) { Text(t("con.cancelar")) }
@@ -80,13 +86,17 @@ fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
 @Composable
 private fun Passos(atual: Int) {
     val m = MaterialTheme.colorScheme; val e = LocalExtras.current
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    Row(Modifier.fillMaxWidth()) {
         listOf("con.st1", "con.st2", "con.st3").forEachIndexed { i, k ->
             val n = i + 1; val feito = n < atual; val ag = n == atual
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Box(Modifier.size(38.dp).clip(CircleShape).background(if (feito) m.primary else if (ag) m.primaryContainer else e.surface3)
-                    .then(if (ag) Modifier.border(3.dp, m.primary, CircleShape) else Modifier), contentAlignment = Alignment.Center) {
-                    if (feito) Icon(Icons.Rounded.Check, null, Modifier.size(20.dp), tint = m.onPrimary) else Text("$n", style = MaterialTheme.typography.labelLarge, color = if (ag) m.onPrimaryContainer else m.onSurfaceVariant)
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f).height(3.dp).background(if (i == 0) androidx.compose.ui.graphics.Color.Transparent else if (n <= atual) m.primary else e.surface3))
+                    Box(Modifier.size(38.dp).clip(CircleShape).background(if (feito) m.primary else if (ag) m.primaryContainer else e.surface3)
+                        .then(if (ag) Modifier.border(3.dp, m.primary, CircleShape) else Modifier), contentAlignment = Alignment.Center) {
+                        if (feito) Icon(Icons.Rounded.Check, null, Modifier.size(20.dp), tint = m.onPrimary) else Text("$n", style = MaterialTheme.typography.labelLarge, color = if (ag) m.onPrimaryContainer else m.onSurfaceVariant)
+                    }
+                    Box(Modifier.weight(1f).height(3.dp).background(if (i == 2) androidx.compose.ui.graphics.Color.Transparent else if (n < atual) m.primary else e.surface3))
                 }
                 Text(t(k), style = MaterialTheme.typography.labelMedium, color = if (ag) m.onSurface else m.onSurfaceVariant)
             }

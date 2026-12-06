@@ -104,7 +104,7 @@ private fun CmdCard(c: Comando, pacoteId: String, prefixo: String, cor: Pair<and
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-private fun FolhaComando(c: Comando, prefixo: String, l: Loja, fechar: () -> Unit) {
+internal fun FolhaComando(c: Comando, prefixo: String, l: Loja, fechar: () -> Unit) {
     val m = MaterialTheme.colorScheme
     var novo by remember { mutableStateOf("") }
     ModalBottomSheet(fechar, shape = RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp)) {

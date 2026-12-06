@@ -1,0 +1,13 @@
+/* Direção A · Balcão: quente, serifada, formas macias. Cores de reserva; no aparelho viriam da cor dinâmica (semente terracota). */
+html[data-tema="light"] { --fora:#EFE3D6; --bg:#FFF8F2; --surface:#FFFBF8; --surface-2:#F7ECE0; --surface-3:#EDDDCD; --on:#231A14; --on-2:#5C4B3F; --outline:#7D6A5D; --outline-s:#E3D2C2; --foco:#0E6B63;
+  --primary:#9A3F1F; --on-primary:#FFFFFF; --primary-c:#FFDBCC; --on-primary-c:#3A1100; --tertiary:#1B6B62; --on-tertiary:#FFFFFF; --tertiary-c:#C2EDE5; --on-tertiary-c:#00201C;
+  --danger:#B3261E; --on-danger:#FFFFFF; --danger-c:#FFDAD6; --on-danger-c:#410002; --warn:#8A5A00; --on-warn:#FFFFFF; --warn-c:#FFE0A8; --on-warn-c:#2B1A00; --chat-bg:#EAD9C6; }
+html[data-tema="dark"] { --fora:#0F0A07; --bg:#1B120D; --surface:#231812; --surface-2:#2B1F18; --surface-3:#3A2B21; --on:#F4E4D8; --on-2:#D4C0B2; --outline:#A18C7E; --outline-s:#44342A; --foco:#7FD6CB;
+  --primary:#FFB598; --on-primary:#571E05; --primary-c:#7A2E10; --on-primary-c:#FFDBCC; --tertiary:#8FD3C9; --on-tertiary:#003732; --tertiary-c:#1F4D46; --on-tertiary-c:#C2EDE5;
+  --danger:#FFB4AB; --on-danger:#690005; --danger-c:#93000A; --on-danger-c:#FFDAD6; --warn:#FFB94D; --on-warn:#442B00; --warn-c:#5E4100; --on-warn-c:#FFE0A8; --chat-bg:#150E0A; }
+body { --font-display: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --font-body: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --font-mono: ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --pad:18px; --gap:14px; --r-card:28px; --r-btn:26px; --r-chip:16px; --r-campo:20px; --r-hero:40px; --r-sheet:36px; --r-seg:26px; --r-busca:28px;
+  --fs-gigante:34px; --fw-gigante:700; --ls-gigante:-.01em; --fw-titulo:700; --fs-titulo:24px; --logo-clip: path("M14 1C18 1 20 4 23 5S28 9 27 14 26 22 22 25 17 28 14 27 7 28 4 24 0 18 1 14 2 8 5 5 10 1 14 1Z"); }
+.previa { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-bottom: 8px; }
+.hero { padding-bottom: 22px; } .hero .selo-g { width: 104px; height: 104px; }
+.cmd-n b { font-family: var(--font-display); font-size: 19px; }

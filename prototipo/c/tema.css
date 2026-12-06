@@ -1,0 +1,21 @@
+/* Direção C · Roda: clara, cobalto e coral, tipografia enorme, bem arredondada, comandos em cartões. */
+html[data-tema="light"] { --fora:#EDE6D6; --bg:#FBF8F1; --surface:#FFFFFF; --surface-2:#F1ECDF; --surface-3:#E5DECB; --on:#16161D; --on-2:#4B4D5C; --outline:#767889; --outline-s:#DDD6C4; --foco:#1B34A8;
+  --primary:#2745C9; --on-primary:#FFFFFF; --primary-c:#DDE3FF; --on-primary-c:#0B1A66; --tertiary:#FFD24D; --on-tertiary:#3A2E00; --tertiary-c:#FFE48A; --on-tertiary-c:#3A2E00;
+  --danger:#C23A24; --on-danger:#FFFFFF; --danger-c:#FFD3C7; --on-danger-c:#4A1204; --warn:#8A5A00; --on-warn:#FFFFFF; --warn-c:#FFD9A8; --on-warn-c:#2B1A00; --chat-bg:#E3E7FA; }
+html[data-tema="dark"] { --fora:#080915; --bg:#101223; --surface:#171A30; --surface-2:#1E2240; --surface-3:#2A2F57; --on:#EAEAF5; --on-2:#BFC1D6; --outline:#8E91AE; --outline-s:#343960; --foco:#FFD24D;
+  --primary:#B7C4FF; --on-primary:#0B1A66; --primary-c:#2C3FA8; --on-primary-c:#DDE3FF; --tertiary:#FFD24D; --on-tertiary:#3A2E00; --tertiary-c:#5C4A00; --on-tertiary-c:#FFE48A;
+  --danger:#FFB4A3; --on-danger:#5A0F00; --danger-c:#7A2414; --on-danger-c:#FFD3C7; --warn:#FFC27A; --on-warn:#3A2100; --warn-c:#5E3A00; --on-warn-c:#FFD9A8; --chat-bg:#0B0C1B; }
+body { --font-display: "Avenir Next","Nunito","Trebuchet MS",system-ui,sans-serif; --font-body: "Avenir Next","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --font-mono: ui-monospace,Menlo,Consolas,monospace;
+  --pad:18px; --gap:16px; --gap-n:12px; --gap-l:12px; --r-card:32px; --r-btn:28px; --r-chip:24px; --r-campo:24px; --r-hero:48px; --r-sheet:40px; --r-seg:28px; --r-busca:30px; --r-cx:16px; --r-bolha:24px; --r-nvi:20px; --r-tag:12px;
+  --fs-gigante:42px; --fw-gigante:900; --ls-gigante:-.035em; --fs-titulo:26px; --fw-titulo:900; --logo-clip: polygon(50% 0,61% 12%,76% 7%,80% 22%,95% 26%,90% 41%,100% 50%,90% 59%,95% 74%,80% 78%,76% 93%,61% 88%,50% 100%,39% 88%,24% 93%,20% 78%,5% 74%,10% 59%,0 50%,10% 41%,5% 26%,20% 22%,24% 7%,39% 12%); --pad-hero:24px; }
+.hero { min-height: 320px; align-content: space-between; } .hero .selo-g { width: 128px; height: 128px; } .hero-t p { font-size: 18px; } .hero .btn-p { min-height: 60px; font-size: 18px; padding: 0 32px; }
+.numeros { grid-template-columns: 1fr 1fr; } .num:nth-child(1) { background: var(--tertiary-c); color: var(--on-tertiary-c); } .num:nth-child(1) .l { color: inherit; }
+.num .v { font-size: 40px; }
+.cmds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .cmd { flex-direction: column; align-items: stretch; padding: 6px 6px 2px; }
+.cmd-b { min-height: 96px; } .cmd-d { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .cmd .sw { align-self: flex-end; }
+.cmd .tag { align-self: flex-end; margin: 0 12px 12px 0; } .cmd-n { flex-wrap: wrap; gap: 4px 8px; } .cmd-n b { font-size: 20px; }
+.chip.on { background: var(--primary); color: var(--on-primary); }
+.previa { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-bottom: 8px; } .chat { padding: 18px; } .bolha { font-size: 16px; } #prev { --prev-h: 320px; max-height: 320px; }
+.nav { background: var(--surface); box-shadow: 0 -1px 0 var(--outline-s); } .nv-i { width: 72px; height: 40px; border-radius: 20px; } .nv[aria-current="page"] .nv-i { background: var(--primary); color: var(--on-primary); } .nv { font-size: 13px; }
+.cx { background: var(--tertiary-c); color: var(--on-tertiary-c); width: 38px; height: 58px; }
+.btn-p { font-size: 17px; }

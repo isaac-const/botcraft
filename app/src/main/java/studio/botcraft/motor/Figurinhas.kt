@@ -12,6 +12,7 @@ class Figurinhas(private val dir: File) : Thread("figurinhas") {
         while (!parar) {
             File(dir, "in").listFiles()?.forEach { f ->
                 if (f.extension == "part") return@forEach
+                if (f.extension in setOf("sa", "fsa", "csa")) { VideoFigurinha(dir).processar(f); f.delete(); return@forEach }
                 try { converter(f) } catch (_: Throwable) {}
                 f.delete()
             }

@@ -21,5 +21,8 @@
  "c.diaria": "Pega as moedas do dia (sequência dá bônus).",
  "c.ranking": "Quem tem mais moedas no grupo.",
  "c.apostas": "Aposte moedas do grupo: !apostar 50. Sem dinheiro real.",
- "c.termo": "Termo diário: adivinhe a palavra de 5 letras. !termo palavra"
+ "c.termo": "Termo diário: adivinhe a palavra de 5 letras. !termo palavra",
+ "c.sa": "Vídeo ou gif vira figurinha animada com o som do vídeo (até 10 s), mantendo a proporção.",
+ "c.fsa": "Igual ao !sa, mas amassa o vídeo até 1:1.",
+ "c.csa": "Igual ao !sa, mas corta o vídeo até 1:1."
 }

@@ -24,7 +24,7 @@ object Catalogo {
         Pacote("jogos", listOf(c("saldo", listOf("saldo")), c("diaria", listOf("diaria")), c("ranking", listOf("ranking")), c("apostas", listOf("apostar")), c("termo", listOf("termo")))),
     )
     /** Comandos que o motor já executa de verdade. Os demais só aparecem na lista. */
-    val implementados = setOf("s", "fs", "cs", "midia", "traduzir", "menu", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "escolher", "bola", "saldo", "diaria", "ranking", "apostas", "termo")
+    val implementados = setOf("s", "fs", "cs", "sa", "fsa", "csa", "midia", "traduzir", "menu", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "escolher", "bola", "saldo", "diaria", "ranking", "apostas", "termo")
 }
 
 /** Estados do bot. A forma da tela muda com o estado. */

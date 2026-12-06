@@ -1,6 +1,7 @@
 // Comandos do BotCraft. Cada função recebe o contexto da mensagem e responde pelo socket.
 const fs = require('fs'), path = require('path');
 const PALAVRAS = require('./palavras.js');
+const { enviarFigurinhaComAudio } = require('./figaudio.js');
 
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -56,8 +57,31 @@ module.exports = (env) => {
     await enviar(c.jid, { sticker: w }, { quoted: c.msg }); return true;
   }
 
+  // !sa (proporção), !fsa (amassa), !csa (corta): vídeo ou gif vira figurinha animada, com o áudio do vídeo embutido.
+  async function figurinhaAudio(c) {
+    const alvo = achar(c, 'videoMessage');
+    if (!alvo) return fim(false, c, `Mande um vídeo ou gif com a legenda ${c.pre}${c.nome}, ou responda um vídeo com ${c.pre}${c.nome}.`);
+    if ((alvo.message.videoMessage.seconds || 0) > 60) return fim(false, c, 'Esse vídeo é longo demais. Use um de até 1 minuto (uso só os primeiros 10 segundos).');
+    const id = Date.now() + '-' + Math.random().toString(36).slice(2, 6), ent = path.join(work, 'in'), sai = path.join(work, 'out');
+    fs.writeFileSync(path.join(ent, id + '.part'), await baixar(alvo)); fs.renameSync(path.join(ent, id + '.part'), path.join(ent, id + '.' + c.cmd.k));
+    const arq = (e) => path.join(sai, id + '.' + e);
+    let r = null;
+    for (let i = 0; i < 240 && !r; i++) { await sleep(500); if (fs.existsSync(arq('fim'))) r = JSON.parse(fs.readFileSync(arq('fim'), 'utf8')); }
+    const limpar = () => { for (const e of ['fim', 'webp', 'ogg']) try { fs.unlinkSync(arq(e)); } catch {} };
+    if (!r || !r.ok) { log('figurinha com áudio: ' + (r ? r.erro : 'demorou demais')); limpar(); return fim(false, c, 'Não consegui converter esse vídeo.'); }
+    const webp = fs.readFileSync(arq('webp')), ogg = r.audio ? fs.readFileSync(arq('ogg')) : null; limpar();
+    try {
+      if (ogg) await enviarFigurinhaComAudio(B, sock(), c.jid, webp, ogg, r.s);
+      else await enviar(c.jid, { sticker: webp }, { quoted: c.msg }); // vídeo sem som: vai só a figurinha animada
+    } catch (e) {
+      log('envio com áudio falhou, mando sem áudio: ' + e.message);
+      await enviar(c.jid, { sticker: webp }, { quoted: c.msg });
+    }
+    return true;
+  }
+
   const H = {
-    s: figurinha, fs: figurinha, cs: figurinha,
+    s: figurinha, fs: figurinha, cs: figurinha, sa: figurinhaAudio, fsa: figurinhaAudio, csa: figurinhaAudio,
     async midia(c) {
       const alvo = achar(c, 'stickerMessage');
       if (!alvo) return fim(false, c, `Responda uma figurinha com ${c.pre}${c.nome}.`);

@@ -13,7 +13,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
-        ndk { abiFilters += listOf("x86_64", "arm64-v8a") }
+        // ./gradlew -Pabi=arm64-v8a gera um APK só para celular (bem menor, com bibliotecas compactadas).
+        ndk { abiFilters += ((findProperty("abi") as String?)?.split(",") ?: listOf("x86_64", "arm64-v8a")) }
         externalNativeBuild { cmake { arguments += "-DANDROID_STL=c++_shared" } }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -21,12 +22,18 @@ android {
     sourceSets["main"].jniLibs.srcDir("../engine/libnode/bin")
     sourceSets["main"].assets.srcDir("../engine/assets")
     buildTypes {
-        release { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("debug") // chave de teste; a chave própria vem antes de publicar
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    packaging { jniLibs { useLegacyPackaging = findProperty("abi") != null } }
     buildFeatures { compose = true; buildConfig = true }
 }
 

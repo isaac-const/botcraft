@@ -10,7 +10,6 @@ const hoje = () => { const n = new Date(); return `${n.getFullYear()}-${String(n
 const nivelDe = (xp) => Math.floor(Math.sqrt(xp / 50));
 const barra = (p, n = 10) => '█'.repeat(Math.round(p * n)) + '░'.repeat(n - Math.round(p * n));
 
-const PADRAO_BOAS = 'Bem-vindo(a) ao grupo, {nome}! 👋';
 const BOLA = ['Sim, com certeza.', 'Tudo indica que sim.', 'Pode apostar.', 'Sem dúvida.', 'Talvez.', 'Pergunte de novo mais tarde.', 'Melhor não contar agora.', 'Não conte com isso.', 'Minha resposta é não.', 'Duvido muito.', 'As chances são boas.', 'Os sinais dizem que não.'];
 const MICOS = ['mande um áudio cantando um trecho de música', 'conte seu maior mico', 'troque a foto do perfil por uma escolhida pelo grupo por 1 hora', 'mande um elogio sincero para a última pessoa que falou', 'diga uma verdade que ninguém sabe', 'faça 10 flexões e prove', 'fale só em rima nas próximas 5 mensagens', 'conte qual foi a última coisa que pesquisou no celular', 'mande a última foto da galeria', 'imite um animal em áudio'];
 const SHIP = [[0, 'Melhor ficarem só na amizade.'], [30, 'Dá pra tentar com muito esforço.'], [50, 'Tem potencial!'], [70, 'Combinam bastante.'], [90, 'Casal perfeito!']];
@@ -81,28 +80,6 @@ module.exports = (env) => {
       await resp(c, 'Não consegui traduzir agora. Confira a internet e tente de novo.'); return false;
     },
     async menu(c) { await resp(c, cfg().menu || 'O menu ainda não foi configurado no app.'); return true; },
-    async antilink(c) { await resp(c, 'Antilink ligado: apago links de quem não é admin. Para isso eu preciso ser admin do grupo.'); return true; },
-
-    async aniversarios(c) {
-      const g = db.g(c.jid), a = c.args.trim();
-      const ap = a.match(/^apagar\s+(.+)/i);
-      if (ap) {
-        if (!c.admin) return fim(false, c, 'Só admins apagam aniversários.');
-        const antes = g.nivers.length; g.nivers = g.nivers.filter((n) => norm(n.nome) !== norm(ap[1].trim())); db.salvar();
-        await resp(c, g.nivers.length < antes ? 'Apagado.' : 'Não achei esse nome.'); return true;
-      }
-      const m = a.match(/^(\d{1,2})\/(\d{1,2})\s+(.+)/);
-      if (m) {
-        const d = +m[1], mes = +m[2];
-        if (d < 1 || d > 31 || mes < 1 || mes > 12) return fim(false, c, 'Data inválida. Use dia/mês, por exemplo: ' + c.pre + c.nome + ' 25/12 Ana');
-        g.nivers = g.nivers.filter((n) => norm(n.nome) !== norm(m[3].trim())); g.nivers.push({ d, m: mes, nome: m[3].trim() }); db.salvar();
-        await resp(c, `🎂 Guardei: ${m[3].trim()} faz aniversário em ${String(d).padStart(2, '0')}/${String(mes).padStart(2, '0')}.`); return true;
-      }
-      if (!g.nivers.length) return fim(true, c, `Nenhum aniversário guardado. Use ${c.pre}${c.nome} 25/12 Ana.`);
-      const n = new Date(), ref = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-      const prox = g.nivers.map((x) => { let d = new Date(n.getFullYear(), x.m - 1, x.d); if (d < ref) d = new Date(n.getFullYear() + 1, x.m - 1, x.d); return { ...x, falta: Math.round((d - ref) / 864e5) }; }).sort((x, y) => x.falta - y.falta).slice(0, 6);
-      await resp(c, '🎂 *Próximos aniversários*\n' + prox.map((x) => `${String(x.d).padStart(2, '0')}/${String(x.m).padStart(2, '0')} · ${x.nome}${x.falta === 0 ? ' (hoje!)' : x.falta === 1 ? ' (amanhã)' : ` (em ${x.falta} dias)`}`).join('\n')); return true;
-    },
     async lembretes(c) {
       const m = c.args.match(/^(?:(\d+)\s*(s|m|min|h|d)|(\d{1,2}):(\d{2}))\s+(.+)/is);
       if (!m) return fim(false, c, `Como usar: ${c.pre}${c.nome} 30m beber água  ou  ${c.pre}${c.nome} 18:30 reunião`);
@@ -115,12 +92,6 @@ module.exports = (env) => {
       await resp(c, `⏰ Combinado! Aviso às ${String(h.getHours()).padStart(2, '0')}:${String(h.getMinutes()).padStart(2, '0')}${h.toDateString() !== new Date().toDateString() ? ' do dia ' + h.getDate() + '/' + (h.getMonth() + 1) : ''}. O bot precisa estar ligado nessa hora.`); return true;
     },
 
-    async boasvindas(c) {
-      const g = db.g(c.jid), a = c.args.trim();
-      if (a === 'padrao') { delete g.boas; db.salvar(); await resp(c, 'Voltei ao texto padrão de boas-vindas.'); return true; }
-      if (a) { g.boas = a.slice(0, 500); db.salvar(); await resp(c, '👋 Texto de boas-vindas salvo. Use {nome} para marcar quem entrar.'); return true; }
-      await resp(c, '👋 Texto atual:\n' + (g.boas || PADRAO_BOAS) + `\n\nPara mudar: ${c.pre}${c.nome} seu texto com {nome}. Para voltar: ${c.pre}${c.nome} padrao`); return true;
-    },
     async sorteio(c) {
       const a = c.args.trim();
       if (a) { const l = a.split(/\s*,\s*|\s+ou\s+/i).filter(Boolean); await resp(c, `🎲 Sorteado: *${pick(l.length > 1 ? l : a.split(/\s+/))}*`); return true; }
@@ -150,16 +121,6 @@ module.exports = (env) => {
     },
     async bola(c) { if (!c.args.trim()) return fim(false, c, `Faça uma pergunta: ${c.pre}${c.nome} vai dar certo?`); await resp(c, '🎱 ' + pick(BOLA)); return true; },
 
-    async xp(c) {
-      const g = db.g(c.escopo), u = g.xp[c.quemId] || { xp: 0 }, n = nivelDe(u.xp), base = 50 * n * n, prox = 50 * (n + 1) * (n + 1);
-      const pos = Object.values(g.xp).filter((x) => x.xp > u.xp).length + 1;
-      await resp(c, `⭐ ${arroba(c.quem)}\nNível *${n}* · ${u.xp} XP\n${barra((u.xp - base) / (prox - base))} ${u.xp - base}/${prox - base}\nPosição: ${pos}º`, [c.quem]); return true;
-    },
-    async rankxp(c) {
-      const l = Object.entries(db.g(c.escopo).xp).sort((a, b) => b[1].xp - a[1].xp).slice(0, 10);
-      if (!l.length) return fim(true, c, 'Ninguém tem XP ainda. Converse no grupo!');
-      await resp(c, '🏆 *Ranking de XP*\n' + l.map(([id, u], i) => `${i + 1}. ${u.nome || '@' + id} · nível ${nivelDe(u.xp)} · ${u.xp} XP`).join('\n')); return true;
-    },
     async saldo(c) { const e = eco(c); await resp(c, `🪙 ${arroba(c.quem)}: *${e.saldo}* moedas${e.seq > 1 ? ` · sequência de ${e.seq} dias` : ''}`, [c.quem]); return true; },
     async diaria(c) {
       const e = eco(c), h = hoje();
@@ -220,15 +181,7 @@ module.exports = (env) => {
     return l.length ? l : m.participants.map((p) => p.id);
   }
 
-  // Ganho de XP a cada mensagem (1 vez por minuto por pessoa). Devolve a mensagem de subida de nível, se houver.
-  function ganharXp(escopo, quemId, nome) {
-    const u = (db.g(escopo).xp[quemId] ||= { xp: 0, ult: 0 }); u.nome = nome || u.nome;
-    if (Date.now() - u.ult < 60000) return null;
-    const antes = nivelDe(u.xp); u.xp += 15 + Math.floor(Math.random() * 11); u.ult = Date.now(); db.salvar();
-    return nivelDe(u.xp) > antes ? nivelDe(u.xp) : null;
-  }
-
-  // Chamado a cada 15 s: lembretes e aniversários do dia.
+  // Chamado a cada 15 s: lembretes pedidos.
   async function tique() {
     const agora = Date.now(), c = cfg(), on = (k) => c.comandos.find((x) => x.k === k)?.on;
     if (on('lembretes')) {
@@ -236,21 +189,7 @@ module.exports = (env) => {
       if (vencidos.length) { db.d.lemb = db.d.lemb.filter((x) => x.quando > agora); db.salvar(); }
       for (const l of vencidos) { try { await enviar(l.jid, { text: `⏰ ${arroba(l.quem)} lembrete: ${l.texto}`, mentions: [l.quem] }); } catch (e) { log('lembrete falhou: ' + e.message); } }
     }
-    const n = new Date();
-    if (on('aniversarios') && n.getHours() >= 8) {
-      for (const [jid, g] of Object.entries(db.d.g)) {
-        if (g.avisou === hoje() || !g.nivers?.length) continue;
-        g.avisou = hoje(); db.salvar();
-        const l = g.nivers.filter((x) => x.d === n.getDate() && x.m === n.getMonth() + 1);
-        if (l.length) { try { await enviar(jid, { text: '🎂🎉 Hoje é aniversário de ' + l.map((x) => `*${x.nome}*`).join(' e ') + '! Parabéns!' }); } catch (e) { log('niver falhou: ' + e.message); } }
-      }
-    }
   }
 
-  async function entrou(jid, quem) {
-    const g = db.g(jid), t = (g.boas || PADRAO_BOAS);
-    await enviar(jid, { text: t.replace(/\{nome\}/gi, arroba(quem)), mentions: [quem] });
-  }
-
-  return { entrou, H, meta, ehAdmin, enviar, ganharXp, tique, idDe, arroba, hoje: () => hoje(), norm };
+  return { H, meta, ehAdmin, enviar, tique, idDe, arroba, hoje: () => hoje(), norm };
 };

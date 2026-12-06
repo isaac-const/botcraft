@@ -40,7 +40,6 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   const achar = (nome) => cfg.comandos.find((c) => c.aliases.includes(nome));
 
   const ligado = (k) => !!cfg.comandos.find((c) => c.k === k)?.on;
-  const LINK = /(https?:\/\/|www\.|chat\.whatsapp\.com\/)\S+/i;
 
   async function aoReceber({ messages, type }) {
     if (type !== 'notify' || !cfg.ligado) return;
@@ -49,22 +48,21 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
         const m = msg.message; if (!m || enviados.has(msg.key.id)) continue;
         const jid = msg.key.remoteJid; if (!jid || jid === 'status@broadcast' || jid.endsWith('@newsletter')) continue;
         const grupo = B.isJidGroup(jid), eu = msg.key.fromMe;
-        const quem = eu ? (sock.user?.id || '').replace(/:\d+@/, '@') : (msg.key.participant || jid), quemId = C.idDe(quem);
         const bruto = (m.conversation || m.extendedTextMessage?.text || m.imageMessage?.caption || m.videoMessage?.caption || '').trim();
+        if (!bruto.startsWith(cfg.prefixo)) continue;
+        // Em grupo o bot só responde onde o dono ligou com !ativar (só o dono liga e desliga).
+        if (grupo && eu) {
+          const w = bruto.slice(cfg.prefixo.length).trim().toLowerCase();
+          if (w === 'ativar' || w === 'desativar') {
+            db.d.ativos ??= {}; if (w === 'ativar') db.d.ativos[jid] = true; else delete db.d.ativos[jid]; db.salvar();
+            await C.enviar(jid, { text: w === 'ativar' ? '✅ Bot ativado neste grupo.' : '⏹️ Bot desativado neste grupo.' }); continue;
+          }
+        }
+        if (grupo && !db.d.ativos?.[jid]) continue;
+        const quem = eu ? (sock.user?.id || '').replace(/:\d+@/, '@') : (msg.key.participant || jid), quemId = C.idDe(quem);
         const meta = grupo ? await C.meta(jid) : null;
         const admin = !grupo || eu || C.ehAdmin(meta, quem);
         const nomeUsuario = eu ? '' : msg.pushName || '';
-
-        // Antilink: apaga links de quem não é admin (só funciona se o bot for admin do grupo).
-        if (grupo && !eu && ligado('antilink') && LINK.test(bruto) && !admin) { try { await sock.sendMessage(jid, { delete: msg.key }); log('link apagado'); } catch (e) { log('antilink: ' + e.message); } continue; }
-
-        // XP por conversa.
-        if (ligado('xp') || ligado('rankxp')) {
-          const nv = C.ganharXp(jid, quemId, nomeUsuario);
-          if (nv && ligado('xp') && !silencioAgora()) await C.enviar(jid, { text: `🎉 ${C.arroba(quem)} chegou ao nível ${nv}!`, mentions: [quem] });
-        }
-
-        if (!bruto.startsWith(cfg.prefixo)) continue;
         const corpo = bruto.slice(cfg.prefixo.length), nome = corpo.split(/\s+/)[0].toLowerCase(), args = corpo.replace(/^\S+\s*/, '');
         const cmd = achar(nome);
         if (!cmd || !cmd.on || !C.H[cmd.k]) continue;
@@ -89,10 +87,6 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
     sock = s; abrindo = false; prontoParaCodigo = false; reabrir = false;
     s.ev.on('creds.update', async () => { await auth.saveCreds(); est.registrado = !!auth.state.creds.registered; salvar(); });
     s.ev.on('messages.upsert', aoReceber);
-    s.ev.on('group-participants.update', async (u) => {
-      if (u.action !== 'add' || !cfg.ligado || !ligado('boasvindas') || silencioAgora()) return;
-      for (const p of u.participants) { const id = typeof p === 'string' ? p : p.id; try { await C.entrou(u.id, id); } catch (e) { log('boas-vindas: ' + e.message); } }
-    });
     s.ev.on('connection.update', async (u) => {
       if (s !== sock) return;
       if (u.qr) prontoParaCodigo = true;

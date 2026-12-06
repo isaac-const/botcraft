@@ -11,3 +11,7 @@ mkdir -p libnode && unzip -qo "$tmp"/*.zip -d libnode && rm -rf libnode/bin/arme
 cd app/src/main/assets/nodeapp
 npm install --omit=dev --ignore-scripts --omit=optional
 rm -rf node_modules/@img node_modules/.package-lock.json
+# O app usa os mesmos arquivos (evita duplicar 400 MB).
+cd ../../../../..
+ln -sfn ../spike/libnode engine/libnode
+ln -sfn ../../../spike/app/src/main/assets/nodeapp/node_modules engine/assets/nodeapp/node_modules

@@ -100,6 +100,20 @@ fun TelaInicio(l: Loja, ir: (String) -> Unit) {
                 Text(t("aj.naoConstruido"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
             }
         }
+        if (cfg.blocoRecentes && conectado) {
+            val usos by l.real.usos.collectAsState(); val prefixo by l.prefixo.collectAsState(); val ctx = LocalContext.current
+            Secao(t("ini.recentes"))
+            if (usos.isEmpty()) Text(t("ini.recentesVazio", prefixo + "s"), style = MaterialTheme.typography.bodyMedium, color = m.onSurfaceVariant)
+            else usos.forEach { (quando, k, onde) ->
+                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Icon(Icons.Rounded.Bolt, null, tint = m.onSurfaceVariant)
+                    Column(Modifier.weight(1f)) {
+                        Text(if (onde.isBlank()) t("cmd.usouPriv", prefixo + k) else t("cmd.usouEm", prefixo + k, onde), style = MaterialTheme.typography.titleSmall)
+                        Text(android.text.format.DateUtils.getRelativeTimeSpanString(quando, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS).toString(), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
+                    }
+                }
+            }
+        }
         Spacer(Modifier.height(8.dp))
     }
     if (folhaBateria) FolhaBateria({ folhaBateria = false }, { l.bateriaResolvida(true); folhaBateria = false })

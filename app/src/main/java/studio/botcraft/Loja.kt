@@ -7,12 +7,15 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import studio.botcraft.dados.*
 import studio.botcraft.motor.Motor
-import studio.botcraft.motor.MotorFalso
+import studio.botcraft.motor.MotorReal
+import org.json.JSONArray
+import org.json.JSONObject
 
 /** Estado do app inteiro. Tudo que o usuário muda é gravado na hora. */
 class Loja(app: Application) : AndroidViewModel(app) {
     val arm = Armazem(app)
-    var motor: Motor = MotorFalso(viewModelScope)
+    val real = MotorReal(app, viewModelScope, { snapshot() }, { arm.ligado = it }, arm.ligado)
+    var motor: Motor = real
 
     val cfg = MutableStateFlow(arm.config())
     val bot = MutableStateFlow(arm.bot())
@@ -33,6 +36,12 @@ class Loja(app: Application) : AndroidViewModel(app) {
         return ids.map { id -> Secao(id, nomes[id] ?: "", ordem?.firstOrNull { it.first == id }?.second ?: true) }
     }
 
+    /** Configuração que o motor lê (prefixo, silêncio, limite e os comandos). */
+    fun snapshot(): JSONObject {
+        val b = bot.value
+        return JSONObject().put("prefixo", prefixo.value).put("silencio", b.silencio).put("de", b.de).put("ate", b.ate).put("limite", b.limite)
+            .put("comandos", JSONArray().also { a -> pacotes.value.flatMap { it.cmds }.forEach { c -> a.put(JSONObject().put("k", c.k).put("on", c.on).put("admin", c.admin).put("aliases", JSONArray(c.aliases))) } })
+    }
     fun mudarCfg(f: (Config) -> Config) { cfg.update(f); arm.salvar(cfg.value) }
     fun mudarBot(f: (BotCfg) -> BotCfg) { bot.update(f); arm.salvar(bot.value); motor.configMudou() }
     fun ciente() { ciente.value = true; arm.ciente = true }

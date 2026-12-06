@@ -41,7 +41,7 @@ fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
                 OutlinedTextField(numero, { numero = it.filter { c -> c.isDigit() }.take(13) }, Modifier.fillMaxWidth(), label = { Text(t("con.numero")) },
                     placeholder = { Text("86 99999 8888") }, singleLine = true, shape = RoundedCornerShape(22.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                     prefix = { Text("+55 ") })
-                if (erro != null) Text(erro!!, color = LocalExtras.current.danger, style = MaterialTheme.typography.bodyMedium)
+                if (erro != null) Text(t("con.erroCodigo"), color = LocalExtras.current.danger, style = MaterialTheme.typography.bodyMedium)
                 Botao(t("con.gerar"), { pediu = true; motor.gerarCodigo(numero.let { if (it.startsWith("55") && it.length > 11) it else "55$it" }) }, Modifier.fillMaxWidth(), ativo = numero.length >= 10)
             }
             2 -> {

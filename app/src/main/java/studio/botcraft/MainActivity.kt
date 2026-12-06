@@ -29,6 +29,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         enableEdgeToEdge()
+        registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) {}.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        // Só em build de depuração: permite subir o motor por adb (am start --ez motor true).
+        if (BuildConfig.DEBUG && intent.getBooleanExtra("motor", false)) studio.botcraft.motor.Servico.iniciar(this)
         setContent {
             val cfg by loja.cfg.collectAsState()
             TemaBotCraft(cfg) { Raiz(loja) }

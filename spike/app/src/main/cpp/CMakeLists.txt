@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(botcraftnode)
+set(LIBNODE ${CMAKE_SOURCE_DIR}/../../../../libnode)
+add_library(node SHARED IMPORTED)
+set_target_properties(node PROPERTIES IMPORTED_LOCATION ${LIBNODE}/bin/${ANDROID_ABI}/libnode.so)
+add_library(botcraftnode SHARED native-lib.cpp)
+target_link_libraries(botcraftnode node log)

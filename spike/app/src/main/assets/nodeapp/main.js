@@ -4,7 +4,9 @@ const [, , authDir, statusFile, workDir] = process.argv;
 const t0 = Date.now();
 const log = (m) => { const l = `${new Date().toISOString().slice(11, 19)} ${m}`; console.log(l); try { fs.appendFileSync(statusFile, l + '\n'); } catch {} };
 fs.writeFileSync(statusFile, '');
-for (const d of ['in', 'out']) fs.mkdirSync(path.join(workDir, d), { recursive: true });
+// Android não tem /tmp: o Baileys usa os.tmpdir() para baixar mídia.
+process.env.TMPDIR = path.join(workDir, 'tmp');
+for (const d of ['in', 'out', 'tmp']) fs.mkdirSync(path.join(workDir, d), { recursive: true });
 log(`node ${process.version}`);
 process.on('uncaughtException', (e) => log('ERRO ' + e.stack.split('\n').slice(0, 3).join(' | ')));
 process.on('unhandledRejection', (e) => log('REJEIÇÃO ' + (e && e.message)));

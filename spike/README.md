@@ -21,3 +21,6 @@ Como rodar: `./preparar.sh` (baixa o libnode e o Baileys) e `./gradlew assembleD
 - arm64 (compila, mas só rodei no x86_64).
 - Tamanho: o libnode tem 150 MB por arquitetura sem stripar. O APK debug passa de 260 MB.
 - Limites: o Node só inicia uma vez por processo. Parar o bot = reiniciar o processo.
+
+## Teste em aparelho real (06/12/2026)
+Pareamento por código, conexão e comando `s` (foto com legenda vira figurinha) funcionaram no celular do Isaac, com a bateria liberada. Dois ajustes foram necessários: o Android não tem `/tmp` (o Baileys baixa mídia lá, então `os.tmpdir` é trocado por uma pasta do app) e o WebP da figurinha é gerado pelo Android (sem o sharp). Ainda não medido: tempo em segundo plano por horas e o comportamento do fabricante do aparelho.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Tema.BotCraft" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fundo</item>
+    </style>
+    <color name="fundo">#F7F8FC</color>
+    <color name="icone_fundo">#2745C9</color>
+</resources>

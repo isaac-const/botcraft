@@ -1,0 +1,52 @@
+package studio.botcraft
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.launch
+import studio.botcraft.dados.*
+import studio.botcraft.motor.Motor
+import studio.botcraft.motor.MotorFalso
+
+/** Estado do app inteiro. Tudo que o usuário muda é gravado na hora. */
+class Loja(app: Application) : AndroidViewModel(app) {
+    val arm = Armazem(app)
+    var motor: Motor = MotorFalso(viewModelScope)
+
+    val cfg = MutableStateFlow(arm.config())
+    val bot = MutableStateFlow(arm.bot())
+    val pacotes = MutableStateFlow(arm.comandos())
+    val ciente = MutableStateFlow(arm.ciente)
+    val bateriaOk = MutableStateFlow(arm.bateriaOk)
+    val prefixo = MutableStateFlow(arm.prefixo)
+    val abertura = MutableStateFlow(arm.abertura)
+    val secoes = MutableStateFlow(carregarSecoes())
+    val vistoCmds = MutableStateFlow(arm.flag("cmds"))
+    val vistoMenu = MutableStateFlow(arm.flag("menu"))
+    fun visitou(k: String) { if (k == "cmds" && !vistoCmds.value) { vistoCmds.value = true; arm.flag(k, true) }; if (k == "menu" && !vistoMenu.value) { vistoMenu.value = true; arm.flag(k, true) } }
+
+    private fun carregarSecoes(nomeDe: (String) -> String = { it }): List<Secao> {
+        val ordem = arm.ordemMenu(); val nomes = arm.nomesMenu()
+        val base = Catalogo.pacotes.filter { !it.futuro }.map { it.id }
+        val ids = ordem?.map { it.first }?.filter { it in base }.orEmpty().let { it + base.filter { b -> b !in it } }
+        return ids.map { id -> Secao(id, nomes[id] ?: "", ordem?.firstOrNull { it.first == id }?.second ?: true) }
+    }
+
+    fun mudarCfg(f: (Config) -> Config) { cfg.update(f); arm.salvar(cfg.value) }
+    fun mudarBot(f: (BotCfg) -> BotCfg) { bot.update(f); arm.salvar(bot.value); motor.configMudou() }
+    fun ciente() { ciente.value = true; arm.ciente = true }
+    fun bateriaResolvida(ok: Boolean) { bateriaOk.value = ok; arm.bateriaOk = ok }
+    fun prefixo(v: String) { prefixo.value = v; arm.prefixo = v; motor.configMudou() }
+    fun abertura(v: String?) { abertura.value = v; arm.abertura = v }
+
+    fun ligarComando(k: String, on: Boolean) = editar { c -> if (c.k == k) c.copy(on = on) else c }
+    fun ligarPacote(id: String, on: Boolean) { pacotes.update { l -> l.map { p -> if (p.id == id) p.copy(cmds = p.cmds.map { it.copy(on = on) }) else p } }; salvarCmds() }
+    fun editar(f: (Comando) -> Comando) { pacotes.update { l -> l.map { p -> p.copy(cmds = p.cmds.map(f)) } }; salvarCmds() }
+    private fun salvarCmds() { arm.salvarComandos(pacotes.value); motor.configMudou() }
+
+    fun secoes(nova: List<Secao>) { secoes.value = nova; arm.salvarMenu(nova) }
+    fun restaurarMenu() { secoes(carregarSecoes().let { Catalogo.pacotes.filter { p -> !p.futuro }.map { p -> Secao(p.id, "") } }); abertura(null); prefixo("!") }
+
+    fun apagarTudo() { motor.desconectar(); arm.limparTudo(); cfg.value = Config(); bot.value = BotCfg(); pacotes.value = arm.comandos(); ciente.value = false; bateriaOk.value = false; prefixo.value = "!"; abertura.value = null; secoes.value = carregarSecoes() }
+}

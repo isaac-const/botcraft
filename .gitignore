@@ -1,0 +1,8 @@
+.gradle/
+build/
+.kotlin/
+local.properties
+engine/libnode
+engine/nodeapp/node_modules/
+app/.cxx/
+*.jks

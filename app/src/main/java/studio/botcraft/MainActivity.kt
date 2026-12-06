@@ -1,0 +1,83 @@
+package studio.botcraft
+
+import androidx.compose.runtime.saveable.rememberSaveable
+import android.os.Bundle
+import android.os.PowerManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import kotlinx.coroutines.launch
+import studio.botcraft.dados.EstadoBot
+import studio.botcraft.ui.*
+
+class MainActivity : ComponentActivity() {
+    private val loja: Loja by viewModels()
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        enableEdgeToEdge()
+        setContent {
+            val cfg by loja.cfg.collectAsState()
+            TemaBotCraft(cfg) { Raiz(loja) }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun Raiz(l: Loja) {
+    val ctx = LocalContext.current
+    val ciente by l.ciente.collectAsState(); val conectado by l.motor.conectado.collectAsState(); val estado by l.motor.estado.collectAsState(); val bateriaOk by l.bateriaOk.collectAsState()
+    var tela by rememberSaveable { mutableStateOf(if (!l.ciente.value) "boas" else "home") }
+    var sub by rememberSaveable { mutableStateOf<String?>(null) }
+    val snack = remember { SnackbarHostState() }; val escopo = rememberCoroutineScope()
+
+    // A bateria é lida do Android toda vez que o app volta para a frente.
+    val dono = LocalLifecycleOwner.current
+    DisposableEffect(dono) {
+        val o = LifecycleEventObserver { _, ev -> if (ev == Lifecycle.Event.ON_RESUME) l.bateriaResolvida(ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName)) }
+        dono.lifecycle.addObserver(o); onDispose { dono.lifecycle.removeObserver(o) }
+    }
+    val ir: (String) -> Unit = { t -> tela = t; if (t != "ajustes") sub = null }
+    BackHandler(enabled = tela == "ajustes" || tela == "conectar") { if (tela == "ajustes" && sub != null) sub = null else tela = if (tela == "conectar" && !ciente) "boas" else "home" }
+
+    if (tela == "boas") { TelaBoas(ciente, { if (it) l.ciente() }, { tela = if (conectado) "home" else "conectar" }); return }
+    val atencao = (if (conectado && estado != EstadoBot.CONECTADO && estado != EstadoBot.DESCONECTADO) 1 else 0) + (if (!bateriaOk) 1 else 0)
+    val titulo = when (tela) { "conectar" -> t("con.titulo"); "ajustes" -> if (sub == null) t("aj.titulo") else t(when (sub) { "bot" -> "aj.s.bot"; "dados" -> "aj.s.dados"; "app" -> "aj.pers"; "ajuda" -> "aj.s.ajuda"; "sobre" -> "aj.s.sobre"; else -> "aj.s.risco" }); else -> t("app.nome") }
+    val voltar = tela == "conectar" || tela == "ajustes"
+    Scaffold(
+        topBar = { TopAppBar(title = { Text(titulo, style = MaterialTheme.typography.titleLarge) },
+            navigationIcon = { if (voltar) IconButton({ if (tela == "ajustes" && sub != null) sub = null else tela = "home" }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t("voltar")) } },
+            actions = { if (!voltar) IconButton({ tela = "ajustes" }) { Icon(Icons.Rounded.Settings, t("aj.titulo")) } },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)) },
+        bottomBar = { if (!voltar) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+            listOf(Triple("home", Icons.Rounded.Home, "nav.inicio"), Triple("comandos", Icons.Rounded.GridView, "nav.comandos"), Triple("menu", Icons.Rounded.ChatBubble, "nav.menu"), Triple("plano", Icons.Rounded.Star, "nav.plano")).forEach { (id, ico, k) ->
+                NavigationBarItem(tela == id, { ir(id) }, { BadgedBox({ if (id == "home" && atencao > 0) Badge { Text("$atencao") } }) { Icon(ico, null) } }, label = { Text(t(k)) })
+            } } },
+        snackbarHost = { SnackbarHost(snack) }, containerColor = MaterialTheme.colorScheme.background,
+    ) { pad ->
+        Box(Modifier.padding(pad).consumeWindowInsets(pad)) {
+            when (tela) {
+                "conectar" -> TelaConectar(l.motor) { tela = "home" }
+                "home" -> TelaInicio(l, ir)
+                "comandos" -> TelaComandos(l)
+                "menu" -> TelaMenu(l)
+                "plano" -> TelaPlano()
+                "ajustes" -> TelaAjustes(l, sub, { sub = it }, ir) { msg -> escopo.launch { snack.showSnackbar(msg) } }
+            }
+        }
+    }
+}

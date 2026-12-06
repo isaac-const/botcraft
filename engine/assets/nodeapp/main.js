@@ -23,7 +23,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
 (async () => {
   const B = await import('@whiskeysockets/baileys');
   const pino = require('pino');
-  let auth, sock = null, tentativas = 0, abrindo = false, pedidoCodigo = null, abertoEm = 0;
+  let auth, sock = null, tentativas = 0, abrindo = false, pedidoCodigo = null, abertoEm = 0, pedindo = false, prontoParaCodigo = false;
   const carregarAuth = async () => { auth = await B.useMultiFileAuthState(authDir); est.registrado = !!auth.state.creds.registered; };
   await carregarAuth(); salvar();
   const grupos = new Map(), contagem = new Map();
@@ -84,11 +84,12 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   function abrir() {
     if (sock || abrindo) return; abrindo = true; abertoEm = Date.now();
     const s = B.makeWASocket({ auth: auth.state, logger: pino({ level: 'silent' }), printQRInTerminal: false, browser: B.Browsers.ubuntu('Chrome') });
-    sock = s; abrindo = false;
+    sock = s; abrindo = false; prontoParaCodigo = false;
     s.ev.on('creds.update', async () => { await auth.saveCreds(); est.registrado = !!auth.state.creds.registered; salvar(); });
     s.ev.on('messages.upsert', aoReceber);
     s.ev.on('connection.update', async (u) => {
       if (s !== sock) return;
+      if (u.qr) prontoParaCodigo = true;
       if (u.connection === 'connecting') poe({ estado: tentativas > 0 ? 'reconectando' : 'conectando' });
       if (u.connection === 'open') { tentativas = 0; pedidoCodigo = null; poe({ estado: 'conectado', codigo: null, erro: null, registrado: true, numero: '+' + (s.user?.id || '').split(':')[0].split('@')[0].replace(/\d(?=\d{4})/g, '•') }); log('conectado'); }
       if (u.connection === 'close') {
@@ -117,9 +118,17 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
       if (est.estado === 'expirada' || est.estado === 'recusada') poe({ estado: 'desconectado' });
       pedidoCodigo = n; poe({ erro: null, codigo: null, estado: 'conectando' }); if (!sock) abrir();
     }
-    if (pedidoCodigo && sock && !est.registrado && Date.now() - abertoEm > 1500) {
-      const n = pedidoCodigo; pedidoCodigo = null;
-      try { poe({ codigo: await sock.requestPairingCode(n) }); log('código gerado'); } catch (e) { log('código falhou: ' + e.message); poe({ erro: 'codigo', estado: 'desconectado' }); fechar(); }
+    if (pedidoCodigo && sock && !est.registrado && !pedindo && Date.now() - abertoEm > 1500) {
+      // Espera o aperto de mão com o servidor (evento qr) e tenta até 4 vezes: em 4G lento o socket demora a abrir.
+      const n = pedidoCodigo, s0 = sock; pedindo = true; let ultimo = '';
+      try {
+        for (let i = 0; i < 4 && s0 === sock; i++) {
+          if (i > 0 || !prontoParaCodigo) { const ate = Date.now() + 8000; while (!prontoParaCodigo && s0 === sock && Date.now() < ate) await sleep(300); }
+          try { const c = await s0.requestPairingCode(n); pedidoCodigo = null; poe({ codigo: c, erro: null }); log('código gerado'); return; }
+          catch (e) { ultimo = e.message || String(e); log('código falhou (' + (i + 1) + '/4): ' + ultimo); await sleep(2500); }
+        }
+        pedidoCodigo = null; poe({ erro: 'codigo:' + ultimo.slice(0, 80), estado: 'desconectado' }); fechar();
+      } finally { pedindo = false; }
     }
     if (cfg.ligado && est.registrado) abrirSeDeve();
     if (!cfg.ligado && sock && !pedidoCodigo && !est.codigo && est.registrado) { fechar(); poe({ estado: 'desconectado' }); }

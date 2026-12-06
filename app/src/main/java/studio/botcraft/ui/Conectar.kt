@@ -27,6 +27,8 @@ fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
     val m = MaterialTheme.colorScheme
     val codigo by motor.codigo.collectAsState(); val conectado by motor.conectado.collectAsState(); val erro by motor.erro.collectAsState()
     var numero by rememberSaveable { mutableStateOf("") }
+    var ddi by rememberSaveable { mutableStateOf("55") }
+    fun completo() = ddi + numero
     var pediu by rememberSaveable { mutableStateOf(false) }
     val passo = when { conectado -> 3; pediu && (codigo != null || erro == null) -> 2; else -> 1 }
     LaunchedEffect(erro) { if (erro != null) pediu = false }
@@ -39,11 +41,18 @@ fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
         when (passo) {
             1 -> {
                 Text(t("con.p1"), style = MaterialTheme.typography.headlineSmall)
-                OutlinedTextField(numero, { numero = it.filter { c -> c.isDigit() }.take(13) }, Modifier.fillMaxWidth(), label = { Text(t("con.numero")) },
-                    placeholder = { Text("86 99999 8888") }, singleLine = true, shape = RoundedCornerShape(22.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                    prefix = { Text("+55 ") })
-                if (erro != null) Text(t("con.erroCodigo"), color = LocalExtras.current.danger, style = MaterialTheme.typography.bodyMedium)
-                Botao(t("con.gerar"), { pediu = true; motor.gerarCodigo(numero.let { if (it.startsWith("55") && it.length > 11) it else "55$it" }) }, Modifier.fillMaxWidth(), ativo = numero.length >= 10)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    OutlinedTextField(ddi, { ddi = it.filter { c -> c.isDigit() }.take(3) }, Modifier.width(96.dp), label = { Text(t("con.pais")) },
+                        singleLine = true, shape = RoundedCornerShape(22.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), prefix = { Text("+") })
+                    OutlinedTextField(numero, { numero = it.filter { c -> c.isDigit() }.take(13) }, Modifier.weight(1f), label = { Text(t("con.numero")) },
+                        placeholder = { Text("86 99999 8888") }, singleLine = true, shape = RoundedCornerShape(22.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone))
+                }
+                if (erro != null) {
+                    Text(t("con.erroCodigo"), color = LocalExtras.current.danger, style = MaterialTheme.typography.bodyMedium)
+                    val motivo = erro!!.substringAfter("codigo:", "")
+                    if (motivo.isNotBlank()) Text(motivo, color = m.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
+                }
+                Botao(t("con.gerar"), { pediu = true; motor.gerarCodigo(completo()) }, Modifier.fillMaxWidth(), ativo = ddi.isNotEmpty() && numero.length >= if (ddi == "55") 10 else 6)
             }
             2 -> {
                 Text(t("con.p2"), style = MaterialTheme.typography.headlineSmall)
@@ -60,7 +69,7 @@ fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         BotaoSuave(if (copiado) t("con.copiado") else t("con.copiar"), { clip.setText(AnnotatedString(c)); copiado = true }, Modifier.weight(1f), Icons.Rounded.ContentCopy)
-                        BotaoSuave(t("con.novo"), { copiado = false; motor.gerarCodigo(numero.let { if (it.startsWith("55") && it.length > 11) it else "55$it" }) }, Modifier.weight(1f), Icons.Rounded.Refresh)
+                        BotaoSuave(t("con.novo"), { copiado = false; motor.gerarCodigo(completo()) }, Modifier.weight(1f), Icons.Rounded.Refresh)
                     }
                     Cartao { listOf("con.s1", "con.s2", "con.s3", "con.s4").forEachIndexed { i, k ->
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {

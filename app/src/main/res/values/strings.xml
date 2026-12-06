@@ -26,6 +26,7 @@
     <string name="con_qr">QR</string>
     <string name="con_p1">Digite o número que vai usar o bot</string>
     <string name="con_numero">Número com DDD</string>
+    <string name="con_pais">País</string>
     <string name="con_gerar">Gerar código</string>
     <string name="con_p2">Digite este código no WhatsApp</string>
     <string name="con_exemplo">Código de exemplo, não funciona</string>

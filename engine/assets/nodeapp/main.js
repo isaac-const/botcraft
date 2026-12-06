@@ -26,7 +26,10 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   let auth, sock = null, tentativas = 0, abrindo = false, pedidoCodigo = null, abertoEm = 0, pedindo = false, prontoParaCodigo = false, reabrir = false;
   const carregarAuth = async () => { auth = await B.useMultiFileAuthState(authDir); est.registrado = !!auth.state.creds.registered; };
   await carregarAuth(); salvar();
-  const grupos = new Map(), contagem = new Map();
+  const contagem = new Map(), enviados = new Set();
+  const enviado = (id) => { enviados.add(id); if (enviados.size > 500) enviados.delete(enviados.values().next().value); };
+  const db = require('./db.js')(f('dados.json'));
+  const C = require('./comandos.js')({ B, pino, db, cfg: () => cfg, sock: () => sock, work, sleep, log, enviado });
 
   const silencioAgora = () => {
     if (!cfg.silencio) return false;
@@ -36,47 +39,46 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   };
   const achar = (nome) => cfg.comandos.find((c) => c.aliases.includes(nome));
 
-  async function figurinha(msg, midia) {
-    const id = Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-    const buf = await B.downloadMediaMessage(midia, 'buffer', {}, { logger: pino({ level: 'silent' }), reuploadRequest: sock.updateMediaMessage });
-    fs.writeFileSync(path.join(work, 'in', id + '.img'), buf);
-    for (let i = 0; i < 60; i++) {
-      await sleep(250);
-      const o = path.join(work, 'out', id + '.webp');
-      if (fs.existsSync(o)) { const w = fs.readFileSync(o); fs.unlinkSync(o); await sock.sendMessage(msg.key.remoteJid, { sticker: w }, { quoted: msg }); return true; }
-    }
-    return false;
-  }
+  const ligado = (k) => !!cfg.comandos.find((c) => c.k === k)?.on;
+  const LINK = /(https?:\/\/|www\.|chat\.whatsapp\.com\/)\S+/i;
 
   async function aoReceber({ messages, type }) {
     if (type !== 'notify' || !cfg.ligado) return;
     for (const msg of messages) {
       try {
-        const m = msg.message; if (!m) continue;
-        const img = m.imageMessage;
-        const texto = (img?.caption || m.conversation || m.extendedTextMessage?.text || '').trim().toLowerCase();
-        if (!texto.startsWith(cfg.prefixo)) continue;
-        const cmd = achar(texto.slice(cfg.prefixo.length).split(/\s+/)[0]);
-        if (!cmd || !cmd.on || cmd.k !== 's') continue; // só a figurinha simples existe por enquanto
+        const m = msg.message; if (!m || enviados.has(msg.key.id)) continue;
+        const jid = msg.key.remoteJid; if (!jid || jid === 'status@broadcast' || jid.endsWith('@newsletter')) continue;
+        const grupo = B.isJidGroup(jid), eu = msg.key.fromMe;
+        const quem = eu ? (sock.user?.id || '').replace(/:\d+@/, '@') : (msg.key.participant || jid), quemId = C.idDe(quem);
+        const bruto = (m.conversation || m.extendedTextMessage?.text || m.imageMessage?.caption || m.videoMessage?.caption || '').trim();
+        const meta = grupo ? await C.meta(jid) : null;
+        const admin = !grupo || eu || C.ehAdmin(meta, quem);
+        const nomeUsuario = eu ? '' : msg.pushName || '';
+
+        // Antilink: apaga links de quem não é admin (só funciona se o bot for admin do grupo).
+        if (grupo && !eu && ligado('antilink') && LINK.test(bruto) && !admin) { try { await sock.sendMessage(jid, { delete: msg.key }); log('link apagado'); } catch (e) { log('antilink: ' + e.message); } continue; }
+
+        // XP por conversa.
+        if (ligado('xp') || ligado('rankxp')) {
+          const nv = C.ganharXp(jid, quemId, nomeUsuario);
+          if (nv && ligado('xp') && !silencioAgora()) await C.enviar(jid, { text: `🎉 ${C.arroba(quem)} chegou ao nível ${nv}!`, mentions: [quem] });
+        }
+
+        if (!bruto.startsWith(cfg.prefixo)) continue;
+        const corpo = bruto.slice(cfg.prefixo.length), nome = corpo.split(/\s+/)[0].toLowerCase(), args = corpo.replace(/^\S+\s*/, '');
+        const cmd = achar(nome);
+        if (!cmd || !cmd.on || !C.H[cmd.k]) continue;
         if (silencioAgora()) continue;
-        const jid = msg.key.remoteJid, grupo = B.isJidGroup(jid), quem = msg.key.participant || jid;
-        let onde = '';
-        if (grupo) {
-          let meta = grupos.get(jid);
-          if (!meta || Date.now() - meta.t > 600000) { meta = { t: Date.now(), m: await sock.groupMetadata(jid) }; grupos.set(jid, meta); }
-          onde = meta.m.subject;
-          if (cmd.admin && !msg.key.fromMe) { const p = meta.m.participants.find((x) => x.id === quem || x.phoneNumber === quem); if (!p?.admin) continue; }
-        }
-        if (cfg.limite > 0) {
+        if (cmd.admin && !admin) continue;
+        const jid2 = jid;
+        if (['s', 'fs', 'cs'].includes(cmd.k) && cfg.limite > 0) {
           const chave = quem + new Date().toDateString(); const n = (contagem.get(chave) || 0) + 1; contagem.set(chave, n);
-          if (n > cfg.limite) { await sock.sendMessage(jid, { text: 'Limite de figurinhas de hoje atingido.' }, { quoted: msg }); continue; }
+          if (n > cfg.limite) { await C.enviar(jid2, { text: 'Limite de figurinhas de hoje atingido.' }, { quoted: msg }); continue; }
         }
-        let ok = false;
-        const ctx = m.extendedTextMessage?.contextInfo;
-        if (img) ok = await figurinha(msg, msg);
-        else if (ctx?.quotedMessage?.imageMessage) ok = await figurinha(msg, { key: { remoteJid: jid, id: ctx.stanzaId, participant: ctx.participant }, message: ctx.quotedMessage });
-        else { await sock.sendMessage(jid, { text: 'Mande uma foto com a legenda ' + cfg.prefixo + cmd.aliases[0] + ', ou responda uma foto com ' + cfg.prefixo + cmd.aliases[0] + '.' }, { quoted: msg }); continue; }
-        if (ok) { est.usos = [{ t: Date.now(), k: cmd.k, onde }, ...est.usos].slice(0, 10); salvar(); log('figurinha enviada'); } else log('conversão demorou demais');
+        const ctx = m.extendedTextMessage?.contextInfo || m.imageMessage?.contextInfo;
+        const c = { msg, jid: jid2, grupo, quem, quemId, escopo: jid2, nomeUsuario, cmd, nome, pre: cfg.prefixo, args, mencionados: ctx?.mentionedJid || [], admin };
+        const ok = await C.H[cmd.k](c);
+        if (ok) { est.usos = [{ t: Date.now(), k: cmd.k, onde: meta?.subject || '' }, ...est.usos].slice(0, 10); salvar(); log('comando ' + cmd.k); }
       } catch (e) { log('falha no comando: ' + e.message); }
     }
   }
@@ -133,5 +135,6 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
     if (cfg.ligado && est.registrado) abrirSeDeve();
     if (!cfg.ligado && sock && !pedidoCodigo && !est.codigo && est.registrado) { fechar(); poe({ estado: 'desconectado' }); }
   }, 1000);
+  setInterval(() => { if (cfg.ligado && sock && est.estado === 'conectado') C.tique().catch((e) => log('tique: ' + e.message)); }, 15000);
   log('motor pronto');
 })().catch((e) => log('FALHA ' + e.stack.split('\n').slice(0, 4).join(' | ')));

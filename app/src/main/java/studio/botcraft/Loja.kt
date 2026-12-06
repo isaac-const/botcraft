@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import studio.botcraft.dados.*
 import studio.botcraft.motor.Motor
+import studio.botcraft.ui.tx
 import studio.botcraft.motor.MotorReal
 import org.json.JSONArray
 import org.json.JSONObject
@@ -38,9 +39,23 @@ class Loja(app: Application) : AndroidViewModel(app) {
     }
 
     /** Configuração que o motor lê (prefixo, silêncio, limite e os comandos). */
+    /** Texto do !menu: o mesmo que a prévia mostra (só comandos ligados e que já funcionam). */
+    fun textoMenu(): String {
+        val pre = prefixo.value
+        val sb = StringBuilder(abertura.value ?: tx(getApplication(), "menu.padrao"))
+        secoes.value.filter { it.vis }.forEach { s ->
+            val cs = pacotes.value.firstOrNull { it.id == s.id }?.cmds?.filter { it.on && it.k in Catalogo.implementados }.orEmpty()
+            if (cs.isNotEmpty()) {
+                sb.append("\n\n*").append(s.nome.ifBlank { tx(getApplication(), "pk.${s.id}") }).append("*")
+                cs.forEach { sb.append("\n").append(pre).append(it.aliases.first()) }
+            }
+        }
+        return sb.append("\n\n").append(tx(getApplication(), "menu.chamar")).toString()
+    }
+
     fun snapshot(): JSONObject {
         val b = bot.value
-        return JSONObject().put("prefixo", prefixo.value).put("silencio", b.silencio).put("de", b.de).put("ate", b.ate).put("limite", b.limite)
+        return JSONObject().put("prefixo", prefixo.value).put("silencio", b.silencio).put("de", b.de).put("ate", b.ate).put("limite", b.limite).put("menu", textoMenu())
             .put("comandos", JSONArray().also { a -> pacotes.value.flatMap { it.cmds }.forEach { c -> a.put(JSONObject().put("k", c.k).put("on", c.on).put("admin", c.admin).put("aliases", JSONArray(c.aliases))) } })
     }
     fun mudarCfg(f: (Config) -> Config) { cfg.update(f); arm.salvar(cfg.value) }
@@ -48,14 +63,14 @@ class Loja(app: Application) : AndroidViewModel(app) {
     fun ciente() { ciente.value = true; arm.ciente = true }
     fun bateriaResolvida(ok: Boolean) { bateriaOk.value = ok; arm.bateriaOk = ok }
     fun prefixo(v: String) { prefixo.value = v; arm.prefixo = v; motor.configMudou() }
-    fun abertura(v: String?) { abertura.value = v; arm.abertura = v }
+    fun abertura(v: String?) { abertura.value = v; arm.abertura = v; motor.configMudou() }
 
     fun ligarComando(k: String, on: Boolean) = editar { c -> if (c.k == k) c.copy(on = on) else c }
-    fun ligarPacote(id: String, on: Boolean) { pacotes.update { l -> l.map { p -> if (p.id == id) p.copy(cmds = p.cmds.map { it.copy(on = on) }) else p } }; salvarCmds() }
+    fun ligarPacote(id: String, on: Boolean) { pacotes.update { l -> l.map { p -> if (id == "todos" || p.id == id) p.copy(cmds = p.cmds.map { it.copy(on = on) }) else p } }; salvarCmds() }
     fun editar(f: (Comando) -> Comando) { pacotes.update { l -> l.map { p -> p.copy(cmds = p.cmds.map(f)) } }; salvarCmds() }
     private fun salvarCmds() { arm.salvarComandos(pacotes.value); motor.configMudou() }
 
-    fun secoes(nova: List<Secao>) { secoes.value = nova; arm.salvarMenu(nova) }
+    fun secoes(nova: List<Secao>) { secoes.value = nova; arm.salvarMenu(nova); motor.configMudou() }
     fun restaurarMenu() { secoes(carregarSecoes().let { Catalogo.pacotes.filter { p -> !p.futuro }.map { p -> Secao(p.id, "") } }); abertura(null); prefixo("!") }
 
     fun apagarTudo() { motor.desconectar(); arm.limparTudo(); cfg.value = Config(); bot.value = BotCfg(); pacotes.value = arm.comandos(); ciente.value = false; bateriaOk.value = false; prefixo.value = "!"; abertura.value = null; secoes.value = carregarSecoes() }

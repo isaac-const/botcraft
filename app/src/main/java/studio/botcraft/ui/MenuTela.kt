@@ -54,7 +54,7 @@ fun TelaMenu(l: Loja) {
                 Column(Modifier.fillMaxWidth(0.92f).clip(RoundedCornerShape(topStart = 6.dp, topEnd = 22.dp, bottomStart = 22.dp, bottomEnd = 22.dp)).background(m.surface).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(abertura, style = MaterialTheme.typography.bodyMedium)
                     secoes.filter { it.vis }.forEach { s ->
-                        val cs = pacotes.first { it.id == s.id }.cmds.filter { it.on }
+                        val cs = pacotes.first { it.id == s.id }.cmds.filter { it.on && it.k in Catalogo.implementados }
                         if (cs.isNotEmpty()) {
                             Text(nome(s).uppercase(), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, color = m.primary, letterSpacing = 0.8.sp)
                             cs.forEach { c -> Text(prefixo + c.aliases.first(), Modifier.fillMaxWidth().heightIn(min = 32.dp).clickable { editando = c.k }.wrapContentHeight(Alignment.CenterVertically),

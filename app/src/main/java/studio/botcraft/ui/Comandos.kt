@@ -33,7 +33,8 @@ fun TelaComandos(l: Loja) {
     var editando by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { l.visitou("cmds") }
 
-    val pk = pacotes.first { it.id == pacote }
+    val abas = listOf(Pacote("todos", pacotes.flatMap { it.cmds })) + pacotes
+    val pk = abas.firstOrNull { it.id == pacote } ?: abas[1]
     val lista = (if (busca.isBlank()) pk.cmds else pacotes.flatMap { it.cmds }.filter { c -> tx(l.getApplication(), "c.${c.k}").contains(busca, true) || c.aliases.any { it.contains(busca, true) } })
         .filter { filtro == "todos" || (filtro == "on") == it.on }
     val dens = if (cfg.compacta) 4.dp else 8.dp
@@ -43,7 +44,7 @@ fun TelaComandos(l: Loja) {
             OutlinedTextField(busca, { busca = it }, Modifier.fillMaxWidth(), placeholder = { Text(t("cmd.busca")) }, leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 trailingIcon = { if (busca.isNotEmpty()) IconButton({ busca = "" }) { Icon(Icons.Rounded.Close, t("fechar")) } }, singleLine = true, shape = RoundedCornerShape(28.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(pacotes, key = { it.id }) { p ->
+                items(abas, key = { it.id }) { p ->
                     val (kc, ko) = corPacote(p.id); val sel = p.id == pacote
                     Row(Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).background(if (sel) kc else e.surface2).then(if (!sel) Modifier.border(1.dp, e.outlineS, RoundedCornerShape(26.dp)) else Modifier)
                         .clickable { pacote = p.id; busca = "" }.padding(start = 8.dp, end = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

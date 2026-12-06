@@ -38,7 +38,7 @@ val Int.dens: Float @Composable get() = this * LocalDensidade.current
 
 fun iconeDe(nome: String): ImageVector = when (nome) {
     "fig" -> Icons.Rounded.StickyNote2; "midia" -> Icons.Rounded.PermMedia; "grupo" -> Icons.Rounded.Groups
-    "diver" -> Icons.Rounded.Casino; "jogos" -> Icons.Rounded.Paid; "alertas" -> Icons.Rounded.NotificationsActive
+    "diver" -> Icons.Rounded.Casino; "jogos" -> Icons.Rounded.Paid; "alertas" -> Icons.Rounded.NotificationsActive; "todos" -> Icons.Rounded.Apps
     else -> Icons.Rounded.Bolt
 }
 

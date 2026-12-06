@@ -14,9 +14,6 @@ import org.json.JSONObject
 /** Estado do app inteiro. Tudo que o usuário muda é gravado na hora. */
 class Loja(app: Application) : AndroidViewModel(app) {
     val arm = Armazem(app)
-    val real = MotorReal(app, viewModelScope, { snapshot() }, { arm.ligado = it }, arm.ligado)
-    var motor: Motor = real
-
     val cfg = MutableStateFlow(arm.config())
     val bot = MutableStateFlow(arm.bot())
     val pacotes = MutableStateFlow(arm.comandos())
@@ -27,6 +24,10 @@ class Loja(app: Application) : AndroidViewModel(app) {
     val secoes = MutableStateFlow(carregarSecoes())
     val vistoCmds = MutableStateFlow(arm.flag("cmds"))
     val vistoMenu = MutableStateFlow(arm.flag("menu"))
+
+    // Depois de todo o estado acima: o motor lê a configuração já na inicialização (sessão conectada e bot ligado).
+    val real = MotorReal(app, viewModelScope, { snapshot() }, { arm.ligado = it }, arm.ligado)
+    var motor: Motor = real
     fun visitou(k: String) { if (k == "cmds" && !vistoCmds.value) { vistoCmds.value = true; arm.flag(k, true) }; if (k == "menu" && !vistoMenu.value) { vistoMenu.value = true; arm.flag(k, true) } }
 
     private fun carregarSecoes(nomeDe: (String) -> String = { it }): List<Secao> {

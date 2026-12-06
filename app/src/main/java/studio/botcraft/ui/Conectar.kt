@@ -49,8 +49,13 @@ fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
                 if (codigo == null) Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 3.dp); Text(t("est.conectandoD")) }
                 else {
                     val c = codigo!!
-                    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(m.primaryContainer).padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
-                        Text(c.take(4) + "-" + c.drop(4), fontSize = 40.sp, fontFamily = FontFamily.Monospace, color = m.onPrimaryContainer, letterSpacing = 3.sp)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+                        c.forEachIndexed { i, ch ->
+                            if (i == 4) Text("-", style = MaterialTheme.typography.headlineSmall, color = m.onSurfaceVariant)
+                            Box(Modifier.width(34.dp).height(52.dp).clip(RoundedCornerShape(12.dp)).background(m.primaryContainer), contentAlignment = Alignment.Center) {
+                                Text(ch.toString(), fontSize = 26.sp, fontFamily = FontFamily.Monospace, color = m.onPrimaryContainer)
+                            }
+                        }
                     }
                     BotaoSuave(if (copiado) t("con.copiado") else t("con.copiar"), { clip.setText(AnnotatedString(c)); copiado = true }, Modifier.fillMaxWidth(), Icons.Rounded.ContentCopy)
                     Cartao { listOf("con.s1", "con.s2", "con.s3", "con.s4").forEachIndexed { i, k ->

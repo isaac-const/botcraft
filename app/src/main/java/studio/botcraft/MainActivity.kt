@@ -8,10 +8,12 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.lifecycle.viewModelScope
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -32,6 +34,8 @@ class MainActivity : ComponentActivity() {
         registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) {}.launch(android.Manifest.permission.POST_NOTIFICATIONS)
         // Só em build de depuração: permite subir o motor por adb (am start --ez motor true).
         if (BuildConfig.DEBUG && intent.getBooleanExtra("motor", false)) studio.botcraft.motor.Servico.iniciar(this)
+        // Só em depuração: --ez demo true usa dados de exemplo (nada fala com o WhatsApp).
+        if (BuildConfig.DEBUG && intent.hasExtra("demo")) loja.motor = studio.botcraft.motor.MotorFalso(loja.viewModelScope, intent.getStringExtra("demo") != "off")
         setContent {
             val cfg by loja.cfg.collectAsState()
             TemaBotCraft(cfg) { Raiz(loja) }
@@ -67,7 +71,7 @@ private fun Raiz(l: Loja) {
             actions = { if (!voltar) IconButton({ tela = "ajustes" }) { Icon(Icons.Rounded.Settings, t("aj.titulo")) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)) },
         bottomBar = { if (!voltar) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-            listOf(Triple("home", Icons.Rounded.Home, "nav.inicio"), Triple("comandos", Icons.Rounded.GridView, "nav.comandos"), Triple("menu", Icons.Rounded.ChatBubble, "nav.menu"), Triple("plano", Icons.Rounded.Star, "nav.plano")).forEach { (id, ico, k) ->
+            listOf(Triple("home", Icons.Outlined.Home, "nav.inicio"), Triple("comandos", Icons.Outlined.GridView, "nav.comandos"), Triple("menu", Icons.Outlined.ChatBubbleOutline, "nav.menu"), Triple("plano", Icons.Outlined.StarOutline, "nav.plano")).forEach { (id, ico, k) ->
                 NavigationBarItem(tela == id, { ir(id) }, { BadgedBox({ if (id == "home" && atencao > 0) Badge { Text("$atencao") } }) { Icon(ico, null) } }, label = { Text(t(k)) })
             } } },
         snackbarHost = { SnackbarHost(snack) }, containerColor = MaterialTheme.colorScheme.background,

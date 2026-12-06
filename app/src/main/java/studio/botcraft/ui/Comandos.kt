@@ -75,17 +75,17 @@ fun TelaComandos(l: Loja) {
         if (lista.isEmpty()) Text(t("cmd.nenhum"), Modifier.padding(24.dp), color = m.onSurfaceVariant)
         else if (cfg.grade) LazyVerticalGrid(GridCells.Fixed(2), Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp, 0.dp, 18.dp, 24.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(2) }) { cab() }
-            gitems(lista, key = { it.k }) { c -> CmdCard(c, prefixo, corPacote(pacotes.first { p -> p.cmds.any { it.k == c.k } }.id), true, { l.ligarComando(c.k, it) }) { editando = c.k } }
+            gitems(lista, key = { it.k }) { c -> CmdCard(c, pacotes.first { p -> p.cmds.any { it.k == c.k } }.id, prefixo, corPacote(pacotes.first { p -> p.cmds.any { it.k == c.k } }.id), true, { l.ligarComando(c.k, it) }) { editando = c.k } }
         } else LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp, 0.dp, 18.dp, 24.dp), verticalArrangement = Arrangement.spacedBy(dens)) {
             item { cab() }
-            items(lista, key = { it.k }) { c -> CmdCard(c, prefixo, corPacote(pacotes.first { p -> p.cmds.any { it.k == c.k } }.id), false, { l.ligarComando(c.k, it) }) { editando = c.k } }
+            items(lista, key = { it.k }) { c -> CmdCard(c, pacotes.first { p -> p.cmds.any { it.k == c.k } }.id, prefixo, corPacote(pacotes.first { p -> p.cmds.any { it.k == c.k } }.id), false, { l.ligarComando(c.k, it) }) { editando = c.k } }
         }
     }
     editando?.let { k -> pacotes.flatMap { it.cmds }.firstOrNull { it.k == k }?.let { FolhaComando(it, prefixo, l) { editando = null } } }
 }
 
 @Composable
-private fun CmdCard(c: Comando, prefixo: String, cor: Pair<androidx.compose.ui.graphics.Color, androidx.compose.ui.graphics.Color>, grade: Boolean, aoLigar: (Boolean) -> Unit, abrir: () -> Unit) {
+private fun CmdCard(c: Comando, pacoteId: String, prefixo: String, cor: Pair<androidx.compose.ui.graphics.Color, androidx.compose.ui.graphics.Color>, grade: Boolean, aoLigar: (Boolean) -> Unit, abrir: () -> Unit) {
     val e = LocalExtras.current; val m = MaterialTheme.colorScheme
     val futuro = c.k !in Catalogo.implementados
     val corpo: @Composable () -> Unit = {
@@ -93,7 +93,7 @@ private fun CmdCard(c: Comando, prefixo: String, cor: Pair<androidx.compose.ui.g
         Text(t("c.${c.k}"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant, maxLines = if (grade) 3 else 2)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { if (c.admin) Tag(t("cmd.admins")); if (futuro) Tag(t("cmd.futuro"), e.surface3, m.onSurfaceVariant) }
     }
-    val ic: @Composable () -> Unit = { Box(Modifier.size(44.dp).clip(RoundedCornerShape(16.dp)).background(cor.first), contentAlignment = Alignment.Center) { Icon(Icons.Rounded.Bolt, null, Modifier.size(22.dp), tint = cor.second) } }
+    val ic: @Composable () -> Unit = { Box(Modifier.size(44.dp).clip(RoundedCornerShape(16.dp)).background(cor.first), contentAlignment = Alignment.Center) { Icon(iconeDe(pacoteId), null, Modifier.size(22.dp), tint = cor.second) } }
     if (grade) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(e.surface2).clickable(onClick = abrir).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { ic(); Spacer(Modifier.weight(1f)); Interruptor(c.on, c.aliases.first(), aoLigar) }
         corpo()

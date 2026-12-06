@@ -5,11 +5,11 @@ import kotlinx.coroutines.flow.*
 import studio.botcraft.dados.EstadoBot
 
 /** Dados de exemplo. Nada aqui fala com o WhatsApp. */
-class MotorFalso(private val escopo: CoroutineScope) : Motor {
-    override val estado = MutableStateFlow(EstadoBot.DESCONECTADO)
+class MotorFalso(private val escopo: CoroutineScope, conectadoInicial: Boolean = false) : Motor {
+    override val estado = MutableStateFlow(if (conectadoInicial) EstadoBot.CONECTADO else EstadoBot.DESCONECTADO)
     override val codigo = MutableStateFlow<String?>(null)
-    override val numero = MutableStateFlow<String?>(null)
-    override val conectado = MutableStateFlow(false)
+    override val numero = MutableStateFlow<String?>(if (conectadoInicial) "+55 •• •••• 4821" else null)
+    override val conectado = MutableStateFlow(conectadoInicial)
     override val erro = MutableStateFlow<String?>(null)
     override fun ligar() { if (!conectado.value) return; estado.value = EstadoBot.CONECTANDO; escopo.launch { delay(1200); estado.value = EstadoBot.CONECTADO } }
     override fun pausar() { estado.value = EstadoBot.DESCONECTADO }

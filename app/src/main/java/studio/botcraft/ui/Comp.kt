@@ -64,9 +64,9 @@ fun Secao(texto: String, modifier: Modifier = Modifier) =
 
 /** Círculo do estado, na cor que diz se está tudo bem. */
 @Composable
-fun Selo(estado: EstadoBot, tamanho: Int = 84) {
+fun Selo(estado: EstadoBot, tamanho: Int = 84, icone: ImageVector? = null) {
     val m = MaterialTheme.colorScheme; val e = LocalExtras.current
-    val (bg, fg, icone) = when (estado) {
+    val (bg, fg, icone0) = when (estado) {
         EstadoBot.CONECTADO -> Triple(m.primary, m.onPrimary, Icons.Rounded.Check)
         EstadoBot.CONECTANDO, EstadoBot.RECONECTANDO -> Triple(m.primaryContainer, m.onPrimaryContainer, Icons.Rounded.Sync)
         EstadoBot.DESCONECTADO -> Triple(e.surface3, m.onSurfaceVariant, Icons.Rounded.Pause)
@@ -74,7 +74,7 @@ fun Selo(estado: EstadoBot, tamanho: Int = 84) {
         else -> Triple(e.dangerC, e.onDangerC, Icons.Rounded.WarningAmber)
     }
     Box(Modifier.size(tamanho.dp).clip(CircleShape).background(bg), contentAlignment = Alignment.Center) {
-        Icon(icone, null, Modifier.size((tamanho * 0.5f).dp), tint = fg)
+        Icon(icone ?: icone0, null, Modifier.size((tamanho * 0.5f).dp), tint = fg)
     }
 }
 
@@ -114,10 +114,10 @@ fun Grupo(titulo: String? = null, conteudo: @Composable ColumnScope.() -> Unit) 
 fun Divisoria() = HorizontalDivider(color = LocalExtras.current.outlineS)
 
 @Composable
-fun Botao(texto: String, aoClicar: () -> Unit, modifier: Modifier = Modifier, ativo: Boolean = true, perigo: Boolean = false, icone: ImageVector? = null) {
+fun Botao(texto: String, aoClicar: () -> Unit, modifier: Modifier = Modifier, ativo: Boolean = true, perigo: Boolean = false, icone: ImageVector? = null, cores: ButtonColors? = null) {
     val e = LocalExtras.current
     Button(aoClicar, modifier.heightIn(min = 52.dp), enabled = ativo, shape = RoundedCornerShape(28.dp),
-        colors = if (perigo) ButtonDefaults.buttonColors(containerColor = e.danger, contentColor = e.onDanger) else ButtonDefaults.buttonColors()) {
+        colors = cores ?: if (perigo) ButtonDefaults.buttonColors(containerColor = e.danger, contentColor = e.onDanger) else ButtonDefaults.buttonColors()) {
         if (icone != null) { Icon(icone, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
         Text(texto, style = MaterialTheme.typography.labelLarge)
     }

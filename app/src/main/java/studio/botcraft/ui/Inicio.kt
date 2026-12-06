@@ -43,12 +43,10 @@ fun TelaInicio(l: Loja, ir: (String) -> Unit) {
         val corCartao = when (estado) { EstadoBot.CONECTADO -> m.primaryContainer; EstadoBot.PAUSADO -> e.warnC; EstadoBot.EXPIRADA, EstadoBot.RECUSADA -> e.dangerC; else -> e.surface2 }
         val corTexto = when (estado) { EstadoBot.CONECTADO -> m.onPrimaryContainer; EstadoBot.PAUSADO -> e.onWarnC; EstadoBot.EXPIRADA, EstadoBot.RECUSADA -> e.onDangerC; else -> m.onSurface }
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(44.dp)).background(corCartao).padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Selo(estado, 72)
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(t("est.$ek"), style = MaterialTheme.typography.headlineMedium, color = corTexto)
-                    Text(if (estado == EstadoBot.CONECTADO) t("con.prontoD") else t("est.${ek}D"), style = MaterialTheme.typography.bodyMedium, color = corTexto)
-                }
+            Selo(estado, 88)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(t("est.$ek"), style = MaterialTheme.typography.displaySmall, color = corTexto)
+                Text(if (estado == EstadoBot.CONECTADO) t("con.prontoD") else t("est.${ek}D"), style = MaterialTheme.typography.bodyLarge, color = corTexto)
             }
             val rotulo = t("est.${ek}A")
             if (conectado || estado == EstadoBot.EXPIRADA) Botao(rotulo, {
@@ -56,8 +54,8 @@ fun TelaInicio(l: Loja, ir: (String) -> Unit) {
                     EstadoBot.CONECTADO, EstadoBot.CONECTANDO, EstadoBot.RECONECTANDO -> l.motor.pausar()
                     EstadoBot.EXPIRADA -> ir("conectar")
                     else -> l.motor.ligar()
-                } }, Modifier.fillMaxWidth())
-            else Botao(t("ck.conectar"), { ir("conectar") }, Modifier.fillMaxWidth())
+                } }, Modifier.heightIn(min = 56.dp), cores = ButtonDefaults.buttonColors(containerColor = corTexto, contentColor = corCartao))
+            else Botao(t("ck.conectar"), { ir("conectar") }, Modifier.heightIn(min = 56.dp))
             if (numero != null) Text(t("ini.numero") + ": " + numero, style = MaterialTheme.typography.bodySmall, color = corTexto)
         }
 

@@ -22,7 +22,7 @@ fun TelaBoas(ciente: Boolean, aoCiente: (Boolean) -> Unit, aoSeguir: () -> Unit)
     val e = LocalExtras.current; val m = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize().systemBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         Spacer(Modifier.height(12.dp))
-        Selo(EstadoBot.CONECTADO, 84)
+        Selo(EstadoBot.CONECTADO, 84, Icons.Rounded.Bolt)
         Text(t("boas.titulo"), style = MaterialTheme.typography.displaySmall)
         Text(t("boas.sub"), style = MaterialTheme.typography.bodyLarge, color = m.onSurfaceVariant)
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

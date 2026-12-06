@@ -10,6 +10,7 @@ const hoje = () => { const n = new Date(); return `${n.getFullYear()}-${String(n
 const nivelDe = (xp) => Math.floor(Math.sqrt(xp / 50));
 const barra = (p, n = 10) => '█'.repeat(Math.round(p * n)) + '░'.repeat(n - Math.round(p * n));
 
+const PADRAO_BOAS = 'Bem-vindo(a) ao grupo, {nome}! 👋';
 const BOLA = ['Sim, com certeza.', 'Tudo indica que sim.', 'Pode apostar.', 'Sem dúvida.', 'Talvez.', 'Pergunte de novo mais tarde.', 'Melhor não contar agora.', 'Não conte com isso.', 'Minha resposta é não.', 'Duvido muito.', 'As chances são boas.', 'Os sinais dizem que não.'];
 const MICOS = ['mande um áudio cantando um trecho de música', 'conte seu maior mico', 'troque a foto do perfil por uma escolhida pelo grupo por 1 hora', 'mande um elogio sincero para a última pessoa que falou', 'diga uma verdade que ninguém sabe', 'faça 10 flexões e prove', 'fale só em rima nas próximas 5 mensagens', 'conte qual foi a última coisa que pesquisou no celular', 'mande a última foto da galeria', 'imite um animal em áudio'];
 const SHIP = [[0, 'Melhor ficarem só na amizade.'], [30, 'Dá pra tentar com muito esforço.'], [50, 'Tem potencial!'], [70, 'Combinam bastante.'], [90, 'Casal perfeito!']];
@@ -114,6 +115,12 @@ module.exports = (env) => {
       await resp(c, `⏰ Combinado! Aviso às ${String(h.getHours()).padStart(2, '0')}:${String(h.getMinutes()).padStart(2, '0')}${h.toDateString() !== new Date().toDateString() ? ' do dia ' + h.getDate() + '/' + (h.getMonth() + 1) : ''}. O bot precisa estar ligado nessa hora.`); return true;
     },
 
+    async boasvindas(c) {
+      const g = db.g(c.jid), a = c.args.trim();
+      if (a === 'padrao') { delete g.boas; db.salvar(); await resp(c, 'Voltei ao texto padrão de boas-vindas.'); return true; }
+      if (a) { g.boas = a.slice(0, 500); db.salvar(); await resp(c, '👋 Texto de boas-vindas salvo. Use {nome} para marcar quem entrar.'); return true; }
+      await resp(c, '👋 Texto atual:\n' + (g.boas || PADRAO_BOAS) + `\n\nPara mudar: ${c.pre}${c.nome} seu texto com {nome}. Para voltar: ${c.pre}${c.nome} padrao`); return true;
+    },
     async sorteio(c) {
       const a = c.args.trim();
       if (a) { const l = a.split(/\s*,\s*|\s+ou\s+/i).filter(Boolean); await resp(c, `🎲 Sorteado: *${pick(l.length > 1 ? l : a.split(/\s+/))}*`); return true; }
@@ -240,5 +247,10 @@ module.exports = (env) => {
     }
   }
 
-  return { H, meta, ehAdmin, enviar, ganharXp, tique, idDe, arroba, hoje: () => hoje(), norm };
+  async function entrou(jid, quem) {
+    const g = db.g(jid), t = (g.boas || PADRAO_BOAS);
+    await enviar(jid, { text: t.replace(/\{nome\}/gi, arroba(quem)), mentions: [quem] });
+  }
+
+  return { entrou, H, meta, ehAdmin, enviar, ganharXp, tique, idDe, arroba, hoje: () => hoje(), norm };
 };

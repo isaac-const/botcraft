@@ -117,7 +117,7 @@
     <string name="c_aniversarios">Guarda aniversários: !niver 25/12 Ana. Sozinho, mostra os próximos.</string>
     <string name="c_lembretes">Lembrete: !lembrar 30m beber água ou !lembrar 18:30 reunião.</string>
     <string name="c_todos">Marca todo mundo do grupo.</string>
-    <string name="c_boasvindas">Recebe quem entra no grupo.</string>
+    <string name="c_boasvindas">Recebe quem entra no grupo. Admin muda o texto: !boasvindas Oi %1$s!</string>
     <string name="c_sorteio">Sorteia alguém do grupo ou uma opção: !sorteio pizza, sushi.</string>
     <string name="c_ship">Mede a química entre duas pessoas: !ship \@ana \@leo.</string>
     <string name="c_roleta">Roleta russa do grupo: sorteia quem paga o mico.</string>

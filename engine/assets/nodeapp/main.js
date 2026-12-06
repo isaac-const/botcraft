@@ -89,6 +89,10 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
     sock = s; abrindo = false; prontoParaCodigo = false; reabrir = false;
     s.ev.on('creds.update', async () => { await auth.saveCreds(); est.registrado = !!auth.state.creds.registered; salvar(); });
     s.ev.on('messages.upsert', aoReceber);
+    s.ev.on('group-participants.update', async (u) => {
+      if (u.action !== 'add' || !cfg.ligado || !ligado('boasvindas') || silencioAgora()) return;
+      for (const p of u.participants) { const id = typeof p === 'string' ? p : p.id; try { await C.entrou(u.id, id); } catch (e) { log('boas-vindas: ' + e.message); } }
+    });
     s.ev.on('connection.update', async (u) => {
       if (s !== sock) return;
       if (u.qr) prontoParaCodigo = true;

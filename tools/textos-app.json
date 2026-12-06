@@ -7,6 +7,7 @@
  "c.antilink": "Apaga links de quem não é admin (o bot precisa ser admin).",
  "c.aniversarios": "Guarda aniversários: !niver 25/12 Ana. Sozinho, mostra os próximos.",
  "c.lembretes": "Lembrete: !lembrar 30m beber água ou !lembrar 18:30 reunião.",
+ "c.boasvindas": "Recebe quem entra no grupo. Admin muda o texto: !boasvindas Oi {nome}!",
  "c.sorteio": "Sorteia alguém do grupo ou uma opção: !sorteio pizza, sushi.",
  "c.ship": "Mede a química entre duas pessoas: !ship @ana @leo.",
  "c.roleta": "Roleta russa do grupo: sorteia quem paga o mico.",

@@ -72,7 +72,7 @@ private fun Raiz(l: Loja) {
         topBar = { TopAppBar(title = {
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (tela == "home" || tela == "comandos" || tela == "menu") LogoMarca()
-                    Text(titulo, style = MaterialTheme.typography.titleLarge)
+                    Text(titulo, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 5.dp))
                 } },
             navigationIcon = { if (seta) IconButton({ if (tela == "ajustes" && sub != null) sub = null else tela = "home" }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t("voltar")) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)) },

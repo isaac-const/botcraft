@@ -9,7 +9,7 @@ def mistura(a, b, t):
     ca = [int(a[k:k+2], 16) for k in (1, 3, 5)]; cb = [int(b[k:k+2], 16) for k in (1, 3, 5)]
     return "#" + "".join(f"{round(x*(1-t)+y*t):02X}" for x, y in zip(ca, cb))
 
-def corpo(f, c, y0=140, y1=428, canto=80):
+def corpo(f, c, y0=140, y1=428, canto=92):
     """Figurinha: quadrado arredondado com o canto de baixo à direita dobrado.
     A aba é o canto refletido na diagonal: seus vértices ficam exatamente sobre o contorno do corpo (sem traço, para não vazar)."""
     aba = mistura(f, c, .45); r = 80; rr = 9

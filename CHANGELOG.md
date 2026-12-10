@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.8.3] - 2026-12-10
+### Corrigido
+- A dobradura da marca sumia no canto de cima (mesma cor do corpo); agora aparece mais clara e um pouco maior, em todos os ícones.
+- O nome do app na barra de cima fica alinhado com o corpo do bot.
+
 ## [0.8.2] - 2026-12-10
 ### Alterado
 - A marca no canto de cima agora aparece sem o quadrado de fundo, só o bot, na cor de destaque do tema.

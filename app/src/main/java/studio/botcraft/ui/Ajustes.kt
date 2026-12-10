@@ -37,7 +37,7 @@ private fun Raiz(l: Loja, abrir: (String?) -> Unit, ir: (String) -> Unit, nada: 
     val conectado by l.motor.conectado.collectAsState()
     Grupo(t("aj.s.conta")) {
         Linha(Icons.Rounded.Mail, t("aj.email"), "{e-mail}", aoClicar = nada); Divisoria()
-        Linha(Icons.Rounded.Star, t("aj.plano"), t("aj.planoD", "{dias}"), aoClicar = { ir("plano") })
+        Linha(Icons.Rounded.Favorite, t("aj.plano"), t("aj.planoD"), aoClicar = { ir("apoiar") })
     }
     Grupo(t("aj.s.bot")) { Linha(Icons.Rounded.SmartToy, t("aj.s.bot"), t("aj.d.bot"), aoClicar = { abrir("bot") }) }
     Grupo(t("aj.s.dados")) { Linha(Icons.Rounded.Storage, t("aj.s.dados"), t("aj.d.dados"), aoClicar = { abrir("dados") }) }

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.0] - 2026-12-10
+### Alterado
+- O app é grátis e vive de doações: a aba "Plano" (teste, Pro, preço) virou "Apoiar", sem limite, teste ou assinatura. O botão de doação fica desligado até o link ser definido em `LINK_APOIO` (`ui/Apoiar.kt`).
+
 ## [0.5.0] - 2026-12-10
 ### Adicionado
 - Aba **QR** na tela Conectar, para quem tem a conta do WhatsApp em outro celular: o app mostra o QR do WhatsApp (muda sozinho) e o outro aparelho escaneia. No mesmo celular continua o código.

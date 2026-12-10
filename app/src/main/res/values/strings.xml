@@ -239,8 +239,8 @@
     <string name="aj_s_sobre">Sobre</string>
     <string name="aj_s_risco">Zona de risco</string>
     <string name="aj_email">E-mail da conta</string>
-    <string name="aj_plano">Plano</string>
-    <string name="aj_planoD">Teste grátis: restam %1$s dias</string>
+    <string name="aj_plano">Apoiar o BotCraft</string>
+    <string name="aj_planoD">O app é grátis. Ajude com uma doação.</string>
     <string name="aj_sair">Sair da conta</string>
     <string name="aj_numero">Número conectado</string>
     <string name="aj_numeroD">+55 •• •••• 4821 · dados de exemplo</string>
@@ -360,4 +360,11 @@
     <string name="con_q2">Toque em Aparelhos conectados.</string>
     <string name="con_q3">Toque em Conectar um aparelho.</string>
     <string name="con_q4">Aponte a câmera para o QR desta tela.</string>
+    <string name="nav_apoiar">Apoiar</string>
+    <string name="ap_h">O BotCraft é grátis</string>
+    <string name="ap_d">Sem assinatura, sem limite e sem anúncio. Se ele te ajudou, uma doação paga as horas de desenvolvimento e mantém o app vivo.</string>
+    <string name="ap_b">Apoiar com uma doação</string>
+    <string name="ap_breve">O link de doação ainda não foi definido.</string>
+    <string name="ap_uso">Doar é opcional e não muda nada no que o bot faz. O valor vai para manter e melhorar o app.</string>
+    <string name="ap_risco">Lembrete: o app usa uma conexão não oficial com o WhatsApp, e o número pode ser bloqueado. A doação não muda esse risco.</string>
 </resources>

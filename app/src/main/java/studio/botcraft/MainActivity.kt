@@ -71,7 +71,7 @@ private fun Raiz(l: Loja) {
             actions = { if (!voltar) IconButton({ tela = "ajustes" }) { Icon(Icons.Rounded.Settings, t("aj.titulo")) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)) },
         bottomBar = { if (!voltar) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-            listOf(Triple("home", Icons.Outlined.Home, "nav.inicio"), Triple("comandos", Icons.Outlined.GridView, "nav.comandos"), Triple("menu", Icons.Outlined.ChatBubbleOutline, "nav.menu"), Triple("plano", Icons.Outlined.StarOutline, "nav.plano")).forEach { (id, ico, k) ->
+            listOf(Triple("home", Icons.Outlined.Home, "nav.inicio"), Triple("comandos", Icons.Outlined.GridView, "nav.comandos"), Triple("menu", Icons.Outlined.ChatBubbleOutline, "nav.menu"), Triple("apoiar", Icons.Outlined.FavoriteBorder, "nav.apoiar")).forEach { (id, ico, k) ->
                 NavigationBarItem(tela == id, { ir(id) }, { BadgedBox({ if (id == "home" && atencao > 0) Badge { Text("$atencao") } }) { Icon(ico, null) } }, label = { Text(t(k)) })
             } } },
         snackbarHost = { SnackbarHost(snack) }, containerColor = MaterialTheme.colorScheme.background,
@@ -83,7 +83,7 @@ private fun Raiz(l: Loja) {
                 "comandos" -> TelaComandos(l)
                 "grupos" -> TelaGrupos(l)
                 "menu" -> TelaMenu(l)
-                "plano" -> TelaPlano()
+                "apoiar" -> TelaApoiar()
                 "ajustes" -> TelaAjustes(l, sub, { sub = it }, ir) { msg -> escopo.launch { snack.showSnackbar(msg) } }
             }
         }

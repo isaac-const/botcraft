@@ -1,7 +1,14 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// Chave de assinatura própria: lida de ~/.botcraft-assinatura (fora do repositório). Sem ela o release cai na chave debug, só para testes.
+val chaveRelease: Properties? = File(System.getProperty("user.home"), ".botcraft-assinatura/assinatura.properties").takeIf { it.exists() }
+    ?.let { f -> Properties().also { p -> f.inputStream().use { p.load(it) } } }
 
 android {
     namespace = "studio.botcraft"
@@ -11,8 +18,8 @@ android {
         applicationId = "studio.botcraft"
         minSdk = 30
         targetSdk = 36
-        versionCode = (findProperty("codigoTeste") as String?)?.toInt() ?: 24
-        versionName = (findProperty("versaoTeste") as String?) ?: "0.15.0" // -PversaoTeste=0.9.9 só para testar o aviso de atualização
+        versionCode = (findProperty("codigoTeste") as String?)?.toInt() ?: 25
+        versionName = (findProperty("versaoTeste") as String?) ?: "0.16.0" // -PversaoTeste=0.9.9 só para testar o aviso de atualização
         // ./gradlew -Pabi=arm64-v8a gera um APK só para celular (bem menor, com bibliotecas compactadas).
         ndk { abiFilters += ((findProperty("abi") as String?)?.split(",") ?: listOf("x86_64", "arm64-v8a")) }
         externalNativeBuild { cmake { arguments += "-DANDROID_STL=c++_shared" } }
@@ -22,13 +29,18 @@ android {
     sourceSets["main"].jniLibs.srcDir("../engine/libnode/bin")
     // O motor vai para o APK sem o que o Node não usa (mapas, tipos, testes, docs, sharp). Ver prepararMotor abaixo.
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("motor-assets").get().asFile)
+    if (chaveRelease != null) signingConfigs.create("release") {
+        storeFile = file(chaveRelease.getProperty("storeFile")); storePassword = chaveRelease.getProperty("storePassword")
+        keyAlias = chaveRelease.getProperty("keyAlias"); keyPassword = chaveRelease.getProperty("keyPassword")
+    }
     buildTypes {
         release {
             isDebuggable = findProperty("depuravel") != null // só para testar o release (R8) no emulador: -Pdepuravel=1
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug") // chave de teste; a chave própria vem antes de publicar
+            // Chave própria se existir em ~/.botcraft-assinatura (fora do repositório); sem ela, cai na chave debug (só para testes locais).
+            signingConfig = if (chaveRelease != null) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }
     compileOptions {
@@ -59,6 +71,7 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.core:core-ktx:1.19.1")
+    implementation("androidx.work:work-runtime-ktx:2.12.0") // verificação diária de versão nova
     implementation("com.google.zxing:core:3.5.3") // só o gerador de QR da tela Conectar
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")

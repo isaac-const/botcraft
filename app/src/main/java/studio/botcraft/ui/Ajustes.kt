@@ -48,6 +48,8 @@ private fun Raiz(l: Loja, abrir: (String?) -> Unit, ir: (String) -> Unit, nada: 
         Linha(Icons.Rounded.SystemUpdate, t("up.verificar"),
             when { verif -> t("up.verificando"); res == "erro" -> t("up.erro"); temNova -> t("up.disponivel", nova!!.versao); res == "atual" -> t("up.atual", BuildConfig.VERSION_NAME); else -> t("up.sub", BuildConfig.VERSION_NAME) },
             aviso = temNova, aoClicar = { if (temNova) ir("novidades") else l.verificarAtualizacao(true) })
+        val avisoAtu by l.avisoAtu.collectAsState()
+        Linha(Icons.Rounded.NotificationsActive, t("up.avisoAtu"), t("up.avisoAtuD"), fim = { Interruptor(avisoAtu, t("up.avisoAtu"), { v -> l.mudarAvisoAtu(v) }) })
         Linha(Icons.Rounded.NewReleases, t("nv.linha"), t("nv.linhaD"), aoClicar = { ir("novidades") })
         Linha(Icons.Rounded.HelpOutline, t("aj.s.ajuda"), t("aj.d.ajuda"), aoClicar = { abrir("ajuda") })
         Linha(Icons.Rounded.Info, t("aj.s.sobre"), t("aj.d.sobre"), aoClicar = { abrir("sobre") })

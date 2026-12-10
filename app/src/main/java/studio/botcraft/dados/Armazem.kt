@@ -21,6 +21,10 @@ class Armazem(ctx: Context) {
     var novaVersao: String? get() = p.getString("nova", null); set(v) = p.edit().putString("nova", v).apply()
     /** Histórico de releases (JSON), guardado para a tela Novidades abrir na hora e funcionar sem internet. */
     var historico: String? get() = p.getString("historico", null); set(v) = p.edit().putString("historico", v).apply()
+    /** Avisar por notificação quando sair versão nova (verificação diária em segundo plano). */
+    var avisarAtualizacao: Boolean get() = p.getBoolean("avisarAtu", true); set(v) = p.edit().putBoolean("avisarAtu", v).apply()
+    /** Última versão sobre a qual já avisamos, para não repetir a notificação. */
+    var versaoAvisada: String? get() = p.getString("avisada", null); set(v) = p.edit().putString("avisada", v).apply()
     var versaoIgnorada: String? get() = p.getString("ignorada", null); set(v) = p.edit().putString("ignorada", v).apply()
 
     fun flag(k: String) = p.getBoolean("f_$k", false)

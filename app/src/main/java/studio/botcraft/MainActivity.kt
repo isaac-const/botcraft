@@ -1,6 +1,7 @@
 package studio.botcraft
 
 import androidx.compose.runtime.saveable.rememberSaveable
+import android.content.Intent
 import android.os.Bundle
 import android.os.PowerManager
 import androidx.activity.ComponentActivity
@@ -30,14 +31,18 @@ import studio.botcraft.ui.*
 
 class MainActivity : ComponentActivity() {
     private val loja: Loja by viewModels()
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); i.getStringExtra(studio.botcraft.dados.AvisoAtualizacao.EXTRA_IR)?.let { loja.abrirTela.value = it } }
     /** Aplica o idioma escolhido (também define a direção do texto, para árabe e similares). */
     override fun attachBaseContext(b: android.content.Context) { super.attachBaseContext(Idiomas.contexto(b, Idiomas.efetivoApp(b))) }
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         enableEdgeToEdge()
+        intent.getStringExtra(studio.botcraft.dados.AvisoAtualizacao.EXTRA_IR)?.let { loja.abrirTela.value = it }
         registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) {}.launch(android.Manifest.permission.POST_NOTIFICATIONS)
         // Só em build de depuração: permite subir o motor por adb (am start --ez motor true).
         if (BuildConfig.DEBUG && intent.getBooleanExtra("motor", false)) studio.botcraft.motor.Servico.iniciar(this)
+        // Só em depuração: --ez verificarAgora true roda a verificação em segundo plano (notificação de versão nova) na hora.
+        if (BuildConfig.DEBUG && intent.getBooleanExtra("verificarAgora", false)) androidx.work.WorkManager.getInstance(this).enqueue(androidx.work.OneTimeWorkRequestBuilder<studio.botcraft.dados.AvisoAtualizacao.Verificador>().build())
         // Só em depuração: --ez demo true usa dados de exemplo (nada fala com o WhatsApp).
         if (BuildConfig.DEBUG && intent.hasExtra("demo")) {
             loja.motor = studio.botcraft.motor.MotorFalso(loja.viewModelScope, intent.getStringExtra("demo") != "off")
@@ -66,6 +71,8 @@ private fun Raiz(l: Loja) {
     val ctx = LocalContext.current
     val ciente by l.ciente.collectAsState(); val conectado by l.motor.conectado.collectAsState(); val estado by l.motor.estado.collectAsState(); val bateriaOk by l.bateriaOk.collectAsState()
     var tela by rememberSaveable { mutableStateOf(if (!l.ciente.value) "boas" else "home") }
+    val pedida by l.abrirTela.collectAsState()
+    LaunchedEffect(pedida) { pedida?.let { if (l.ciente.value) tela = it; l.abrirTela.value = null } }
     var sub by rememberSaveable { mutableStateOf<String?>(null) }
     val snack = remember { SnackbarHostState() }; val escopo = rememberCoroutineScope()
 

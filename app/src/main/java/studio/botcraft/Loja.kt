@@ -34,7 +34,11 @@ class Loja(app: Application) : AndroidViewModel(app) {
     val verificando = MutableStateFlow(false)
     /** Instala a atualização por dentro do app (baixa o APK e entrega ao instalador do Android). */
     val atualizador = studio.botcraft.dados.Atualizador(app)
-    init { viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { atualizador.limparAntigos(BuildConfig.VERSION_NAME) } }
+    val avisoAtu = MutableStateFlow(arm.avisarAtualizacao)
+    /** Tela que uma notificação pediu para abrir (ex.: "novidades"); a tela principal consome e zera. */
+    val abrirTela = MutableStateFlow<String?>(null)
+    fun mudarAvisoAtu(v: Boolean) { avisoAtu.value = v; arm.avisarAtualizacao = v; studio.botcraft.dados.AvisoAtualizacao.agendar(getApplication(), v) }
+    init { viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { atualizador.limparAntigos(BuildConfig.VERSION_NAME); studio.botcraft.dados.AvisoAtualizacao.agendar(app, arm.avisarAtualizacao) } }
     /** Histórico de versões para a tela Novidades: o que está guardado aparece na hora e a internet atualiza. */
     val historico = MutableStateFlow(studio.botcraft.dados.Versao.lista(arm.historico))
     val carregandoHistorico = MutableStateFlow(false)

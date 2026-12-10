@@ -28,6 +28,12 @@ class Loja(app: Application) : AndroidViewModel(app) {
     val vistoMenu = MutableStateFlow(arm.flag("menu"))
     val idiomaApp = MutableStateFlow(arm.idiomaApp)
     val idiomaBot = MutableStateFlow(arm.idiomaBot)
+    /** Versão nova achada nos releases do GitHub (guardada, para o cartão aparecer logo ao abrir). */
+    val nova = MutableStateFlow(Nova.de(arm.novaVersao))
+    val ignorada = MutableStateFlow(arm.versaoIgnorada)
+    val verificando = MutableStateFlow(false)
+    /** Resultado da última verificação: "atual", "nova" ou "erro" (null = ainda não verificou nesta sessão). */
+    val resultadoVerif = MutableStateFlow<String?>(null)
 
     // Depois de todo o estado acima: o motor lê a configuração já na inicialização (sessão conectada e bot ligado).
     val real = MotorReal(app, viewModelScope, { snapshot() }, { arm.ligado = it }, arm.ligado)
@@ -54,13 +60,31 @@ class Loja(app: Application) : AndroidViewModel(app) {
                 cs.forEach { sb.append("\n").append(pre).append(apelidoNoIdioma(it, lg)) }
             }
         }
-        return sb.append("\n\n").append(txl(ctx, lg, "menu.chamar")).toString()
+        return sb.append("\n\n").append(txl(ctx, lg, "menu.chamar")).append("\n\n").append(txl(ctx, lg, "menu.rodape")).append("\n").append(Atualizacao.LINK_REPO).toString()
     }
     /** Apelido que o menu mostra: o do idioma do bot, a não ser que o usuário tenha mudado os apelidos do comando. */
     private fun apelidoNoIdioma(c: Comando, lg: String): String {
         if (c.aliases != Catalogo.padrao(c.k)) return c.aliases.first()
         val t = txl(getApplication(), lg, "an.${c.k}")
         return if (t == "an.${c.k}") c.aliases.first() else t.substringBefore(',').trim()
+    }
+    /** Há versão nova (maior que a instalada) e o usuário não a ignorou. */
+    fun novaVisivel(n: Nova?, ign: String?) = n != null && Atualizacao.maisNova(n.versao, BuildConfig.VERSION_NAME) && ign != n.versao
+    fun ignorarNova() { nova.value?.let { ignorada.value = it.versao; arm.versaoIgnorada = it.versao } }
+    /** Verifica uma vez por dia (ao abrir o app). [manual] ignora o intervalo e mostra o resultado nos Ajustes. */
+    fun verificarAtualizacao(manual: Boolean) {
+        if (real.demo || verificando.value) return
+        if (!manual && System.currentTimeMillis() - arm.ultimaVerificacao < 20 * 3_600_000L) return
+        verificando.value = true
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            try {
+                val n = Atualizacao.buscar()
+                arm.ultimaVerificacao = System.currentTimeMillis()
+                arm.novaVersao = n?.json(); nova.value = n
+                if (manual) { resultadoVerif.value = if (novaVisivel(n, null)) "nova" else "atual"; if (novaVisivel(n, null)) { ignorada.value = null; arm.versaoIgnorada = null } }
+            } catch (e: Exception) { if (manual) resultadoVerif.value = "erro" }
+            verificando.value = false
+        }
     }
     fun mudarIdiomaApp(cod: String) { Idiomas.definirApp(getApplication(), cod); idiomaApp.value = cod; motor.configMudou() }
     fun mudarIdiomaBot(cod: String) { Idiomas.definirBot(getApplication(), cod); idiomaBot.value = cod; motor.configMudou() }

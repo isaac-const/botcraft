@@ -315,4 +315,16 @@
     <string name="an_termo">parola</string>
     <string name="an_ativar">attiva</string>
     <string name="an_desativar">disattiva</string>
+    <string name="up_titulo">Nuova versione %1$s</string>
+    <string name="up_novidades">Novità</string>
+    <string name="up_baixar">Scarica aggiornamento</string>
+    <string name="up_ignorar">Ignora</string>
+    <string name="up_verificar">Cerca aggiornamenti</string>
+    <string name="up_verificando">Controllo…</string>
+    <string name="up_atual">Hai la versione più recente (%1$s).</string>
+    <string name="up_disponivel">Nuova versione %1$s disponibile. Tocca per scaricare.</string>
+    <string name="up_erro">Impossibile controllare ora. Controlla Internet.</string>
+    <string name="up_sub">Versione installata: %1$s</string>
+    <string name="menu_rodape">🤖 Creato con BotCraft Studio</string>
+    <string name="aj_s_atualizacoes">Aggiornamenti</string>
 </resources>

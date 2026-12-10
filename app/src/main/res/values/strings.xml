@@ -315,4 +315,16 @@
     <string name="con_erroCodigo">Could not generate the code. Check the number and your internet and try again.</string>
     <string name="cmd_usouEm">%1$s in %2$s</string>
     <string name="cmd_usouPriv">%1$s in private chat</string>
+    <string name="up_titulo">New version %1$s</string>
+    <string name="up_novidades">What\'s new</string>
+    <string name="up_baixar">Download update</string>
+    <string name="up_ignorar">Ignore</string>
+    <string name="up_verificar">Check for updates</string>
+    <string name="up_verificando">Checking…</string>
+    <string name="up_atual">You are on the latest version (%1$s).</string>
+    <string name="up_disponivel">New version %1$s available. Tap to download.</string>
+    <string name="up_erro">Could not check right now. Check your internet.</string>
+    <string name="up_sub">Installed version: %1$s</string>
+    <string name="menu_rodape">🤖 Made with BotCraft Studio</string>
+    <string name="aj_s_atualizacoes">Updates</string>
 </resources>

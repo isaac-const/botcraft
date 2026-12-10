@@ -17,6 +17,10 @@ class Armazem(ctx: Context) {
     var idiomaApp: String get() = p.getString("idiomaApp", "auto")!!; set(v) = p.edit().putString("idiomaApp", v).apply()
     var idiomaBot: String get() = p.getString("idiomaBot", "auto")!!; set(v) = p.edit().putString("idiomaBot", v).apply()
 
+    var ultimaVerificacao: Long get() = p.getLong("verif", 0L); set(v) = p.edit().putLong("verif", v).apply()
+    var novaVersao: String? get() = p.getString("nova", null); set(v) = p.edit().putString("nova", v).apply()
+    var versaoIgnorada: String? get() = p.getString("ignorada", null); set(v) = p.edit().putString("ignorada", v).apply()
+
     fun flag(k: String) = p.getBoolean("f_$k", false)
     fun flag(k: String, v: Boolean) = p.edit().putBoolean("f_$k", v).apply()
 

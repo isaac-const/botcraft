@@ -36,11 +36,22 @@ fun TelaAjustes(l: Loja, sub: String?, abrir: (String?) -> Unit, ir: (String) ->
 private fun Raiz(l: Loja, abrir: (String?) -> Unit, ir: (String) -> Unit, nada: () -> Unit) {
     val conectado by l.motor.conectado.collectAsState()
     BlocoApoio()
-    Grupo(t("aj.s.bot")) { Linha(Icons.Rounded.SmartToy, t("aj.s.bot"), t("aj.d.bot"), aoClicar = { abrir("bot") }) }
-    Grupo(t("aj.s.dados")) { Linha(Icons.Rounded.Storage, t("aj.s.dados"), t("aj.d.dados"), aoClicar = { abrir("dados") }) }
-    Grupo(t("aj.s.app")) { Linha(Icons.Rounded.Palette, t("aj.pers"), t("aj.d.app"), aoClicar = { abrir("app") }) }
-    Grupo(t("aj.s.ajuda")) { Linha(Icons.Rounded.HelpOutline, t("aj.s.ajuda"), t("aj.d.ajuda"), aoClicar = { abrir("ajuda") }); Divisoria(); Linha(Icons.Rounded.Info, t("aj.s.sobre"), t("aj.d.sobre"), aoClicar = { abrir("sobre") }) }
-    Grupo { Linha(Icons.Rounded.WarningAmber, t("aj.s.risco"), perigo = true, aoClicar = { abrir("risco") }) }
+    // Lista simples, sem títulos de seção nem linhas: cada item já diz o que é.
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    val nova by l.nova.collectAsState(); val verif by l.verificando.collectAsState(); val res by l.resultadoVerif.collectAsState()
+    val temNova = l.novaVisivel(nova, null)
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Linha(Icons.Rounded.SmartToy, t("aj.s.bot"), t("aj.d.bot"), aoClicar = { abrir("bot") })
+        SeletorIdioma(l, bot = false)
+        Linha(Icons.Rounded.Storage, t("aj.s.dados"), t("aj.d.dados"), aoClicar = { abrir("dados") })
+        Linha(Icons.Rounded.Palette, t("aj.pers"), t("aj.d.app"), aoClicar = { abrir("app") })
+        Linha(Icons.Rounded.SystemUpdate, t("up.verificar"),
+            when { verif -> t("up.verificando"); res == "erro" -> t("up.erro"); temNova -> t("up.disponivel", nova!!.versao); res == "atual" -> t("up.atual", BuildConfig.VERSION_NAME); else -> t("up.sub", BuildConfig.VERSION_NAME) },
+            aviso = temNova, aoClicar = { if (temNova) uri.openUri(nova!!.apk ?: nova!!.link) else l.verificarAtualizacao(true) })
+        Linha(Icons.Rounded.HelpOutline, t("aj.s.ajuda"), t("aj.d.ajuda"), aoClicar = { abrir("ajuda") })
+        Linha(Icons.Rounded.Info, t("aj.s.sobre"), t("aj.d.sobre"), aoClicar = { abrir("sobre") })
+        Linha(Icons.Rounded.WarningAmber, t("aj.s.risco"), perigo = true, aoClicar = { abrir("risco") })
+    }
 }
 
 @Composable
@@ -96,7 +107,6 @@ private fun Aparencia(l: Loja) {
         Linha(Icons.Rounded.Checklist, t("b.checklist"), fim = { Interruptor(cfg.blocoChecklist, t("b.checklist"), { v -> l.mudarCfg { it.copy(blocoChecklist = v) } }) }); Divisoria()
         Linha(Icons.Rounded.History, t("b.recentes"), fim = { Interruptor(cfg.blocoRecentes, t("b.recentes"), { v -> l.mudarCfg { it.copy(blocoRecentes = v) } }) })
     }
-    SeletorIdioma(l, bot = false)
     TextButton({ l.mudarCfg { Config() } }) { Icon(Icons.Rounded.RestartAlt, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(t("p.restaurar")) }
 }
 
@@ -114,7 +124,9 @@ private fun Ajuda(nada: () -> Unit) {
 
 @Composable
 private fun Sobre(nada: () -> Unit) {
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
     Grupo(t("aj.s.sobre")) {
+        Linha(Icons.Rounded.Code, "GitHub", studio.botcraft.dados.Atualizacao.REPO, aoClicar = { uri.openUri(studio.botcraft.dados.Atualizacao.LINK_REPO) }); Divisoria()
         Linha(Icons.Rounded.Info, t("aj.versao"), BuildConfig.VERSION_NAME); Divisoria()
         Linha(Icons.Rounded.Description, t("aj.termos"), aoClicar = nada); Divisoria()
         Linha(Icons.Rounded.Mail, t("aj.contato"), aoClicar = nada); Divisoria()

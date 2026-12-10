@@ -389,5 +389,17 @@
  "bot.termoAcertou": "🎉 {n}/6 में सही! +50 सिक्के।",
  "bot.termoPerdeu": "😢 कोशिशें खत्म। शब्द था *{x}*।",
  "bot.ativado": "✅ इस ग्रुप में बॉट चालू हो गया।",
- "bot.desativado": "⏹️ इस ग्रुप में बॉट बंद हो गया।"
+ "bot.desativado": "⏹️ इस ग्रुप में बॉट बंद हो गया।",
+ "up.titulo": "नया वर्शन {v}",
+ "up.novidades": "नया क्या है",
+ "up.baixar": "अपडेट डाउनलोड करें",
+ "up.ignorar": "अनदेखा करें",
+ "up.verificar": "अपडेट जाँचें",
+ "up.verificando": "जाँच रहे हैं…",
+ "up.atual": "आपके पास सबसे नया वर्शन है ({v})।",
+ "up.disponivel": "नया वर्शन {v} उपलब्ध है। डाउनलोड करने के लिए टैप करें।",
+ "up.erro": "अभी जाँच नहीं हो सकी। इंटरनेट देखें।",
+ "up.sub": "इंस्टॉल वर्शन: {v}",
+ "menu.rodape": "🤖 BotCraft Studio से बना",
+ "aj.s.atualizacoes": "अपडेट"
 }

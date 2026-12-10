@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.11.0] - 2026-12-10
+### Adicionado
+- Verificação diária de atualização pelos releases do GitHub (ao abrir o app). Se houver versão nova, a Início mostra um cartão com o número, as novidades e o botão "Baixar atualização" (ou "Ignorar").
+- Botão "Verificar atualizações" nos Ajustes, que mostra se você está na versão mais recente.
+- O `!menu` termina com "Feito com o BotCraft Studio" e o link do GitHub (também na prévia).
+- Link do GitHub em Ajustes > Sobre.
+### Alterado
+- Ajustes sem títulos de seção nem linhas separadoras: uma lista só, com o idioma do app logo na primeira tela.
+
 ## [0.10.0] - 2026-12-10
 ### Adicionado
 - Dez idiomas no app e no bot: português, inglês, espanhol, francês, hindi, árabe (com layout da direita para a esquerda), indonésio, russo, alemão e italiano. Escolha separada para o app (Personalizar) e para as respostas do bot (Bot).

@@ -403,5 +403,17 @@
  "bot.termoAcertou": "🎉 Benar dalam {n}/6! +50 koin.",
  "bot.termoPerdeu": "😢 Percobaan habis. Katanya adalah *{x}*.",
  "bot.ativado": "✅ Bot diaktifkan di grup ini.",
- "bot.desativado": "⏹️ Bot dinonaktifkan di grup ini."
+ "bot.desativado": "⏹️ Bot dinonaktifkan di grup ini.",
+ "up.titulo": "Versi baru {v}",
+ "up.novidades": "Yang baru",
+ "up.baixar": "Unduh pembaruan",
+ "up.ignorar": "Abaikan",
+ "up.verificar": "Periksa pembaruan",
+ "up.verificando": "Memeriksa…",
+ "up.atual": "Anda memakai versi terbaru ({v}).",
+ "up.disponivel": "Versi baru {v} tersedia. Ketuk untuk mengunduh.",
+ "up.erro": "Tidak bisa memeriksa sekarang. Periksa internet Anda.",
+ "up.sub": "Versi terpasang: {v}",
+ "menu.rodape": "🤖 Dibuat dengan BotCraft Studio",
+ "aj.s.atualizacoes": "Pembaruan"
 }

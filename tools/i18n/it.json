@@ -403,5 +403,17 @@
  "bot.termoAcertou": "🎉 Indovinata in {n}/6! +50 monete.",
  "bot.termoPerdeu": "😢 Tentativi finiti. La parola era *{x}*.",
  "bot.ativado": "✅ Bot attivato in questo gruppo.",
- "bot.desativado": "⏹️ Bot disattivato in questo gruppo."
+ "bot.desativado": "⏹️ Bot disattivato in questo gruppo.",
+ "up.titulo": "Nuova versione {v}",
+ "up.novidades": "Novità",
+ "up.baixar": "Scarica aggiornamento",
+ "up.ignorar": "Ignora",
+ "up.verificar": "Cerca aggiornamenti",
+ "up.verificando": "Controllo…",
+ "up.atual": "Hai la versione più recente ({v}).",
+ "up.disponivel": "Nuova versione {v} disponibile. Tocca per scaricare.",
+ "up.erro": "Impossibile controllare ora. Controlla Internet.",
+ "up.sub": "Versione installata: {v}",
+ "menu.rodape": "🤖 Creato con BotCraft Studio",
+ "aj.s.atualizacoes": "Aggiornamenti"
 }

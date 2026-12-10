@@ -403,5 +403,17 @@
  "bot.termoAcertou": "🎉 In {n}/6 erraten! +50 Münzen.",
  "bot.termoPerdeu": "😢 Keine Versuche mehr. Das Wort war *{x}*.",
  "bot.ativado": "✅ Bot in dieser Gruppe aktiviert.",
- "bot.desativado": "⏹️ Bot in dieser Gruppe deaktiviert."
+ "bot.desativado": "⏹️ Bot in dieser Gruppe deaktiviert.",
+ "up.titulo": "Neue Version {v}",
+ "up.novidades": "Neuigkeiten",
+ "up.baixar": "Update herunterladen",
+ "up.ignorar": "Ignorieren",
+ "up.verificar": "Nach Updates suchen",
+ "up.verificando": "Prüfe…",
+ "up.atual": "Du hast die neueste Version ({v}).",
+ "up.disponivel": "Neue Version {v} verfügbar. Tippe zum Herunterladen.",
+ "up.erro": "Prüfung gerade nicht möglich. Prüfe dein Internet.",
+ "up.sub": "Installierte Version: {v}",
+ "menu.rodape": "🤖 Erstellt mit BotCraft Studio",
+ "aj.s.atualizacoes": "Updates"
 }

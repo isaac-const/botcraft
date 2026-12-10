@@ -31,6 +31,9 @@ Um bot de WhatsApp que roda **dentro do seu celular**, com o seu próprio númer
 - **Conectar**: por **código** (digita o número e o código de 8 caracteres no WhatsApp do mesmo celular) ou por **QR** (para a conta que está em outro celular).
 - **Ajustes**: tema (sistema, claro ou escuro), cor, tamanho do texto, densidade, idiomas, silêncio, bateria e o bloco de apoio com a chave Pix.
 
+## Atualizações
+O app consulta os [releases do GitHub](https://github.com/isaac-const/botcraft/releases) uma vez por dia, ao ser aberto. Quando há versão nova, a tela Início mostra um cartão com as novidades e o botão para baixar o APK. Em Ajustes, "Verificar atualizações" faz a consulta na hora. Para publicar uma versão: tag `vX.Y.Z` e um release com o APK arm64 anexado.
+
 ## Idiomas
 O app e o bot falam **português, inglês, espanhol, francês, hindi, árabe, indonésio, russo, alemão e italiano** (o árabe com a tela espelhada, da direita para a esquerda). São duas escolhas separadas em Ajustes: o idioma do app (Personalizar) e o idioma das respostas do bot (Bot), que por padrão acompanha o app. O `!t` transcreve no idioma do bot, e o `!termo` tem palavras em português, inglês e espanhol (os outros idiomas usam a lista inglesa). Os apelidos dos comandos valem em todos os idiomas ao mesmo tempo: `!sorteio` e `!raffle` fazem a mesma coisa. Para acrescentar um idioma, copie `tools/i18n/en.json`, traduza e rode `node tools/gerar-textos.cjs`.
 

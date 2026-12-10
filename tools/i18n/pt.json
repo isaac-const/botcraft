@@ -403,5 +403,17 @@
  "con.pais": "País",
  "con.erroCodigo": "Não consegui gerar o código. Confira o número e a internet e tente de novo.",
  "cmd.usouEm": "{c} em {g}",
- "cmd.usouPriv": "{c} em conversa privada"
+ "cmd.usouPriv": "{c} em conversa privada",
+ "up.titulo": "Nova versão {v}",
+ "up.novidades": "Novidades",
+ "up.baixar": "Baixar atualização",
+ "up.ignorar": "Ignorar",
+ "up.verificar": "Verificar atualizações",
+ "up.verificando": "Verificando…",
+ "up.atual": "Você está na versão mais recente ({v}).",
+ "up.disponivel": "Nova versão {v} disponível. Toque para baixar.",
+ "up.erro": "Não consegui verificar agora. Confira a internet.",
+ "up.sub": "Versão instalada: {v}",
+ "menu.rodape": "🤖 Feito com o BotCraft Studio",
+ "aj.s.atualizacoes": "Atualizações"
 }

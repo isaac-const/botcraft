@@ -315,4 +315,16 @@
     <string name="an_termo">kata</string>
     <string name="an_ativar">aktifkan</string>
     <string name="an_desativar">nonaktifkan</string>
+    <string name="up_titulo">Versi baru %1$s</string>
+    <string name="up_novidades">Yang baru</string>
+    <string name="up_baixar">Unduh pembaruan</string>
+    <string name="up_ignorar">Abaikan</string>
+    <string name="up_verificar">Periksa pembaruan</string>
+    <string name="up_verificando">Memeriksa…</string>
+    <string name="up_atual">Anda memakai versi terbaru (%1$s).</string>
+    <string name="up_disponivel">Versi baru %1$s tersedia. Ketuk untuk mengunduh.</string>
+    <string name="up_erro">Tidak bisa memeriksa sekarang. Periksa internet Anda.</string>
+    <string name="up_sub">Versi terpasang: %1$s</string>
+    <string name="menu_rodape">🤖 Dibuat dengan BotCraft Studio</string>
+    <string name="aj_s_atualizacoes">Pembaruan</string>
 </resources>

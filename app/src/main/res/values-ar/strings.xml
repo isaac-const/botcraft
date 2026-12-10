@@ -301,4 +301,16 @@
     <string name="con_erroCodigo">تعذّر إنشاء الرمز. تحقق من الرقم والإنترنت وحاول مجددًا.</string>
     <string name="cmd_usouEm">%1$s في %2$s</string>
     <string name="cmd_usouPriv">%1$s في محادثة خاصة</string>
+    <string name="up_titulo">إصدار جديد %1$s</string>
+    <string name="up_novidades">ما الجديد</string>
+    <string name="up_baixar">تنزيل التحديث</string>
+    <string name="up_ignorar">تجاهل</string>
+    <string name="up_verificar">البحث عن تحديثات</string>
+    <string name="up_verificando">جارٍ التحقق…</string>
+    <string name="up_atual">لديك أحدث إصدار (%1$s).</string>
+    <string name="up_disponivel">يتوفر إصدار جديد %1$s. اضغط للتنزيل.</string>
+    <string name="up_erro">تعذّر التحقق الآن. تحقق من الإنترنت.</string>
+    <string name="up_sub">الإصدار المثبّت: %1$s</string>
+    <string name="menu_rodape">🤖 صُنع باستخدام BotCraft Studio</string>
+    <string name="aj_s_atualizacoes">التحديثات</string>
 </resources>

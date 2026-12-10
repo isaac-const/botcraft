@@ -389,5 +389,17 @@
  "bot.termoAcertou": "🎉 أصبت في {n}/6! +50 عملة.",
  "bot.termoPerdeu": "😢 انتهت المحاولات. الكلمة كانت *{x}*.",
  "bot.ativado": "✅ تم تفعيل البوت في هذه المجموعة.",
- "bot.desativado": "⏹️ تم إيقاف البوت في هذه المجموعة."
+ "bot.desativado": "⏹️ تم إيقاف البوت في هذه المجموعة.",
+ "up.titulo": "إصدار جديد {v}",
+ "up.novidades": "ما الجديد",
+ "up.baixar": "تنزيل التحديث",
+ "up.ignorar": "تجاهل",
+ "up.verificar": "البحث عن تحديثات",
+ "up.verificando": "جارٍ التحقق…",
+ "up.atual": "لديك أحدث إصدار ({v}).",
+ "up.disponivel": "يتوفر إصدار جديد {v}. اضغط للتنزيل.",
+ "up.erro": "تعذّر التحقق الآن. تحقق من الإنترنت.",
+ "up.sub": "الإصدار المثبّت: {v}",
+ "menu.rodape": "🤖 صُنع باستخدام BotCraft Studio",
+ "aj.s.atualizacoes": "التحديثات"
 }

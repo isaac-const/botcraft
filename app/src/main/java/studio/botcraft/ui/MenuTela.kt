@@ -62,6 +62,7 @@ fun TelaMenu(l: Loja) {
                         }
                     }
                     Text(t("menu.chamar"), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
+                    Text(t("menu.rodape") + "\n" + studio.botcraft.dados.Atualizacao.LINK_REPO, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
                 }
             }
             Text(t("menu.toque"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)

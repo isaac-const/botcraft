@@ -61,6 +61,9 @@ fun TelaInicio(l: Loja, ir: (String) -> Unit) {
             if (numero != null) Text(t("ini.numero") + ": " + numero, style = MaterialTheme.typography.bodySmall, color = corTexto)
         }
 
+        val nova by l.nova.collectAsState(); val ign by l.ignorada.collectAsState()
+        if (l.novaVisivel(nova, ign)) CartaoAtualizacao(nova!!, { l.ignorarNova() })
+
         if (!bateriaOk && conectado) {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(e.warnC).clickable { folhaBateria = true }.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Rounded.BatteryAlert, null, tint = e.onWarnC); Text(t("ini.bateriaT"), style = MaterialTheme.typography.titleMedium, color = e.onWarnC) }
@@ -157,6 +160,28 @@ fun FolhaBateria(fechar: () -> Unit, feito: () -> Unit) {
                 fechar()
             }, Modifier.fillMaxWidth(), icone = Icons.Rounded.BatteryChargingFull)
             TextButton(feito, Modifier.fillMaxWidth()) { Text(t("ini.bateriaOk")) }
+        }
+    }
+}
+
+/** Aviso de versão nova: número, novidades do release e o botão de baixar. */
+@Composable
+private fun CartaoAtualizacao(n: studio.botcraft.dados.Nova, ignorar: () -> Unit) {
+    val m = MaterialTheme.colorScheme; val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    var aberto by remember { mutableStateOf(false) }
+    val notas = studio.botcraft.dados.Atualizacao.limpar(n.notas)
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(m.primaryContainer).padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.SystemUpdate, null, tint = m.onPrimaryContainer)
+            Text(t("up.titulo", n.versao), style = MaterialTheme.typography.titleMedium, color = m.onPrimaryContainer)
+        }
+        if (notas.isNotBlank()) {
+            Text(t("up.novidades"), style = MaterialTheme.typography.labelLarge, color = m.onPrimaryContainer)
+            Text(notas, Modifier.clickable { aberto = !aberto }, style = MaterialTheme.typography.bodyMedium, color = m.onPrimaryContainer, maxLines = if (aberto) Int.MAX_VALUE else 5, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Button({ uri.openUri(n.apk ?: n.link) }, Modifier.heightIn(min = 44.dp), colors = ButtonDefaults.buttonColors(containerColor = m.onPrimaryContainer, contentColor = m.primaryContainer)) { Text(t("up.baixar")) }
+            TextButton(ignorar) { Text(t("up.ignorar"), color = m.onPrimaryContainer) }
         }
     }
 }

@@ -301,4 +301,16 @@
     <string name="con_erroCodigo">कोड नहीं बन सका। नंबर और इंटरनेट जाँचें और फिर कोशिश करें।</string>
     <string name="cmd_usouEm">%2$s में %1$s</string>
     <string name="cmd_usouPriv">निजी चैट में %1$s</string>
+    <string name="up_titulo">नया वर्शन %1$s</string>
+    <string name="up_novidades">नया क्या है</string>
+    <string name="up_baixar">अपडेट डाउनलोड करें</string>
+    <string name="up_ignorar">अनदेखा करें</string>
+    <string name="up_verificar">अपडेट जाँचें</string>
+    <string name="up_verificando">जाँच रहे हैं…</string>
+    <string name="up_atual">आपके पास सबसे नया वर्शन है (%1$s)।</string>
+    <string name="up_disponivel">नया वर्शन %1$s उपलब्ध है। डाउनलोड करने के लिए टैप करें।</string>
+    <string name="up_erro">अभी जाँच नहीं हो सकी। इंटरनेट देखें।</string>
+    <string name="up_sub">इंस्टॉल वर्शन: %1$s</string>
+    <string name="menu_rodape">🤖 BotCraft Studio से बना</string>
+    <string name="aj_s_atualizacoes">अपडेट</string>
 </resources>

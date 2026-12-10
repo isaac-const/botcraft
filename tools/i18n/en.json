@@ -403,5 +403,17 @@
  "con.pais": "Country",
  "con.erroCodigo": "Could not generate the code. Check the number and your internet and try again.",
  "cmd.usouEm": "{c} in {g}",
- "cmd.usouPriv": "{c} in private chat"
+ "cmd.usouPriv": "{c} in private chat",
+ "up.titulo": "New version {v}",
+ "up.novidades": "What's new",
+ "up.baixar": "Download update",
+ "up.ignorar": "Ignore",
+ "up.verificar": "Check for updates",
+ "up.verificando": "Checking…",
+ "up.atual": "You are on the latest version ({v}).",
+ "up.disponivel": "New version {v} available. Tap to download.",
+ "up.erro": "Could not check right now. Check your internet.",
+ "up.sub": "Installed version: {v}",
+ "menu.rodape": "🤖 Made with BotCraft Studio",
+ "aj.s.atualizacoes": "Updates"
 }

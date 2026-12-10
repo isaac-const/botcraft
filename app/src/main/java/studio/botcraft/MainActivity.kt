@@ -72,7 +72,8 @@ private fun Raiz(l: Loja) {
     // A bateria é lida do Android toda vez que o app volta para a frente.
     val dono = LocalLifecycleOwner.current
     DisposableEffect(dono) {
-        val o = LifecycleEventObserver { _, ev -> if (ev == Lifecycle.Event.ON_RESUME && !l.real.demo) l.bateriaResolvida(ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName)) }
+        val o = LifecycleEventObserver { _, ev -> if (ev == Lifecycle.Event.ON_RESUME && !l.real.demo) l.verificarAtualizacao(false)
+            if (ev == Lifecycle.Event.ON_RESUME && !l.real.demo) l.bateriaResolvida(ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName)) }
         dono.lifecycle.addObserver(o); onDispose { dono.lifecycle.removeObserver(o) }
     }
     val ir: (String) -> Unit = { t -> tela = t; sub = null }

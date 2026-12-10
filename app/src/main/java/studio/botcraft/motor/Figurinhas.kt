@@ -9,9 +9,14 @@ class Figurinhas(private val dir: File) : Thread("figurinhas") {
     @Volatile var parar = false
     override fun run() {
         File(dir, "in").mkdirs(); File(dir, "out").mkdirs()
+        runCatching { Transcricao(dir).marcar() }
         while (!parar) {
             File(dir, "in").listFiles()?.forEach { f ->
                 if (f.extension == "part") return@forEach
+                if (f.extension == "t") { // transcrição: demora (e pode baixar o modelo), então roda em outra thread
+                    val mov = File(dir, "tmp/" + f.name); File(dir, "tmp").mkdirs(); f.renameTo(mov)
+                    Thread({ Transcricao(dir).processar(mov) }, "transcricao").start(); return@forEach
+                }
                 if (f.extension in setOf("sa", "fsa", "csa")) { VideoFigurinha(dir).processar(f); f.delete(); return@forEach }
                 try { converter(f) } catch (_: Throwable) {}
                 f.delete()

@@ -3,6 +3,7 @@ const fs = require('fs'), path = require('path');
 const PALAVRAS = require('./palavras.js');
 const { enviarFigurinhaComAudio } = require('./figaudio.js');
 const { comPacote } = require('./exif.js');
+const { baixarLink, achaLink, Aviso } = require('./dl.js');
 
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -71,11 +72,12 @@ module.exports = (env) => {
     const limpar = () => { for (const e of ['fim', 'webp', 'ogg']) try { fs.unlinkSync(arq(e)); } catch {} };
     if (!r || !r.ok) { log('figurinha com áudio: ' + (r ? r.erro : 'demorou demais')); limpar(); return fim(false, c, 'Não consegui converter esse vídeo.'); }
     const webp = comPacote(fs.readFileSync(arq('webp'))), ogg = r.audio ? fs.readFileSync(arq('ogg')) : null; limpar();
+    log(`figurinha animada: webp ${webp.length} B, áudio ${ogg ? ogg.length + ' B' : 'nenhum (vídeo sem som)'}`);
     try {
-      if (ogg) await enviarFigurinhaComAudio(B, sock(), c.jid, webp, ogg, r.s);
+      if (ogg) { const id = await enviarFigurinhaComAudio(B, sock(), c.jid, webp, ogg, r.s); log('figurinha com áudio enviada ' + id); }
       else await enviar(c.jid, { sticker: webp }, { quoted: c.msg }); // vídeo sem som: vai só a figurinha animada
     } catch (e) {
-      log('envio com áudio falhou, mando sem áudio: ' + e.message);
+      log('envio com áudio falhou, mando sem áudio: ' + (e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : e));
       await enviar(c.jid, { sticker: webp }, { quoted: c.msg });
     }
     return true;
@@ -89,6 +91,48 @@ module.exports = (env) => {
       const p = await converter(await baixar(alvo), 'midia');
       if (!p) return false;
       await enviar(c.jid, { image: p }, { quoted: c.msg }); return true;
+    },
+    // !dl: baixa o vídeo de um link (YouTube, TikTok ou X) e manda no chat.
+    async dl(c) {
+      const m = c.msg.message, q = (m.extendedTextMessage?.contextInfo || m.imageMessage?.contextInfo || m.videoMessage?.contextInfo)?.quotedMessage;
+      const url = achaLink(c.args) || achaLink(q?.conversation || q?.extendedTextMessage?.text || q?.imageMessage?.caption || q?.videoMessage?.caption);
+      if (!url) return fim(false, c, `Mande o link junto: ${c.pre}${c.nome} <link> (YouTube, TikTok ou X), ou responda uma mensagem que tenha o link.`);
+      const reagir = (t) => sock().sendMessage(c.jid, { react: { text: t, key: c.msg.key } }).catch(() => {});
+      await reagir('⏳');
+      try {
+        const r = await baixarLink(url, log);
+        const grande = r.buffer.length > 15 * 1024 * 1024; // o WhatsApp recusa vídeo comum acima de uns 16 MB: vai como documento
+        if (grande) await enviar(c.jid, { document: r.buffer, mimetype: 'video/mp4', fileName: r.nome, caption: r.titulo.slice(0, 200) }, { quoted: c.msg });
+        else await enviar(c.jid, { video: r.buffer, mimetype: 'video/mp4', caption: r.titulo.slice(0, 200) }, { quoted: c.msg });
+        await reagir('✅'); return true;
+      } catch (e) {
+        await reagir('❌');
+        if (e instanceof Aviso) return fim(false, c, e.message);
+        log('dl falhou: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e));
+        return fim(false, c, 'Não consegui baixar (link privado, expirado ou o site bloqueou).');
+      }
+    },
+    // !t: transcreve um áudio (responda o áudio com o comando). Roda no celular, com o Vosk em português.
+    async t(c) {
+      const alvo = achar(c, 'audioMessage') || achar(c, 'videoMessage');
+      if (!alvo) return fim(false, c, `Responda um áudio ou nota de voz com ${c.pre}${c.nome} que eu transcrevo.`);
+      const reagir = (t) => sock().sendMessage(c.jid, { react: { text: t, key: c.msg.key } }).catch(() => {});
+      await reagir('⏳');
+      const id = Date.now() + '-' + Math.random().toString(36).slice(2, 6), ent = path.join(work, 'in'), sai = path.join(work, 'out');
+      try {
+        if (!fs.existsSync(path.join(work, 'vosk-pronto'))) await resp(c, 'Na primeira vez eu baixo o modelo de voz (uns 30 MB). Pode levar alguns minutos.');
+        fs.writeFileSync(path.join(ent, id + '.part'), await baixar(alvo)); fs.renameSync(path.join(ent, id + '.part'), path.join(ent, id + '.t'));
+        let texto = null, erro = null;
+        for (let i = 0; i < 900 && texto === null && !erro; i++) { // até 15 minutos (a primeira vez inclui o download do modelo)
+          await sleep(1000);
+          if (fs.existsSync(path.join(sai, id + '.txt'))) texto = fs.readFileSync(path.join(sai, id + '.txt'), 'utf8').trim();
+          else if (fs.existsSync(path.join(sai, id + '.err'))) erro = fs.readFileSync(path.join(sai, id + '.err'), 'utf8');
+        }
+        for (const e of ['txt', 'err']) try { fs.unlinkSync(path.join(sai, id + '.' + e)); } catch {}
+        if (erro || texto === null) { log('transcrição: ' + (erro || 'demorou demais')); await reagir('❌'); return fim(false, c, erro === 'sem áudio' ? 'Não achei áudio nessa mensagem.' : 'Não consegui transcrever agora. Confira a internet e tente de novo.'); }
+        await reagir(texto ? '✅' : '❌');
+        return fim(!!texto, c, texto ? `📝 *Transcrição:*\n\n${texto}` : '🤔 Não entendi nada (áudio vazio ou com muito ruído?).');
+      } catch (e) { log('transcrição falhou: ' + (e && e.message)); await reagir('❌'); return fim(false, c, 'Não consegui transcrever agora.'); }
     },
     async traduzir(c) {
       let alvo = 'pt', resto = c.args;

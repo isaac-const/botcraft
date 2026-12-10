@@ -11,8 +11,8 @@ android {
         applicationId = "studio.botcraft"
         minSdk = 30
         targetSdk = 36
-        versionCode = 13
-        versionName = "0.8.5"
+        versionCode = 14
+        versionName = "0.9.0"
         // ./gradlew -Pabi=arm64-v8a gera um APK só para celular (bem menor, com bibliotecas compactadas).
         ndk { abiFilters += ((findProperty("abi") as String?)?.split(",") ?: listOf("x86_64", "arm64-v8a")) }
         externalNativeBuild { cmake { arguments += "-DANDROID_STL=c++_shared" } }
@@ -24,6 +24,7 @@ android {
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("motor-assets").get().asFile)
     buildTypes {
         release {
+            isDebuggable = findProperty("depuravel") != null // só para testar o release (R8) no emulador: -Pdepuravel=1
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -42,7 +43,7 @@ val prepararMotor by tasks.registering(Sync::class) {
     from("../engine/assets") {
         exclude("**/*.map", "**/*.ts", "**/*.mts", "**/*.cts", "**/*.md", "**/*.markdown", "**/*.flow", "**/.github/**", "**/.npmignore", "**/.eslintrc*", "**/.travis.yml")
         exclude("**/test/**", "**/tests/**", "**/__tests__/**", "**/docs/**", "**/example/**", "**/examples/**", "**/benchmarks/**", "**/bench/**")
-        exclude("**/node_modules/@types/**", "**/node_modules/undici-types/**", "**/node_modules/sharp/**", "**/node_modules/protobufjs/dist/**", "**/*.proto")
+        exclude("**/node_modules/@types/**", "**/node_modules/undici-types/**", "**/node_modules/sharp/**", "**/node_modules/protobufjs/dist/**", "**/node_modules/youtubei.js/bundle/**", "**/*.proto")
     }
     into(layout.buildDirectory.dir("motor-assets"))
 }
@@ -58,6 +59,8 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.core:core-ktx:1.19.1")
+    implementation("com.alphacephei:vosk-android:0.3.47") // !t: transcrição no aparelho
+    implementation("net.java.dev.jna:jna:5.13.0@aar")
     implementation("com.google.zxing:core:3.5.3") // só o gerador de QR da tela Conectar
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")

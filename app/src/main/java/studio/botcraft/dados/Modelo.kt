@@ -24,7 +24,7 @@ object Catalogo {
         Pacote("jogos", listOf(c("saldo", listOf("saldo")), c("diaria", listOf("diaria")), c("ranking", listOf("ranking")), c("apostas", listOf("apostar")), c("termo", listOf("termo")))),
     )
     /** Comandos que o motor já executa de verdade. Os demais só aparecem na lista. */
-    val implementados = setOf("s", "fs", "cs", "sa", "fsa", "csa", "midia", "traduzir", "menu", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "escolher", "bola", "saldo", "diaria", "ranking", "apostas", "termo")
+    val implementados = setOf("s", "fs", "cs", "sa", "fsa", "csa", "midia", "dl", "t", "traduzir", "menu", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "escolher", "bola", "saldo", "diaria", "ranking", "apostas", "termo")
 }
 
 /** Grupo do WhatsApp do usuário. O bot só responde nos grupos com ativo = true. */
@@ -32,3 +32,6 @@ data class GrupoWa(val id: String, val nome: String, val membros: Int, val ativo
 
 /** Estados do bot. A forma da tela muda com o estado. */
 enum class EstadoBot { CONECTADO, CONECTANDO, RECONECTANDO, DESCONECTADO, EXPIRADA, RECUSADA, PAUSADO }
+
+/** Pessoa de um grupo, para a tela Prank. [nome] vem do que ela já escreveu nos grupos (ou do número). */
+data class ParticipanteWa(val jid: String, val nome: String, val admin: Boolean)

@@ -1,1 +1,1 @@
-{ "name": "botcraft-node", "private": true, "dependencies": { "@whiskeysockets/baileys": "7.1.0", "pino": "^9.6.0" } }
+{ "name": "botcraft-node", "private": true, "dependencies": { "@whiskeysockets/baileys": "7.1.0", "pino": "^9.6.0", "youtubei.js": "^18.3.0" } }

@@ -5,11 +5,12 @@
 Um bot de WhatsApp que roda **dentro do seu celular**, com o seu próprio número. Você instala o app, conecta o número e escolhe quais comandos e em quais grupos o bot responde. Não existe servidor nem conta: a sessão, as mensagens e as mídias ficam só no aparelho.
 
 <p align="center">
-  <img src="docs/imagens/inicio.png" width="19%" alt="Início">
-  <img src="docs/imagens/comandos.png" width="19%" alt="Comandos">
-  <img src="docs/imagens/menu.png" width="19%" alt="Menu">
-  <img src="docs/imagens/grupos.png" width="19%" alt="Grupos">
-  <img src="docs/imagens/ajustes.png" width="19%" alt="Ajustes">
+  <img src="docs/imagens/inicio.png" width="16%" alt="Início">
+  <img src="docs/imagens/comandos.png" width="16%" alt="Comandos">
+  <img src="docs/imagens/menu.png" width="16%" alt="Menu">
+  <img src="docs/imagens/grupos.png" width="16%" alt="Grupos">
+  <img src="docs/imagens/prank.png" width="16%" alt="Prank">
+  <img src="docs/imagens/ajustes.png" width="16%" alt="Ajustes">
 </p>
 
 > Não é afiliado ao WhatsApp nem à Meta. O app usa uma conexão não oficial (a biblioteca Baileys), e o WhatsApp pode bloquear números que usam esse tipo de conexão. Use por sua conta e risco.
@@ -19,13 +20,14 @@ Um bot de WhatsApp que roda **dentro do seu celular**, com o seu próprio númer
 - **Diversão**: `!sorteio`, `!ship`, `!roleta`, `!dado`, `!moeda`, `!escolher`, `!bola`.
 - **Jogos**: `!saldo`, `!diaria`, `!ranking`, `!apostar` e `!termo`.
 - **Grupo**: `!menu` (a mensagem de abertura e as seções são suas), `!lembrar` e `!traduzir`.
-- Em breve: `!dl` (baixar mídia) e `!t` (transcrever áudio). Eles aparecem na lista, mas ainda não fazem nada.
+- **Mídia**: `!dl link` baixa o vídeo de um link do YouTube, TikTok ou X (até 90 MB; acima de uns 15 MB vai como documento). `!t` transcreve em texto o áudio que você marcar, no próprio celular, em português (na primeira vez baixa um modelo de voz de cerca de 30 MB).
 
 ## O app
 - **Início**: o estado do bot (ligado, conectando, pausado, sessão expirada), quantos comandos e grupos estão ativos, os últimos usos e um passo a passo do que falta configurar.
 - **Comandos**: liga e desliga cada comando ou o pacote inteiro, com busca, filtros e visão em lista ou grade.
 - **Menu**: monta o `!menu` com uma prévia ao vivo: prefixo (`!`, `.` ou `/`), mensagem de abertura e ordem das seções, arrastando.
 - **Grupos**: o bot sempre responde em conversa privada, mas em grupo só onde você ligar. Você liga pela tela Grupos (lista os grupos do número, com busca, interruptor por grupo e "Desligar todos") ou escrevendo `!ativar` e `!desativar` dentro do grupo. Esses dois só valem se saírem do número do dono.
+- **Prank**: o bot responde num grupo citando uma frase que a pessoa escolhida nunca escreveu. Você escolhe o grupo e a pessoa (os nomes vêm do que cada um já escreveu nos grupos), escreve a frase falsa e a sua resposta, vê a prévia e confirma o envio.
 - **Conectar**: por **código** (digita o número e o código de 8 caracteres no WhatsApp do mesmo celular) ou por **QR** (para a conta que está em outro celular).
 - **Ajustes**: tema (sistema, claro ou escuro), cor, tamanho do texto, densidade, silêncio, bateria e o bloco de apoio com a chave Pix.
 

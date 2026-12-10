@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.9.0] - 2026-12-10
+### Adicionado
+- `!dl`: baixa o vídeo de um link do YouTube, TikTok ou X e manda no chat. Sem yt-dlp (não roda no Android): YouTube pelo youtubei.js, TikTok e X por APIs públicas. Instagram e Reddit ficam de fora por falta de fonte confiável.
+- `!t`: transcreve o áudio marcado no próprio celular, com o Vosk em português. O modelo (cerca de 30 MB) é baixado na primeira vez.
+- Tela Prank (cartão no Início): o bot responde num grupo citando uma frase que a pessoa escolhida nunca escreveu. Escolhe grupo e pessoa, escreve a frase e a resposta, vê a prévia e confirma. Os nomes vêm do que cada um já escreveu nos grupos.
+- Registro do motor em arquivo (`botcraft-log.txt`, pasta externa do app) para achar o motivo de falhas no celular.
+### Corrigido
+- `!sa`, `!fsa` e `!csa`: o áudio saía sem som. O Ogg gerado pelo MediaMuxer do Android não tinha a marca de fim de arquivo; agora o Ogg/Opus é montado à mão no mesmo formato do ffmpeg. Falta confirmar no WhatsApp real.
+### Removido
+- A chave Pix em texto nos Ajustes: o bloco fica só com o botão de copiar.
+
 ## [0.8.5] - 2026-12-10
 ### Removido
 - A ideia de nuvem saiu do app: as boas-vindas, Ajustes e os textos de privacidade e de apagar agora dizem que tudo fica só no aparelho. Saíram a linha "Na nuvem" e "Sincronizar configuração".

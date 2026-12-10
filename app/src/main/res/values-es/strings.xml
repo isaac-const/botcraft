@@ -88,7 +88,7 @@
     <string name="c_s">Crea un sticker manteniendo la proporción.</string>
     <string name="c_fs">Crea un sticker estirándolo a 1:1.</string>
     <string name="c_cs">Crea un sticker recortándolo a 1:1.</string>
-    <string name="c_sa">Un video o gif se vuelve sticker animado con el sonido del video (hasta 10 s), manteniendo la proporción.</string>
+    <string name="c_sa">Un video o gif se vuelve sticker animado con el sonido del video (hasta 30 s), manteniendo la proporción.</string>
     <string name="c_fsa">Igual que !sa, pero estira el video a 1:1.</string>
     <string name="c_csa">Igual que !sa, pero recorta el video a 1:1.</string>
     <string name="c_midia">Extrae la foto o el video de un sticker.</string>

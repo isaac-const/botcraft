@@ -88,7 +88,7 @@
     <string name="c_s">ينشئ ملصقًا مع الحفاظ على النسبة.</string>
     <string name="c_fs">ينشئ ملصقًا بتمديده إلى 1:1.</string>
     <string name="c_cs">ينشئ ملصقًا بقصّه إلى 1:1.</string>
-    <string name="c_sa">يحوّل الفيديو أو الـ gif إلى ملصق متحرك بصوت الفيديو (حتى 10 ثوانٍ) مع الحفاظ على النسبة.</string>
+    <string name="c_sa">يحوّل الفيديو أو الـ gif إلى ملصق متحرك بصوت الفيديو (حتى 30 ثوانٍ) مع الحفاظ على النسبة.</string>
     <string name="c_fsa">مثل !sa لكنه يمدّد الفيديو إلى 1:1.</string>
     <string name="c_csa">مثل !sa لكنه يقصّ الفيديو إلى 1:1.</string>
     <string name="c_midia">يستخرج الصورة أو الفيديو من ملصق.</string>

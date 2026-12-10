@@ -88,7 +88,7 @@
     <string name="c_s">Erstellt einen Sticker im Originalverhältnis.</string>
     <string name="c_fs">Erstellt einen Sticker und streckt ihn auf 1:1.</string>
     <string name="c_cs">Erstellt einen Sticker und schneidet ihn auf 1:1 zu.</string>
-    <string name="c_sa">Aus Video oder GIF wird ein animierter Sticker mit dem Ton des Videos (bis 10 s) im Originalverhältnis.</string>
+    <string name="c_sa">Aus Video oder GIF wird ein animierter Sticker mit dem Ton des Videos (bis 30 s) im Originalverhältnis.</string>
     <string name="c_fsa">Wie !sa, streckt das Video aber auf 1:1.</string>
     <string name="c_csa">Wie !sa, schneidet das Video aber auf 1:1 zu.</string>
     <string name="c_midia">Holt das Foto oder Video aus einem Sticker.</string>

@@ -87,7 +87,7 @@
     <string name="c_s">Cria figurinha mantendo a proporção.</string>
     <string name="c_fs">Cria figurinha amassando até 1:1.</string>
     <string name="c_cs">Cria figurinha cortando até 1:1.</string>
-    <string name="c_sa">Vídeo ou gif vira figurinha animada com o som do vídeo (até 10 s), mantendo a proporção.</string>
+    <string name="c_sa">Vídeo ou gif vira figurinha animada com o som do vídeo (até 30 s), mantendo a proporção.</string>
     <string name="c_fsa">Igual ao !sa, mas amassa o vídeo até 1:1.</string>
     <string name="c_csa">Igual ao !sa, mas corta o vídeo até 1:1.</string>
     <string name="c_midia">Extrai a foto ou o vídeo de uma figurinha.</string>

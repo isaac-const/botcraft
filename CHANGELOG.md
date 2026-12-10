@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.14.0] - 2026-12-10
+### Alterado
+- As figurinhas animadas com som (`!sa`, `!fsa`, `!csa`) agora têm até 30 segundos, como no ZapBot Studio (antes eram 10). Para caber em 600 KB, o app baixa a qualidade e os quadros por segundo antes de encurtar o vídeo: vídeos simples saem fluidos, vídeos pesados saem com poucos quadros por segundo.
+- O bot espera até 5 minutos pela conversão (antes 2), porque vídeos de 30 s demoram mais em celulares lentos.
+
 ## [0.13.0] - 2026-12-10
 ### Adicionado
 - Botão "Reiniciar bot" na Início: fecha e abre o app de novo com o motor do zero (resolve bot travado sem precisar fechar o app à mão).

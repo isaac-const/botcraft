@@ -36,7 +36,7 @@ The default command names are in Portuguese. Every command also answers to its n
 | Area | Commands | What they do |
 | --- | --- | --- |
 | Stickers | `!s` `!fs` `!cs` | Image to sticker: keep the proportion, stretch to 1:1, crop to 1:1 |
-| | `!sa` `!fsa` `!csa` | Video or GIF to animated sticker, with the video's sound (up to 10 s) |
+| | `!sa` `!fsa` `!csa` | Video or GIF to animated sticker, with the video's sound (up to 30 s) |
 | | `!midia` | Sticker back to a photo or video |
 | Media | `!dl <link>` | Downloads a video from YouTube, TikTok, X, Reddit or Instagram |
 | | `!t` | Transcribes a voice message to text, on the phone, with Whisper |

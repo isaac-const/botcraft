@@ -69,7 +69,7 @@ module.exports = (env) => {
     fs.writeFileSync(path.join(ent, id + '.part'), await baixar(alvo)); fs.renameSync(path.join(ent, id + '.part'), path.join(ent, id + '.' + c.cmd.k));
     const arq = (e) => path.join(sai, id + '.' + e);
     let r = null;
-    for (let i = 0; i < 240 && !r; i++) { await sleep(500); if (fs.existsSync(arq('fim'))) r = JSON.parse(fs.readFileSync(arq('fim'), 'utf8')); }
+    for (let i = 0; i < 600 && !r; i++) { await sleep(500); if (fs.existsSync(arq('fim'))) r = JSON.parse(fs.readFileSync(arq('fim'), 'utf8')); }
     const limpar = () => { for (const e of ['fim', 'webp', 'ogg']) try { fs.unlinkSync(arq(e)); } catch {} };
     if (!r || !r.ok) { log('figurinha com áudio: ' + (r ? r.erro : 'demorou demais')); limpar(); return fim(false, c, T('vidFalhou')); }
     const webp = comPacote(fs.readFileSync(arq('webp'))), ogg = r.audio ? fs.readFileSync(arq('ogg')) : null; limpar();

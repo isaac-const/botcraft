@@ -19,9 +19,13 @@ import kotlin.math.roundToInt
 class VideoFigurinha(private val dir: File) {
     companion object {
         const val LIMITE_BYTES = 600 * 1024
-        const val MAX_MS = 10_000L
+        const val MAX_MS = 30_000L
         // (qualidade WebP, quadros por segundo, duração máxima em ms): tenta o melhor primeiro e vai reduzindo até caber.
-        val ESCADA = listOf(Triple(45, 10, 10_000L), Triple(35, 8, 10_000L), Triple(28, 6, 8_000L), Triple(20, 5, 6_000L), Triple(12, 4, 5_000L))
+        // Primeiro baixa a qualidade e os quadros mantendo os 30 s; só no fim encurta o vídeo. O último degrau sempre vale.
+        val ESCADA = listOf(
+            Triple(45, 10, MAX_MS), Triple(35, 8, MAX_MS), Triple(28, 6, MAX_MS), Triple(20, 5, MAX_MS), Triple(14, 4, MAX_MS), Triple(10, 3, MAX_MS),
+            Triple(8, 3, 20_000L), Triple(8, 3, 12_000L), Triple(10, 4, 8_000L), Triple(12, 4, 5_000L),
+        )
     }
 
     fun processar(f: File) {
@@ -33,9 +37,13 @@ class VideoFigurinha(private val dir: File) {
             val total = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
             if (total <= 0) throw IllegalStateException("sem duração")
             var webp = ByteArray(0); var dur = 0L
-            for ((q, fps, teto) in ESCADA) {
+            for ((i, rung) in ESCADA.withIndex()) {
+                val (q, fps, teto) = rung
                 val ms = min(total, teto); val passo = 1000 / fps; val n = max(1, ceil(ms / passo.toDouble()).toInt())
-                webp = montar(r, fit, q, n, passo); dur = n * passo.toLong()
+                val ultimo = i == ESCADA.lastIndex
+                // montar para cedo (null) quando os quadros já passaram do limite: um degrau que não cabe não custa o vídeo inteiro.
+                val w = montar(r, fit, q, n, passo, if (ultimo) Int.MAX_VALUE else LIMITE_BYTES) ?: continue
+                webp = w; dur = n * passo.toLong()
                 if (webp.size <= LIMITE_BYTES) break
             }
             r.release()
@@ -54,14 +62,14 @@ class VideoFigurinha(private val dir: File) {
     }
 
     // ---------- quadros ----------
-    private fun montar(r: MediaMetadataRetriever, fit: String, q: Int, n: Int, passoMs: Int): ByteArray {
+    private fun montar(r: MediaMetadataRetriever, fit: String, q: Int, n: Int, passoMs: Int, limite: Int): ByteArray? {
         var w = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)!!.toInt()
         var h = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)!!.toInt()
         val rot = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
         if (rot == 90 || rot == 270) { val t = w; w = h; h = t }
         val k = if (fit == "cover") 512f / min(w, h) else 512f / max(w, h)
         val dw = if (fit == "fill") 512 else max(2, (w * k).roundToInt()); val dh = if (fit == "fill") 512 else max(2, (h * k).roundToInt())
-        val quadros = ArrayList<ByteArray>(n)
+        val quadros = ArrayList<ByteArray>(n); var soma = 0
         val tela = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888); val c = Canvas(tela); val pa = Paint(Paint.FILTER_BITMAP_FLAG)
         for (i in 0 until n) {
             val src = r.getScaledFrameAtTime(i * passoMs * 1000L, MediaMetadataRetriever.OPTION_CLOSEST, dw, dh) ?: continue
@@ -76,7 +84,8 @@ class VideoFigurinha(private val dir: File) {
             src.recycle()
             val bos = ByteArrayOutputStream(24_000)
             tela.compress(Bitmap.CompressFormat.WEBP_LOSSY, q, bos)
-            quadros.add(bos.toByteArray())
+            quadros.add(bos.toByteArray()); soma += quadros.last().size
+            if (soma > limite) { tela.recycle(); return null } // só os quadros já passam do limite (o container soma um pouco mais)
         }
         tela.recycle()
         if (quadros.isEmpty()) throw IllegalStateException("sem quadros")

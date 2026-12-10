@@ -88,7 +88,7 @@
     <string name="c_s">Membuat stiker dengan menjaga proporsi.</string>
     <string name="c_fs">Membuat stiker dengan meregangkannya jadi 1:1.</string>
     <string name="c_cs">Membuat stiker dengan memotongnya jadi 1:1.</string>
-    <string name="c_sa">Video atau gif menjadi stiker animasi dengan suara video (hingga 10 dtk), menjaga proporsi.</string>
+    <string name="c_sa">Video atau gif menjadi stiker animasi dengan suara video (hingga 30 dtk), menjaga proporsi.</string>
     <string name="c_fsa">Seperti !sa, tetapi meregangkan video jadi 1:1.</string>
     <string name="c_csa">Seperti !sa, tetapi memotong video jadi 1:1.</string>
     <string name="c_midia">Mengambil foto atau video dari stiker.</string>

@@ -11,8 +11,8 @@ android {
         applicationId = "studio.botcraft"
         minSdk = 30
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
         // ./gradlew -Pabi=arm64-v8a gera um APK só para celular (bem menor, com bibliotecas compactadas).
         ndk { abiFilters += ((findProperty("abi") as String?)?.split(",") ?: listOf("x86_64", "arm64-v8a")) }
         externalNativeBuild { cmake { arguments += "-DANDROID_STL=c++_shared" } }
@@ -20,7 +20,8 @@ android {
     }
     externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
     sourceSets["main"].jniLibs.srcDir("../engine/libnode/bin")
-    sourceSets["main"].assets.srcDir("../engine/assets")
+    // O motor vai para o APK sem o que o Node não usa (mapas, tipos, testes, docs, sharp). Ver prepararMotor abaixo.
+    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("motor-assets").get().asFile)
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -36,6 +37,16 @@ android {
     packaging { jniLibs { useLegacyPackaging = findProperty("abi") != null } }
     buildFeatures { compose = true; buildConfig = true }
 }
+
+val prepararMotor by tasks.registering(Sync::class) {
+    from("../engine/assets") {
+        exclude("**/*.map", "**/*.ts", "**/*.mts", "**/*.cts", "**/*.md", "**/*.markdown", "**/*.flow", "**/.github/**", "**/.npmignore", "**/.eslintrc*", "**/.travis.yml")
+        exclude("**/test/**", "**/tests/**", "**/__tests__/**", "**/docs/**", "**/example/**", "**/examples/**", "**/benchmarks/**", "**/bench/**")
+        exclude("**/node_modules/@types/**", "**/node_modules/undici-types/**", "**/node_modules/sharp/**", "**/node_modules/protobufjs/dist/**", "**/*.proto")
+    }
+    into(layout.buildDirectory.dir("motor-assets"))
+}
+tasks.configureEach { if (name != "prepararMotor" && (name.contains("Assets") || name.contains("lint", true))) dependsOn(prepararMotor) }
 
 dependencies {
     val bom = platform("androidx.compose:compose-bom:2026.12.00")

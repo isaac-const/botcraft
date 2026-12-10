@@ -11,6 +11,10 @@ Não afiliado ao WhatsApp nem à Meta.
 - `spike/`: teste de viabilidade do Node com Baileys no Android.
 - `tools/gerar-textos.cjs`: gera `strings.xml` a partir dos textos do protótipo.
 
+## Grupos
+Em conversa privada o bot sempre responde. Em grupo ele só responde onde o dono ligou, de dois jeitos: a tela **Grupos** do app (lista os grupos do número, com busca, interruptor por grupo, "Desligar todos" e atualizar) ou, dentro do grupo, `!ativar` e `!desativar`, que só valem se saírem do número do dono. A escolha fica em `work/dados.json` (`ativos`), e o Node publica a lista em `work/grupos.json`. Ao desconectar o número, a lista e as escolhas são apagadas.
+
 ## Como compilar
 1. `spike/preparar.sh` baixa o libnode e instala o Baileys (o `engine/` aponta para os arquivos do `spike/`).
 2. `./gradlew :app:assembleDebug`.
+3. APK leve (só arm64, para celular): `./gradlew :app:assembleRelease -Pabi=arm64-v8a`. A tarefa `prepararMotor` copia `engine/assets` para o APK sem mapas, tipos, testes, docs e módulos que o Node não usa (sharp, protobufjs/dist), o que tira uns 4 MB do APK e 13 MB do armazenamento. O resto do peso é o `libnode.so` (cerca de 40 MB compactado), que só encolhe com um Node compilado sem ICU completo.

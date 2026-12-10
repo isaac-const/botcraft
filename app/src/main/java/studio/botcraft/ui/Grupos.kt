@@ -67,7 +67,7 @@ fun TelaGrupos(l: Loja) {
 }
 
 @Composable
-private fun Aviso(texto: String) {
+fun Aviso(texto: String) {
     val e = LocalExtras.current
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(e.warnC).padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
         Icon(Icons.Rounded.Info, null, tint = e.onWarnC); Text(texto, style = MaterialTheme.typography.bodyMedium, color = e.onWarnC)

@@ -100,6 +100,16 @@ fun TelaInicio(l: Loja, ir: (String) -> Unit) {
                 Text(t("ini.gruposDica"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
             }
         }
+        Cartao(Modifier.clickable { ir("prank") }) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Icon(Icons.Rounded.TheaterComedy, null, tint = m.primary)
+                Column(Modifier.weight(1f)) {
+                    Text(t("pr.titulo"), style = MaterialTheme.typography.titleMedium)
+                    Text(t("pr.cartaoD"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
+                }
+                Icon(Icons.Rounded.ChevronRight, null, tint = m.onSurfaceVariant)
+            }
+        }
         if (cfg.blocoRecentes && conectado) {
             val usos by l.real.usos.collectAsState(); val prefixo by l.prefixo.collectAsState(); val ctx = LocalContext.current
             Secao(t("ini.recentes"))

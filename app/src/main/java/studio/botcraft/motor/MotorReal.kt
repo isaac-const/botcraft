@@ -25,6 +25,13 @@ class MotorReal(private val ctx: Context, escopo: CoroutineScope, private val sn
     val gruposEm = MutableStateFlow(0L)
     val gruposErro = MutableStateFlow(false)
     private var gruposMod = 0L
+    /** Tela Prank: pessoas do grupo escolhido (grupo, lista; null = ainda carregando) e o resultado do último envio (id do pedido, erro; erro null = enviado). */
+    val participantes = MutableStateFlow<Pair<String, List<studio.botcraft.dados.ParticipanteWa>>?>(null)
+    val participantesErro = MutableStateFlow(false)
+    val prankResultado = MutableStateFlow<Pair<String, String?>?>(null)
+    /** Só em depuração: dados de exemplo, sem falar com o Node. */
+    var demo = false
+    private var partMod = 0L; private var resMod = 0L
     private var ligado = ligadoInicial
     private var pareando = false
 
@@ -35,6 +42,31 @@ class MotorReal(private val ctx: Context, escopo: CoroutineScope, private val sn
         escopo.launch(Dispatchers.IO) {
             while (isActive) { ler(); delay(700) }
         }
+    }
+
+    private fun lerPrank() {
+        File(work, "prank-participantes.json").takeIf { it.exists() && it.lastModified() != partMod }?.let { f ->
+            partMod = f.lastModified()
+            runCatching { JSONObject(f.readText()) }.getOrNull()?.let { j ->
+                val a = j.optJSONArray("participantes")
+                participantes.value = j.optString("grupo") to List(a?.length() ?: 0) { a!!.getJSONObject(it).let { o -> studio.botcraft.dados.ParticipanteWa(o.getString("jid"), o.optString("nome"), o.optBoolean("admin")) } }
+                participantesErro.value = !j.isNull("erro") && j.optString("erro").isNotEmpty()
+            }
+        }
+        File(work, "prank-resultado.json").takeIf { it.exists() && it.lastModified() != resMod }?.let { f ->
+            resMod = f.lastModified()
+            runCatching { JSONObject(f.readText()) }.getOrNull()?.let { j -> prankResultado.value = j.optString("id") to (if (j.optBoolean("ok")) null else j.optString("erro").ifBlank { "erro" }) }
+        }
+    }
+    /** Pede ao Node as pessoas de um grupo. */
+    fun pedirParticipantes(grupo: String) { if (demo) return; participantes.value = null; participantesErro.value = false; File(work, "prank-grupo.txt").writeText(grupo) }
+    /** Manda a citação falsa. Devolve o id do pedido; o resultado chega em [prankResultado]. */
+    fun enviarPrank(chatId: String, vitima: String, falsa: String, resposta: String): String {
+        val id = System.nanoTime().toString(); prankResultado.value = null
+        if (demo) { prankResultado.value = id to null; return id }
+        val j = JSONObject().put("id", id).put("chatId", chatId).put("victimJid", vitima).put("fakeText", falsa).put("replyText", resposta)
+        File(work, "prank-enviar.tmp").writeText(j.toString()); File(work, "prank-enviar.tmp").renameTo(File(work, "prank-enviar.json"))
+        return id
     }
 
     private fun lerGrupos() {
@@ -49,7 +81,7 @@ class MotorReal(private val ctx: Context, escopo: CoroutineScope, private val sn
     private fun sessaoExiste() = runCatching { File(ctx.filesDir, "auth/creds.json").readText().contains("\"registered\":true") }.getOrDefault(false)
 
     private fun escreverCfg() {
-        val j = snapshot().put("ligado", ligado)
+        val j = snapshot().put("ligado", ligado).put("logDir", ctx.getExternalFilesDir(null)?.path)
         File(work, "cfg.tmp").writeText(j.toString()); File(work, "cfg.tmp").renameTo(File(work, "cfg.json"))
     }
 
@@ -63,7 +95,7 @@ class MotorReal(private val ctx: Context, escopo: CoroutineScope, private val sn
         // Acabou de parear: já deixa o bot ligado, sem exigir outro toque.
         if (reg && pareando && estado.value == EstadoBot.CONECTADO) { pareando = false; ligar() }
         conectado.value = reg
-        lerGrupos()
+        lerGrupos(); lerPrank()
         j.optJSONArray("usos")?.let { a -> usos.value = List(a.length()) { a.getJSONObject(it).let { o -> Triple(o.getLong("t"), o.getString("k"), o.optString("onde")) } } }
     }
 

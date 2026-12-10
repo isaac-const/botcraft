@@ -3,6 +3,7 @@
 //   pair.txt / qr.txt / sair.txt (Kotlin -> Node): pedidos do usuário (qr.txt = conectar por QR)
 //   set-*.txt (Kotlin -> Node): linhas "jid<TAB>1|0" para ligar/desligar o bot num grupo ("*<TAB>0" desliga todos); grupos-atualizar.txt pede nova leitura
 //   grupos.json (Node -> Kotlin): lista de grupos com o campo ativo
+//   prank-grupo.txt (id do grupo) -> prank-participantes.json; prank-enviar.json (citação falsa) -> prank-resultado.json
 //   estado.json (Node -> Kotlin): estado, código de pareamento, texto do QR, número, uso recente
 //   in/ e out/: imagens para o Kotlin virar WebP 512x512
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -12,7 +13,15 @@ for (const d of ['in', 'out', 'tmp']) fs.mkdirSync(path.join(work, d), { recursi
 os.tmpdir = () => tmp; require('module').syncBuiltinESMExports(); // Android não tem /tmp
 const f = (n) => path.join(work, n);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const log = (m) => console.log(`${new Date().toISOString().slice(11, 19)} ${m}`);
+// Registro também em arquivo (pasta externa do app, que o adb lê), para achar o motivo quando algo falha no celular.
+const log = (m) => {
+  const l = `${new Date().toISOString().slice(0, 19).replace('T', ' ')} ${m}`; console.log(l);
+  try {
+    const d = cfg.logDir; if (!d) return; const a = path.join(d, 'botcraft-log.txt');
+    try { if (fs.statSync(a).size > 300000) fs.renameSync(a, a + '.antigo'); } catch {}
+    fs.appendFileSync(a, l + '\n');
+  } catch {}
+};
 process.on('uncaughtException', (e) => log('ERRO ' + e.stack.split('\n').slice(0, 3).join(' | ')));
 process.on('unhandledRejection', (e) => log('REJEIÇÃO ' + (e && e.message)));
 
@@ -36,6 +45,28 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   let gruposEm = 0, buscandoGrupos = false;
   const salvarGrupos = (erro = null) => { try { fs.writeFileSync(f('grupos.tmp'), JSON.stringify({ t: Date.now(), erro, grupos: grupos.map((g) => ({ ...g, ativo: !!db.d.ativos?.[g.id] })) })); fs.renameSync(f('grupos.tmp'), f('grupos.json')); } catch {} };
   const ligarGrupo = (jid, on) => { db.d.ativos ??= {}; if (on) db.d.ativos[jid] = true; else delete db.d.ativos[jid]; db.agora(); salvarGrupos(); };
+  // Prank: lista as pessoas de um grupo e manda uma resposta citando uma mensagem que a pessoa nunca escreveu.
+  const gravar = (nome, obj) => { try { fs.writeFileSync(f(nome + '.tmp'), JSON.stringify(obj)); fs.renameSync(f(nome + '.tmp'), f(nome + '.json')); } catch {} };
+  async function prankParticipantes(grupo) {
+    try {
+      if (!sock || est.estado !== 'conectado') throw new Error('desconectado');
+      const meta = await sock.groupMetadata(grupo), nomes = db.d.nomes || {};
+      const lista = (meta.participants || []).map((p) => {
+        const numero = (p.phoneNumber || (p.id.endsWith('@s.whatsapp.net') ? p.id : '')).split('@')[0].split(':')[0];
+        return { jid: p.id, nome: nomes[p.id] || nomes[p.phoneNumber] || nomes[p.lid] || (numero ? '+' + numero : 'Sem nome'), admin: p.admin === 'admin' || p.admin === 'superadmin' };
+      }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+      gravar('prank-participantes', { grupo, t: Date.now(), participantes: lista });
+    } catch (e) { log('prank participantes falhou: ' + e.message); gravar('prank-participantes', { grupo, t: Date.now(), participantes: [], erro: e.message }); }
+  }
+  async function prankEnviar(p) {
+    try {
+      if (!sock || est.estado !== 'conectado') throw new Error('O bot não está conectado.');
+      if (!/@g\.us$/.test(p.chatId || '') || !p.victimJid || !p.fakeText || !p.replyText) throw new Error('Faltou o grupo, a pessoa ou algum dos textos.');
+      const citada = { key: { remoteJid: p.chatId, fromMe: false, id: 'FAKE_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8), participant: p.victimJid }, message: { conversation: String(p.fakeText).slice(0, 500) } };
+      const r = await sock.sendMessage(p.chatId, { text: String(p.replyText).slice(0, 500) }, { quoted: citada }); if (r?.key?.id) enviado(r.key.id);
+      log('prank enviado em ' + p.chatId); gravar('prank-resultado', { id: p.id, ok: true });
+    } catch (e) { log('prank falhou: ' + e.message); gravar('prank-resultado', { id: p.id, ok: false, erro: e.message }); }
+  }
   async function buscarGrupos(forcar) {
     if (buscandoGrupos || !sock || est.estado !== 'conectado' || (!forcar && Date.now() - gruposEm < 60000)) return;
     buscandoGrupos = true;
@@ -57,7 +88,16 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
 
   const ligado = (k) => !!cfg.comandos.find((c) => c.k === k)?.on;
 
+  // Nomes (pushName) de quem escreve nos grupos, para a tela Prank mostrar nomes em vez de números.
+  const guardarNome = (msg) => {
+    const jid = msg.key.participant || (msg.key.remoteJid?.endsWith('@s.whatsapp.net') ? msg.key.remoteJid : null), nome = msg.pushName;
+    if (!jid || !nome || msg.key.fromMe) return;
+    db.d.nomes ??= {}; if (db.d.nomes[jid] === nome) return;
+    if (Object.keys(db.d.nomes).length > 3000) db.d.nomes = {};
+    db.d.nomes[jid] = nome; db.salvar();
+  };
   async function aoReceber({ messages, type }) {
+    for (const msg of messages || []) try { guardarNome(msg); } catch {}
     if (type !== 'notify' || !cfg.ligado) return;
     for (const msg of messages) {
       try {
@@ -131,6 +171,8 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
       fs.unlinkSync(f('sair.txt'));
       try { await sock?.logout(); } catch {} fechar(); await limparSessao(); db.d.ativos = {}; db.agora(); grupos = []; salvarGrupos(); pedidoCodigo = null; pedidoQr = false; poe({ estado: 'desconectado', codigo: null, qr: null, numero: null, erro: null });
     }
+    if (fs.existsSync(f('prank-grupo.txt'))) { const g = fs.readFileSync(f('prank-grupo.txt'), 'utf8').trim(); try { fs.unlinkSync(f('prank-grupo.txt')); } catch {} if (g) prankParticipantes(g); }
+    if (fs.existsSync(f('prank-enviar.json'))) { let p = null; try { p = JSON.parse(fs.readFileSync(f('prank-enviar.json'), 'utf8')); } catch {} try { fs.unlinkSync(f('prank-enviar.json')); } catch {} if (p) prankEnviar(p); }
     if (fs.existsSync(f('grupos-atualizar.txt'))) { try { fs.unlinkSync(f('grupos-atualizar.txt')); } catch {} buscarGrupos(true); }
     for (const nome of fs.readdirSync(work).filter((x) => /^set-.*\.txt$/.test(x))) {
       try {

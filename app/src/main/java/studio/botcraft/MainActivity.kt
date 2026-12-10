@@ -37,7 +37,20 @@ class MainActivity : ComponentActivity() {
         // Só em build de depuração: permite subir o motor por adb (am start --ez motor true).
         if (BuildConfig.DEBUG && intent.getBooleanExtra("motor", false)) studio.botcraft.motor.Servico.iniciar(this)
         // Só em depuração: --ez demo true usa dados de exemplo (nada fala com o WhatsApp).
-        if (BuildConfig.DEBUG && intent.hasExtra("demo")) loja.motor = studio.botcraft.motor.MotorFalso(loja.viewModelScope, intent.getStringExtra("demo") != "off")
+        if (BuildConfig.DEBUG && intent.hasExtra("demo")) {
+            loja.motor = studio.botcraft.motor.MotorFalso(loja.viewModelScope, intent.getStringExtra("demo") != "off")
+            loja.real.demo = true
+            loja.real.grupos.value = listOf(
+                studio.botcraft.dados.GrupoWa("g1@g.us", "Família Silva", 14, true), studio.botcraft.dados.GrupoWa("g2@g.us", "Turma de Design 2025", 52, false),
+                studio.botcraft.dados.GrupoWa("g3@g.us", "Futebol de quinta", 23, true), studio.botcraft.dados.GrupoWa("g4@g.us", "Viagem Floripa", 8, false), studio.botcraft.dados.GrupoWa("g5@g.us", "Amigos do prédio", 31, false))
+            loja.real.gruposEm.value = System.currentTimeMillis()
+            loja.bateriaResolvida(true); loja.ciente()
+            val agora = System.currentTimeMillis()
+            loja.real.usos.value = listOf(Triple(agora - 4 * 60_000, "s", "Futebol de quinta"), Triple(agora - 27 * 60_000, "sa", "Família Silva"), Triple(agora - 3 * 3_600_000, "dado", ""))
+            loja.real.participantes.value = "g3@g.us" to listOf(
+                studio.botcraft.dados.ParticipanteWa("p1@s.whatsapp.net", "Bruno", false), studio.botcraft.dados.ParticipanteWa("p2@s.whatsapp.net", "Carla Mendes", true),
+                studio.botcraft.dados.ParticipanteWa("p3@s.whatsapp.net", "Diego", false), studio.botcraft.dados.ParticipanteWa("p4@s.whatsapp.net", "Marcos Lima", false))
+        }
         setContent {
             val cfg by loja.cfg.collectAsState()
             TemaBotCraft(cfg) { Raiz(loja) }
@@ -57,16 +70,16 @@ private fun Raiz(l: Loja) {
     // A bateria é lida do Android toda vez que o app volta para a frente.
     val dono = LocalLifecycleOwner.current
     DisposableEffect(dono) {
-        val o = LifecycleEventObserver { _, ev -> if (ev == Lifecycle.Event.ON_RESUME) l.bateriaResolvida(ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName)) }
+        val o = LifecycleEventObserver { _, ev -> if (ev == Lifecycle.Event.ON_RESUME && !l.real.demo) l.bateriaResolvida(ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName)) }
         dono.lifecycle.addObserver(o); onDispose { dono.lifecycle.removeObserver(o) }
     }
     val ir: (String) -> Unit = { t -> tela = t; sub = null }
-    BackHandler(enabled = tela == "ajustes" || tela == "conectar" || tela == "grupos") { if (tela == "ajustes" && sub != null) sub = null else tela = if (tela == "conectar" && !ciente) "boas" else "home" }
+    BackHandler(enabled = tela == "ajustes" || tela == "conectar" || tela == "grupos" || tela == "prank") { if (tela == "ajustes" && sub != null) sub = null else tela = if (tela == "conectar" && !ciente) "boas" else "home" }
 
     if (tela == "boas") { Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) { TelaBoas(ciente, { if (it) l.ciente() }, { tela = if (conectado) "home" else "conectar" }) }; return }
     val atencao = (if (conectado && estado != EstadoBot.CONECTADO && estado != EstadoBot.DESCONECTADO) 1 else 0) + (if (!bateriaOk) 1 else 0)
-    val titulo = when (tela) { "conectar" -> t("con.titulo"); "grupos" -> t("gr.titulo"); "ajustes" -> if (sub == null) t("aj.titulo") else t(when (sub) { "bot" -> "aj.s.bot"; "dados" -> "aj.s.dados"; "app" -> "aj.pers"; "ajuda" -> "aj.s.ajuda"; "sobre" -> "aj.s.sobre"; else -> "aj.s.risco" }); else -> t("app.nome") }
-    val semBarra = tela == "conectar" || tela == "grupos"
+    val titulo = when (tela) { "conectar" -> t("con.titulo"); "grupos" -> t("gr.titulo"); "prank" -> t("pr.titulo"); "ajustes" -> if (sub == null) t("aj.titulo") else t(when (sub) { "bot" -> "aj.s.bot"; "dados" -> "aj.s.dados"; "app" -> "aj.pers"; "ajuda" -> "aj.s.ajuda"; "sobre" -> "aj.s.sobre"; else -> "aj.s.risco" }); else -> t("app.nome") }
+    val semBarra = tela == "conectar" || tela == "grupos" || tela == "prank"
     val seta = semBarra || (tela == "ajustes" && sub != null)
     Scaffold(
         topBar = { TopAppBar(title = {
@@ -88,6 +101,7 @@ private fun Raiz(l: Loja) {
                 "home" -> TelaInicio(l, ir)
                 "comandos" -> TelaComandos(l)
                 "grupos" -> TelaGrupos(l)
+                "prank" -> TelaPrank(l) { msg -> escopo.launch { snack.showSnackbar(msg) } }
                 "menu" -> TelaMenu(l)
                 "ajustes" -> TelaAjustes(l, sub, { sub = it }, ir) { msg -> escopo.launch { snack.showSnackbar(msg) } }
             }

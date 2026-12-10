@@ -109,8 +109,8 @@
     <string name="c_fsa">Igual ao !sa, mas amassa o vídeo até 1:1.</string>
     <string name="c_csa">Igual ao !sa, mas corta o vídeo até 1:1.</string>
     <string name="c_midia">Extrai a foto ou o vídeo de uma figurinha.</string>
-    <string name="c_dl">Baixa o vídeo de um link.</string>
-    <string name="c_t">Transcreve um áudio em texto.</string>
+    <string name="c_dl">Baixa o vídeo de um link do YouTube, TikTok ou X: !dl link.</string>
+    <string name="c_t">Transcreve em texto o áudio marcado, no próprio celular (português).</string>
     <string name="c_traduzir">Traduz para português a mensagem marcada. Ex.: !tr en para inglês.</string>
     <string name="c_menu">Mostra o menu de comandos do grupo.</string>
     <string name="c_antilink">Apaga links de quem não é admin (o bot precisa ser admin).</string>
@@ -366,4 +366,25 @@
     <string name="ap_pix">Chave Pix (aleatória)</string>
     <string name="ap_copiar">Copiar chave Pix</string>
     <string name="ap_copiada">Chave copiada. Obrigado!</string>
+    <string name="pr_titulo">Prank</string>
+    <string name="pr_cartaoD">Responde citando uma mensagem que a pessoa nunca escreveu.</string>
+    <string name="pr_intro">O bot manda uma resposta num grupo citando uma frase que a pessoa escolhida nunca escreveu. Escolha o grupo e a pessoa, escreva o que ela \"disse\" e a sua resposta.</string>
+    <string name="pr_dica">Use só com amigos e em grupos onde a brincadeira é bem-vinda. A mensagem sai do seu número.</string>
+    <string name="pr_grupo">Grupo</string>
+    <string name="pr_escolherGrupo">Escolher grupo</string>
+    <string name="pr_pessoa">Pessoa</string>
+    <string name="pr_escolherPessoa">Escolher pessoa</string>
+    <string name="pr_carregando">Carregando as pessoas…</string>
+    <string name="pr_admin">admin</string>
+    <string name="pr_erroPessoas">Não consegui ler as pessoas desse grupo. Confira a conexão e escolha o grupo de novo.</string>
+    <string name="pr_falsa">O que a pessoa \"disse\"</string>
+    <string name="pr_falsaEx">ex.: eu sou péssimo nesse jogo kkkk</string>
+    <string name="pr_resposta">Sua resposta</string>
+    <string name="pr_respostaEx">ex.: KKKKK sério\? tu é ruim mesmo</string>
+    <string name="pr_previa">Como vai aparecer</string>
+    <string name="pr_enviar">Enviar no grupo</string>
+    <string name="pr_confirmarT">Enviar o prank\?</string>
+    <string name="pr_confirmarD">A resposta vai para o grupo %1$s, citando uma frase que %2$s não escreveu.</string>
+    <string name="pr_enviado">Prank enviado.</string>
+    <string name="pr_falhou">Não deu para enviar:</string>
 </resources>

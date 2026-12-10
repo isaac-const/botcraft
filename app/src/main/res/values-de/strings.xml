@@ -98,15 +98,13 @@
     <string name="c_lembretes">Erinnerung: !erinnern 30m Wasser trinken oder !erinnern 18:30 Meeting.</string>
     <string name="c_sorteio">Lost jemanden aus der Gruppe oder eine Option aus: !los Pizza, Sushi.</string>
     <string name="c_ship">Misst die Chemie zwischen zwei Personen: !ship \@ana \@leo.</string>
-    <string name="c_roleta">Gruppen-Roulette: lost aus, wer die Aufgabe übernimmt.</string>
+    <string name="c_roleta">Dreht ein Rad mit deinen Optionen: !roulette Ana, Ben, Cem.</string>
     <string name="c_saldo">Zeigt deine Münzen.</string>
     <string name="c_diaria">Holt die Tagesmünzen (eine Serie gibt Bonus).</string>
     <string name="c_ranking">Wer in der Gruppe die meisten Münzen hat.</string>
     <string name="c_apostas">Wette Gruppenmünzen: !wetten 50. Kein echtes Geld.</string>
     <string name="c_dado">Würfelt: !wurfel oder !wurfel 20.</string>
     <string name="c_moeda">Kopf oder Zahl.</string>
-    <string name="c_escolher">Wählt für dich: !wahlen Pizza oder Sushi.</string>
-    <string name="c_bola">Magische 8-Ball: !kugel Klappt das\?</string>
     <string name="c_termo">Tageswort: Errate das Wort mit 5 Buchstaben (Englisch). !wort Tipp</string>
     <string name="menu_previa">Das sieht die Gruppe</string>
     <string name="menu_prefixo">Präfix</string>
@@ -303,8 +301,6 @@
     <string name="an_roleta">roulette</string>
     <string name="an_dado">wurfel,wuerfel</string>
     <string name="an_moeda">munze,muenze</string>
-    <string name="an_escolher">wahlen,waehlen</string>
-    <string name="an_bola">kugel</string>
     <string name="an_saldo">konto</string>
     <string name="an_diaria">taglich,taeglich</string>
     <string name="an_apostas">wetten</string>
@@ -337,11 +333,9 @@
     <string name="m_lembretes">Erstellt eine Erinnerung</string>
     <string name="m_sorteio">Lost jemanden oder eine Option aus</string>
     <string name="m_ship">Misst die Chemie zweier Personen</string>
-    <string name="m_roleta">Lost aus, wer die Aufgabe macht</string>
+    <string name="m_roleta">Dreht ein Rad mit deinen Optionen</string>
     <string name="m_dado">Würfelt</string>
     <string name="m_moeda">Kopf oder Zahl</string>
-    <string name="m_escolher">Wählt eine Option für dich</string>
-    <string name="m_bola">Magische 8-Ball</string>
     <string name="m_saldo">Zeigt deine Münzen</string>
     <string name="m_diaria">Holt die Tagesmünzen</string>
     <string name="m_ranking">Wer die meisten Münzen hat</string>
@@ -404,4 +398,17 @@
     <string name="up_notifD">Tippen, um die Neuerungen zu sehen und zu aktualisieren.</string>
     <string name="up_avisoAtu">Über neue Versionen informieren</string>
     <string name="up_avisoAtuD">Eine Benachrichtigung bei neuer Version (einmal täglich geprüft).</string>
+    <string name="c_aleatorio">Wählt zufällig eine Person aus der Gruppe.</string>
+    <string name="m_aleatorio">Wählt jemanden aus der Gruppe</string>
+    <string name="c_blackjack">Blackjack mit den Münzen der Gruppe: !blackjack 50, dann !karte, !halten oder !verdoppeln.</string>
+    <string name="m_blackjack">Blackjack gegen die Bank</string>
+    <string name="cmd_conflito">Doppelt</string>
+    <string name="cmd_conflitoT">Doppelte Aufrufe</string>
+    <string name="cmd_conflitoD">%1$s wird von mehr als einem Befehl benutzt: %2$s. Ändere den Spitznamen eines davon.</string>
+    <string name="cmd_apelidoUsado">Wird schon von %1$s benutzt.</string>
+    <string name="an_aleatorio">zufall</string>
+    <string name="an_blackjack">blackjack,bj,karte,halten,verdoppeln</string>
+    <string name="an_bjpedir">karte</string>
+    <string name="an_bjparar">halten</string>
+    <string name="an_bjdobrar">verdoppeln</string>
 </resources>

@@ -17,6 +17,7 @@ class Figurinhas(private val dir: File) : Thread("figurinhas") {
                     Thread({ Transcricao(dir).processar(mov) }, "transcricao").start(); return@forEach
                 }
                 if (f.extension == "mux") { val mov = File(dir, "tmp/" + f.name); File(dir, "tmp").mkdirs(); f.renameTo(mov); Thread({ Juntar.processar(dir, mov) }, "juntar").start(); return@forEach }
+                if (f.extension == "rol") { Roleta(dir).processar(f); f.delete(); return@forEach }
                 if (f.extension in setOf("sa", "fsa", "csa")) { VideoFigurinha(dir).processar(f); f.delete(); return@forEach }
                 try { converter(f) } catch (_: Throwable) {}
                 f.delete()

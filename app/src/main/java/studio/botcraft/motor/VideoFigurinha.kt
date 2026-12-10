@@ -277,13 +277,15 @@ object WebpAnimado {
         }
         return bos.toByteArray()
     }
-    fun montar(quadros: List<ByteArray>, atrasoMs: Int, lado: Int = 512): ByteArray {
+    fun montar(quadros: List<ByteArray>, atrasoMs: Int, lado: Int = 512): ByteArray = montar(quadros, List(quadros.size) { atrasoMs }, lado)
+    /** Cada quadro com o seu próprio tempo na tela (ms). */
+    fun montar(quadros: List<ByteArray>, atrasos: List<Int>, lado: Int = 512): ByteArray {
         val corpo = ByteArrayOutputStream()
         // VP8X: animação (0x02) + alfa (0x10), tamanho da tela
         corpo.write(chunk("VP8X", byteArrayOf(0x12, 0, 0, 0) + le(lado - 1, 3) + le(lado - 1, 3)))
         corpo.write(chunk("ANIM", le(0, 4) + le(0, 2)))
-        for (q in quadros) {
-            val dados = le(0, 3) + le(0, 3) + le(lado - 1, 3) + le(lado - 1, 3) + le(atrasoMs, 3) + byteArrayOf(0x02) + imagem(q) // sem mistura, sem descarte
+        for ((i, q) in quadros.withIndex()) {
+            val dados = le(0, 3) + le(0, 3) + le(lado - 1, 3) + le(lado - 1, 3) + le(atrasos[i], 3) + byteArrayOf(0x02) + imagem(q) // sem mistura, sem descarte
             corpo.write(chunk("ANMF", dados))
         }
         val c = corpo.toByteArray()

@@ -98,15 +98,13 @@
     <string name="c_lembretes">Pengingat: !ingat 30m minum air atau !ingat 18:30 rapat.</string>
     <string name="c_sorteio">Mengundi seseorang dari grup atau satu pilihan: !undi pizza, sushi.</string>
     <string name="c_ship">Mengukur kecocokan dua orang: !ship \@ana \@leo.</string>
-    <string name="c_roleta">Roulette grup: mengundi siapa yang kena tantangan.</string>
+    <string name="c_roleta">Memutar roda dengan pilihanmu: !roulette Ani, Budi, Cici.</string>
     <string name="c_saldo">Menampilkan koin Anda.</string>
     <string name="c_diaria">Ambil koin harian (rentetan hari memberi bonus).</string>
     <string name="c_ranking">Siapa yang punya koin terbanyak di grup.</string>
     <string name="c_apostas">Taruhan koin grup: !taruhan 50. Bukan uang sungguhan.</string>
     <string name="c_dado">Melempar dadu: !dadu atau !dadu 20.</string>
     <string name="c_moeda">Gambar atau angka.</string>
-    <string name="c_escolher">Memilihkan untuk Anda: !pilih pizza atau sushi.</string>
-    <string name="c_bola">Bola 8 ajaib: !bola apakah akan berhasil\?</string>
     <string name="c_termo">Kata harian: tebak kata (Inggris) 5 huruf. !kata tebakan</string>
     <string name="menu_previa">Yang akan dilihat grup</string>
     <string name="menu_prefixo">Awalan</string>
@@ -303,8 +301,6 @@
     <string name="an_roleta">roulette</string>
     <string name="an_dado">dadu</string>
     <string name="an_moeda">koin</string>
-    <string name="an_escolher">pilih</string>
-    <string name="an_bola">bola</string>
     <string name="an_saldo">saldo</string>
     <string name="an_diaria">harian</string>
     <string name="an_apostas">taruhan</string>
@@ -337,11 +333,9 @@
     <string name="m_lembretes">Buat pengingat</string>
     <string name="m_sorteio">Undi seseorang atau pilihan</string>
     <string name="m_ship">Ukur kecocokan dua orang</string>
-    <string name="m_roleta">Undi siapa yang kena tantangan</string>
+    <string name="m_roleta">Memutar roda dengan pilihanmu</string>
     <string name="m_dado">Lempar dadu</string>
     <string name="m_moeda">Gambar atau angka</string>
-    <string name="m_escolher">Pilihkan satu opsi untukmu</string>
-    <string name="m_bola">Bola 8 ajaib</string>
     <string name="m_saldo">Lihat koin Anda</string>
     <string name="m_diaria">Ambil koin harian</string>
     <string name="m_ranking">Siapa punya koin terbanyak</string>
@@ -404,4 +398,17 @@
     <string name="up_notifD">Ketuk untuk melihat yang baru dan memperbarui.</string>
     <string name="up_avisoAtu">Beri tahu versi baru</string>
     <string name="up_avisoAtuD">Notifikasi saat versi baru rilis (dicek sekali sehari).</string>
+    <string name="c_aleatorio">Memilih satu orang dari grup secara acak.</string>
+    <string name="m_aleatorio">Memilih seseorang dari grup</string>
+    <string name="c_blackjack">Blackjack dengan koin grup: !blackjack 50, lalu !tambah, !berhenti atau !gandakan.</string>
+    <string name="m_blackjack">Blackjack lawan bandar</string>
+    <string name="cmd_conflito">Kembar</string>
+    <string name="cmd_conflitoT">Panggilan kembar</string>
+    <string name="cmd_conflitoD">%1$s dipakai lebih dari satu perintah: %2$s. Ubah nama panggilan salah satunya.</string>
+    <string name="cmd_apelidoUsado">Sudah dipakai %1$s.</string>
+    <string name="an_aleatorio">acak</string>
+    <string name="an_blackjack">blackjack,bj,tambah,berhenti,gandakan</string>
+    <string name="an_bjpedir">tambah</string>
+    <string name="an_bjparar">berhenti</string>
+    <string name="an_bjdobrar">gandakan</string>
 </resources>

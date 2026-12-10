@@ -98,15 +98,13 @@
     <string name="c_lembretes">रिमाइंडर: !remind 30m पानी पीना या !remind 18:30 मीटिंग।</string>
     <string name="c_sorteio">ग्रुप से किसी को या किसी विकल्प को चुनता है: !raffle pizza, sushi।</string>
     <string name="c_ship">दो लोगों की केमिस्ट्री मापता है: !ship \@ana \@leo।</string>
-    <string name="c_roleta">ग्रुप रूलेट: चुनता है कि चैलेंज किसे मिलेगा।</string>
+    <string name="c_roleta">आपके विकल्पों के साथ पहिया घुमाता है: !roulette अना, बीना, कमल।</string>
     <string name="c_saldo">आपके सिक्के दिखाता है।</string>
     <string name="c_diaria">आज के सिक्के लेता है (लगातार दिन पर बोनस)।</string>
     <string name="c_ranking">ग्रुप में सबसे ज़्यादा सिक्के किसके पास हैं।</string>
     <string name="c_apostas">ग्रुप के सिक्कों पर दाँव लगाएँ: !bet 50। असली पैसे नहीं।</string>
     <string name="c_dado">पासा फेंकता है: !dice या !dice 20।</string>
     <string name="c_moeda">हेड या टेल।</string>
-    <string name="c_escolher">आपके लिए चुनता है: !choose pizza or sushi।</string>
-    <string name="c_bola">जादुई 8-बॉल: !8ball क्या यह होगा\?</string>
     <string name="c_termo">रोज़ का शब्द: 5 अक्षर का (अंग्रेज़ी) शब्द पहचानें। !word अनुमान</string>
     <string name="menu_previa">ग्रुप को क्या दिखेगा</string>
     <string name="menu_prefixo">प्रीफ़िक्स</string>
@@ -323,11 +321,9 @@
     <string name="m_lembretes">रिमाइंडर बनाता है</string>
     <string name="m_sorteio">किसी को या विकल्प को चुनता है</string>
     <string name="m_ship">दो लोगों की केमिस्ट्री मापता है</string>
-    <string name="m_roleta">चैलेंज किसे मिले यह चुनता है</string>
+    <string name="m_roleta">विकल्पों के साथ पहिया घुमाता है</string>
     <string name="m_dado">पासा फेंकता है</string>
     <string name="m_moeda">हेड या टेल</string>
-    <string name="m_escolher">आपके लिए विकल्प चुनता है</string>
-    <string name="m_bola">जादुई 8-बॉल</string>
     <string name="m_saldo">आपके सिक्के दिखाता है</string>
     <string name="m_diaria">आज के सिक्के लेता है</string>
     <string name="m_ranking">सबसे ज़्यादा सिक्के किसके पास</string>
@@ -384,4 +380,12 @@
     <string name="up_notifD">नया क्या है देखने और अपडेट करने के लिए टैप करें।</string>
     <string name="up_avisoAtu">नए वर्ज़न की सूचना</string>
     <string name="up_avisoAtuD">नया वर्ज़न आने पर नोटिफ़िकेशन (दिन में एक बार जाँच)।</string>
+    <string name="c_aleatorio">ग्रुप से किसी एक व्यक्ति को बेतरतीब चुनता है।</string>
+    <string name="m_aleatorio">ग्रुप से किसी को चुनता है</string>
+    <string name="c_blackjack">ग्रुप के सिक्कों से ब्लैकजैक: !blackjack 50, फिर !hit, !stand या !double।</string>
+    <string name="m_blackjack">डीलर के खिलाफ ब्लैकजैक</string>
+    <string name="cmd_conflito">दोहराया</string>
+    <string name="cmd_conflitoT">दोहराए गए नाम</string>
+    <string name="cmd_conflitoD">%1$s एक से ज़्यादा कमांड में है: %2$s। किसी एक का उपनाम बदलें।</string>
+    <string name="cmd_apelidoUsado">यह पहले से %1$s में है।</string>
 </resources>

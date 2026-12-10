@@ -191,19 +191,30 @@ module.exports = (env) => {
       const msg = T('ship' + SHIP.map((min, i) => (h >= min ? i : -1)).reduce((a, b) => Math.max(a, b)));
       await resp(c, `💘 ${arroba(alvo[0])} + ${arroba(alvo[1])}\n${barra(h / 100)} ${h}%\n${msg}`, alvo); return true;
     },
+    // !aleatorio: escolhe uma pessoa do grupo ao acaso.
+    async aleatorio(c) {
+      if (!c.grupo) return fim(false, c, T('aleatorioSo'));
+      const x = pick(await pessoas(c));
+      await resp(c, T('aleatorio', { x: arroba(x) }), [x]); return true;
+    },
+    // !roleta a, b, c: o app desenha uma roleta girando (figurinha animada) e o bot diz onde ela parou.
     async roleta(c) {
-      if (!c.grupo) return fim(false, c, T('roletaSo'));
-      const p = await pessoas(c), x = pick(p);
-      await resp(c, T('roleta', { x: arroba(x), d: T('mico' + Math.floor(Math.random() * 10)) }), [x]); return true;
+      const vistos = new Set(), itens = [];
+      for (const x of c.args.split(SEP).map((v) => v.trim().slice(0, 30)).filter(Boolean)) { const k = norm(x); if (!vistos.has(k)) { vistos.add(k); itens.push(x); } }
+      if (itens.length < 2) return fim(false, c, T('roletaUso', { c: U(c) }));
+      if (itens.length > 12) return fim(false, c, T('roletaMuitos'));
+      const i = Math.floor(Math.random() * itens.length);
+      const id = Date.now() + '-' + Math.random().toString(36).slice(2, 6), ent = path.join(work, 'in'), sai = path.join(work, 'out');
+      fs.writeFileSync(path.join(ent, id + '.part'), JSON.stringify({ itens, i })); fs.renameSync(path.join(ent, id + '.part'), path.join(ent, id + '.rol'));
+      let r = null;
+      for (let k = 0; k < 160 && !r; k++) { await sleep(250); if (fs.existsSync(path.join(sai, id + '.fim'))) r = JSON.parse(fs.readFileSync(path.join(sai, id + '.fim'), 'utf8')); }
+      if (r && r.ok) { const w = path.join(sai, id + '.webp'); try { await enviar(c.jid, { sticker: comPacote(fs.readFileSync(w)) }, { quoted: c.msg }); } catch (e) { log('roleta: figurinha falhou: ' + e.message); } try { fs.unlinkSync(w); } catch {} }
+      else log('roleta: ' + (r ? r.erro : 'demorou demais'));
+      try { fs.unlinkSync(path.join(sai, id + '.fim')); } catch {}
+      await resp(c, T('roletaResultado', { x: itens[i] })); return true;
     },
     async dado(c) { const n = Math.min(1000, Math.max(2, parseInt(c.args) || 6)); await resp(c, `🎲 d${n}: *${1 + Math.floor(Math.random() * n)}*`); return true; },
     async moeda(c) { await resp(c, '🪙 ' + T(Math.random() < 0.5 ? 'cara' : 'coroa')); return true; },
-    async escolher(c) {
-      const l = c.args.split(SEP).filter(Boolean);
-      if (l.length < 2) return fim(false, c, T('escUso', { c: U(c) }));
-      await resp(c, T('esc', { x: pick(l) })); return true;
-    },
-    async bola(c) { if (!c.args.trim()) return fim(false, c, T('bolaUso', { c: U(c) })); await resp(c, '🎱 ' + T('bola' + Math.floor(Math.random() * 12))); return true; },
 
     async saldo(c) { const e = eco(c); await resp(c, T('saldo', { x: arroba(c.quem), n: e.saldo }) + (e.seq > 1 ? T('seq', { n: e.seq }) : ''), [c.quem]); return true; },
     async diaria(c) {
@@ -230,6 +241,31 @@ module.exports = (env) => {
       const ganhou = Math.random() < 0.45; e.saldo += ganhou ? v : -v; db.salvar();
       await resp(c, ganhou ? T('apostaGanhou', { v, s: e.saldo }) : T('apostaPerdeu', { v, s: e.saldo })); return true;
     },
+    // !blackjack 50 (e depois !pedir, !parar ou !dobrar): partida contra a banca com as moedas do grupo. Fica salva até acabar (30 min sem jogar devolve a aposta).
+    async blackjack(c) {
+      const acao = I.apelidos('bjpedir').includes(c.nome) ? 'pedir' : I.apelidos('bjparar').includes(c.nome) ? 'parar' : I.apelidos('bjdobrar').includes(c.nome) ? 'dobrar' : 'novo';
+      const e = eco(c), jogos = (db.g(c.escopo).bj ||= {});
+      let j = jogos[c.quemId];
+      if (j && Date.now() - j.t > 30 * 60e3) { e.saldo += j.b; delete jogos[c.quemId]; j = null; db.salvar(); }
+      if (acao === 'novo') {
+        if (j) return bjMesa(c, j, false);
+        const a = c.args.trim().toLowerCase(), v = I.TUDO().includes(a) ? e.saldo : parseInt(a);
+        if (!(v > 0)) return fim(false, c, T('apostaUso', { c: U(c) }));
+        if (v > e.saldo) return fim(false, c, T('apostaPouco', { n: e.saldo, c: N(c, 'diaria') }));
+        const bar = baralho(); e.saldo -= v;
+        j = jogos[c.quemId] = { b: v, j: [bar.pop(), bar.pop()], d: [bar.pop(), bar.pop()], bar, t: Date.now() };
+        db.salvar();
+        return pontos(j.j) === 21 ? bjFim(c, j, e) : bjMesa(c, j, false);
+      }
+      if (!j) return fim(false, c, T('bjSem', { c: N(c, 'blackjack') }));
+      j.t = Date.now();
+      if (acao === 'dobrar') {
+        if (j.j.length !== 2 || e.saldo < j.b) return fim(false, c, T('bjDobrarNao'));
+        e.saldo -= j.b; j.b *= 2; j.j.push(j.bar.pop()); return bjFim(c, j, e);
+      }
+      if (acao === 'pedir') { j.j.push(j.bar.pop()); db.salvar(); return pontos(j.j) >= 21 ? bjFim(c, j, e) : bjMesa(c, j, false); }
+      return bjFim(c, j, e);
+    },
     async termo(c) {
       const t = db.d.termo, h = hoje();
       if (t.dia !== h) { t.dia = h; t.jog = {}; t.lista = ['pt', 'es'].includes(lg()) ? lg() : 'en'; } // a lista do dia fica fixa, mesmo se o idioma mudar
@@ -251,6 +287,30 @@ module.exports = (env) => {
       db.salvar(); await resp(c, tela() + extra); return true;
     },
   };
+
+  // ---- blackjack ----
+  const NAIPES = ['♠', '♥', '♦', '♣'], FACES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  function baralho() { const d = []; for (const n of NAIPES) for (let v = 0; v < 13; v++) d.push({ v, n }); for (let i = d.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [d[i], d[k]] = [d[k], d[i]]; } return d; }
+  const carta = (x) => FACES[x.v] + x.n;
+  function pontos(m) { let t = 0, as = 0; for (const x of m) { if (x.v === 0) { as++; t += 11; } else t += Math.min(10, x.v + 1); } while (t > 21 && as > 0) { t -= 10; as--; } return t; }
+  async function bjMesa(c, j, fimJogo, linha) {
+    const banca = fimJogo ? j.d.map(carta).join(' ') + ` (${pontos(j.d)})` : carta(j.d[0]) + ' ❓';
+    const opc = !fimJogo && j.j.length === 2 && eco(c).saldo >= j.b ? T('bjOpcoesD', { p: N(c, 'bjpedir'), s: N(c, 'bjparar'), d: N(c, 'bjdobrar') }) : !fimJogo ? T('bjOpcoes', { p: N(c, 'bjpedir'), s: N(c, 'bjparar') }) : '';
+    await resp(c, T('bjMesa', { u: arroba(c.quem), b: j.b, j: j.j.map(carta).join(' '), pj: pontos(j.j), d: banca }) + '\n' + (linha || opc), [c.quem]); return true;
+  }
+  /** Banca joga (até 17) e a partida acaba: paga, empata ou cobra a aposta. */
+  async function bjFim(c, j, e) {
+    const pj = pontos(j.j), natural = j.j.length === 2 && pj === 21;
+    if (pj <= 21) while (pontos(j.d) < 17) j.d.push(j.bar.pop());
+    const pd = pontos(j.d); let linha, v;
+    if (pj > 21) { linha = 'bjEstourou'; v = j.b; }
+    else if (natural && !(j.d.length === 2 && pd === 21)) { v = Math.floor(j.b * 1.5); e.saldo += j.b + v; linha = 'bjBlack'; }
+    else if (pd > 21 || pj > pd) { v = j.b; e.saldo += 2 * j.b; linha = 'bjGanhou'; }
+    else if (pj === pd) { v = 0; e.saldo += j.b; linha = 'bjEmpate'; }
+    else { v = j.b; linha = 'bjPerdeu'; }
+    delete db.g(c.escopo).bj[c.quemId]; db.salvar();
+    return bjMesa(c, j, true, T(linha, { v, s: e.saldo }));
+  }
 
   const dataStr = (n) => `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
   function eco(c) { const u = (db.g(c.escopo).eco[c.quemId] ||= { saldo: 100, ultima: '', seq: 0 }); u.nome = c.nomeUsuario; return u; }

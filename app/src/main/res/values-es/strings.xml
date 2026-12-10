@@ -98,15 +98,13 @@
     <string name="c_lembretes">Recordatorio: !recordar 30m beber agua o !recordar 18:30 reunión.</string>
     <string name="c_sorteio">Sortea a alguien del grupo o una opción: !sorteo pizza, sushi.</string>
     <string name="c_ship">Mide la química entre dos personas: !ship \@ana \@leo.</string>
-    <string name="c_roleta">Ruleta del grupo: sortea quién cumple el reto.</string>
+    <string name="c_roleta">Gira una ruleta con tus opciones: !ruleta Ana, Bea, Carlos.</string>
     <string name="c_saldo">Muestra tus monedas.</string>
     <string name="c_diaria">Recoge las monedas del día (la racha da bonus).</string>
     <string name="c_ranking">Quién tiene más monedas en el grupo.</string>
     <string name="c_apostas">Apuesta monedas del grupo: !apostar 50. Sin dinero real.</string>
     <string name="c_dado">Tira un dado: !dado o !dado 20.</string>
     <string name="c_moeda">Cara o cruz.</string>
-    <string name="c_escolher">Elige por ti: !elegir pizza o sushi.</string>
-    <string name="c_bola">Bola 8 mágica: !bola ¿saldrá bien\?</string>
     <string name="c_termo">Palabra del día: adivina la palabra de 5 letras. !palabra intento</string>
     <string name="menu_previa">Lo que verá el grupo</string>
     <string name="menu_prefixo">Prefijo</string>
@@ -303,8 +301,6 @@
     <string name="an_roleta">ruleta</string>
     <string name="an_dado">dado</string>
     <string name="an_moeda">moneda</string>
-    <string name="an_escolher">elegir</string>
-    <string name="an_bola">bola</string>
     <string name="an_saldo">saldo</string>
     <string name="an_diaria">diaria</string>
     <string name="an_apostas">apostar</string>
@@ -337,11 +333,9 @@
     <string name="m_lembretes">Crea un recordatorio</string>
     <string name="m_sorteio">Sortea a alguien o una opción</string>
     <string name="m_ship">Mide la química de dos personas</string>
-    <string name="m_roleta">Sortea quién cumple el reto</string>
+    <string name="m_roleta">Gira una ruleta con tus opciones</string>
     <string name="m_dado">Tira un dado</string>
     <string name="m_moeda">Cara o cruz</string>
-    <string name="m_escolher">Elige una opción por ti</string>
-    <string name="m_bola">Bola 8 mágica</string>
     <string name="m_saldo">Muestra tus monedas</string>
     <string name="m_diaria">Recoge las monedas del día</string>
     <string name="m_ranking">Quién tiene más monedas</string>
@@ -404,4 +398,17 @@
     <string name="up_notifD">Toca para ver las novedades y actualizar.</string>
     <string name="up_avisoAtu">Avisar de nuevas versiones</string>
     <string name="up_avisoAtuD">Una notificación cuando salga una versión nueva (se revisa una vez al día).</string>
+    <string name="c_aleatorio">Elige a una persona del grupo al azar.</string>
+    <string name="m_aleatorio">Elige a alguien del grupo</string>
+    <string name="c_blackjack">Blackjack con las monedas del grupo: !blackjack 50, luego !pedir, !plantarse o !doblar.</string>
+    <string name="m_blackjack">Blackjack contra la banca</string>
+    <string name="cmd_conflito">Repetida</string>
+    <string name="cmd_conflitoT">Llamadas repetidas</string>
+    <string name="cmd_conflitoD">%1$s la usa más de un comando: %2$s. Cambia el apodo de uno de ellos.</string>
+    <string name="cmd_apelidoUsado">Ya la usa %1$s.</string>
+    <string name="an_aleatorio">aleatorio</string>
+    <string name="an_blackjack">blackjack,bj,pedir,plantarse,doblar</string>
+    <string name="an_bjpedir">pedir</string>
+    <string name="an_bjparar">plantarse</string>
+    <string name="an_bjdobrar">doblar</string>
 </resources>

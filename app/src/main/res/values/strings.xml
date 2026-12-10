@@ -98,15 +98,13 @@
     <string name="c_lembretes">Reminder: !remind 30m drink water or !remind 18:30 meeting.</string>
     <string name="c_sorteio">Draws someone from the group or an option: !raffle pizza, sushi.</string>
     <string name="c_ship">Measures the chemistry between two people: !ship \@ana \@leo.</string>
-    <string name="c_roleta">Group roulette: picks who takes the dare.</string>
+    <string name="c_roleta">Spins a wheel with your options: !roulette Ann, Bob, Cal.</string>
     <string name="c_saldo">Shows your coins.</string>
     <string name="c_diaria">Collects the day\'s coins (a streak gives a bonus).</string>
     <string name="c_ranking">Who has the most coins in the group.</string>
     <string name="c_apostas">Bet group coins: !bet 50. No real money.</string>
     <string name="c_dado">Rolls a die: !dice or !dice 20.</string>
     <string name="c_moeda">Heads or tails.</string>
-    <string name="c_escolher">Chooses for you: !choose pizza or sushi.</string>
-    <string name="c_bola">Magic 8-ball: !8ball will it work out\?</string>
     <string name="c_termo">Daily word game: guess the 5-letter word. !word guess</string>
     <string name="menu_previa">What the group will see</string>
     <string name="menu_prefixo">Prefix</string>
@@ -298,8 +296,6 @@
     <string name="an_roleta">roulette</string>
     <string name="an_dado">dice</string>
     <string name="an_moeda">coin,flip</string>
-    <string name="an_escolher">choose,pick</string>
-    <string name="an_bola">8ball</string>
     <string name="an_saldo">balance</string>
     <string name="an_diaria">daily</string>
     <string name="an_apostas">bet</string>
@@ -337,11 +333,9 @@
     <string name="m_lembretes">Sets a reminder</string>
     <string name="m_sorteio">Draws someone or an option</string>
     <string name="m_ship">Measures the chemistry of two people</string>
-    <string name="m_roleta">Picks who takes the dare</string>
+    <string name="m_roleta">Spins a wheel with your options</string>
     <string name="m_dado">Rolls a die</string>
     <string name="m_moeda">Heads or tails</string>
-    <string name="m_escolher">Chooses an option for you</string>
-    <string name="m_bola">Magic 8-ball</string>
     <string name="m_saldo">Shows your coins</string>
     <string name="m_diaria">Collects the day\'s coins</string>
     <string name="m_ranking">Who has the most coins</string>
@@ -404,4 +398,17 @@
     <string name="up_notifD">Tap to see what\'s new and update.</string>
     <string name="up_avisoAtu">Notify me of new versions</string>
     <string name="up_avisoAtuD">A notification when a new version is out (checked once a day).</string>
+    <string name="c_aleatorio">Picks a random person from the group.</string>
+    <string name="m_aleatorio">Picks someone from the group</string>
+    <string name="c_blackjack">Blackjack with the group\'s coins: !blackjack 50, then !hit, !stand or !double.</string>
+    <string name="m_blackjack">Blackjack against the dealer</string>
+    <string name="cmd_conflito">Repeated</string>
+    <string name="cmd_conflitoT">Repeated commands</string>
+    <string name="cmd_conflitoD">%1$s is used by more than one command: %2$s. Change the nickname of one of them.</string>
+    <string name="cmd_apelidoUsado">Already used by %1$s.</string>
+    <string name="an_aleatorio">random</string>
+    <string name="an_blackjack">blackjack,bj,hit,stand,double</string>
+    <string name="an_bjpedir">hit</string>
+    <string name="an_bjparar">stand</string>
+    <string name="an_bjdobrar">double</string>
 </resources>

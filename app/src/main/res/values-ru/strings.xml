@@ -98,15 +98,13 @@
     <string name="c_lembretes">Напоминание: !remind 30m попить воды или !remind 18:30 встреча.</string>
     <string name="c_sorteio">Выбирает случайного участника группы или вариант: !raffle пицца, суши.</string>
     <string name="c_ship">Измеряет «химию» двух людей: !ship \@ana \@leo.</string>
-    <string name="c_roleta">Рулетка группы: выбирает, кто выполняет задание.</string>
+    <string name="c_roleta">Крутит рулетку с вашими вариантами: !roulette Аня, Боря, Вера.</string>
     <string name="c_saldo">Показывает ваши монеты.</string>
     <string name="c_diaria">Забирает монеты дня (серия дней даёт бонус).</string>
     <string name="c_ranking">Кто в группе богаче всех монетами.</string>
     <string name="c_apostas">Ставки монетами группы: !bet 50. Без настоящих денег.</string>
     <string name="c_dado">Бросает кубик: !dice или !dice 20.</string>
     <string name="c_moeda">Орёл или решка.</string>
-    <string name="c_escolher">Выбирает за вас: !choose пицца или суши.</string>
-    <string name="c_bola">Волшебный шар 8: !8ball получится ли\?</string>
     <string name="c_termo">Слово дня: угадайте слово из 5 букв (английское). !word вариант</string>
     <string name="menu_previa">Что увидит группа</string>
     <string name="menu_prefixo">Префикс</string>
@@ -323,11 +321,9 @@
     <string name="m_lembretes">Создаёт напоминание</string>
     <string name="m_sorteio">Выбирает человека или вариант</string>
     <string name="m_ship">Измеряет «химию» двух людей</string>
-    <string name="m_roleta">Выбирает, кто выполняет задание</string>
+    <string name="m_roleta">Крутит рулетку с вашими вариантами</string>
     <string name="m_dado">Бросает кубик</string>
     <string name="m_moeda">Орёл или решка</string>
-    <string name="m_escolher">Выбирает вариант за вас</string>
-    <string name="m_bola">Волшебный шар 8</string>
     <string name="m_saldo">Показывает ваши монеты</string>
     <string name="m_diaria">Забирает монеты дня</string>
     <string name="m_ranking">У кого больше всего монет</string>
@@ -384,4 +380,12 @@
     <string name="up_notifD">Нажмите, чтобы посмотреть новое и обновить.</string>
     <string name="up_avisoAtu">Уведомлять о новых версиях</string>
     <string name="up_avisoAtuD">Уведомление при выходе новой версии (проверка раз в день).</string>
+    <string name="c_aleatorio">Выбирает случайного человека из группы.</string>
+    <string name="m_aleatorio">Выбирает кого-то из группы</string>
+    <string name="c_blackjack">Блэкджек на монеты группы: !blackjack 50, затем !hit, !stand или !double.</string>
+    <string name="m_blackjack">Блэкджек против дилера</string>
+    <string name="cmd_conflito">Повтор</string>
+    <string name="cmd_conflitoT">Повторяющиеся названия</string>
+    <string name="cmd_conflitoD">%1$s используется в нескольких командах: %2$s. Измените название одной из них.</string>
+    <string name="cmd_apelidoUsado">Уже используется в %1$s.</string>
 </resources>

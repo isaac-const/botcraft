@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.9.1] - 2026-12-10
+### Adicionado
+- Prank também na conversa privada: "Conversa privada" na lista de conversas, com a lista de quem já falou com o número no privado ou um número digitado (DDD + número).
+### Alterado
+- `!t` agora usa o Whisper (modelo small quantizado, cerca de 190 MB, baixado na primeira vez) em vez do Vosk, que errava muito. O modelo só ocupa memória enquanto transcreve.
+- `!t` não manda mais mensagem avisando que está baixando o modelo; só a reação de relógio.
+### Removido
+- A configuração "Figurinhas por dia, por pessoa" e o limite diário no motor: as figurinhas não têm mais limite.
+
 ## [0.9.0] - 2026-12-10
 ### Adicionado
 - `!dl`: baixa o vídeo de um link do YouTube, TikTok ou X e manda no chat. Sem yt-dlp (não roda no Android): YouTube pelo youtubei.js, TikTok e X por APIs públicas. Instagram e Reddit ficam de fora por falta de fonte confiável.

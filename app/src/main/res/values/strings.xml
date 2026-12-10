@@ -367,11 +367,11 @@
     <string name="ap_copiar">Copiar chave Pix</string>
     <string name="ap_copiada">Chave copiada. Obrigado!</string>
     <string name="pr_titulo">Prank</string>
-    <string name="pr_cartaoD">Responde citando uma mensagem que a pessoa nunca escreveu.</string>
-    <string name="pr_intro">O bot manda uma resposta num grupo citando uma frase que a pessoa escolhida nunca escreveu. Escolha o grupo e a pessoa, escreva o que ela \"disse\" e a sua resposta.</string>
+    <string name="pr_cartaoD">Responde citando uma mensagem que a pessoa nunca escreveu, em grupo ou no privado.</string>
+    <string name="pr_intro">O bot manda uma resposta num grupo ou no privado citando uma frase que a pessoa escolhida nunca escreveu. Escolha a conversa e a pessoa, escreva o que ela \"disse\" e a sua resposta.</string>
     <string name="pr_dica">Use só com amigos e em grupos onde a brincadeira é bem-vinda. A mensagem sai do seu número.</string>
-    <string name="pr_grupo">Grupo</string>
-    <string name="pr_escolherGrupo">Escolher grupo</string>
+    <string name="pr_grupo">Conversa</string>
+    <string name="pr_escolherGrupo">Escolher conversa</string>
     <string name="pr_pessoa">Pessoa</string>
     <string name="pr_escolherPessoa">Escolher pessoa</string>
     <string name="pr_carregando">Carregando as pessoas…</string>
@@ -382,9 +382,14 @@
     <string name="pr_resposta">Sua resposta</string>
     <string name="pr_respostaEx">ex.: KKKKK sério\? tu é ruim mesmo</string>
     <string name="pr_previa">Como vai aparecer</string>
-    <string name="pr_enviar">Enviar no grupo</string>
+    <string name="pr_enviar">Enviar</string>
     <string name="pr_confirmarT">Enviar o prank\?</string>
     <string name="pr_confirmarD">A resposta vai para o grupo %1$s, citando uma frase que %2$s não escreveu.</string>
     <string name="pr_enviado">Prank enviado.</string>
     <string name="pr_falhou">Não deu para enviar:</string>
+    <string name="pr_privado">Conversa privada</string>
+    <string name="pr_numero">Ou digite o número</string>
+    <string name="pr_numeroEx">DDD + número, ex.: 86 99999 0000</string>
+    <string name="pr_semContatos">Ainda não tem ninguém na lista: ela mostra quem já falou com este número no privado. Digite o número abaixo.</string>
+    <string name="pr_confirmarPv">A resposta vai para a conversa privada com %1$s, citando uma frase que a pessoa não escreveu.</string>
 </resources>

@@ -9,7 +9,6 @@ class Figurinhas(private val dir: File) : Thread("figurinhas") {
     @Volatile var parar = false
     override fun run() {
         File(dir, "in").mkdirs(); File(dir, "out").mkdirs()
-        runCatching { Transcricao(dir).marcar() }
         while (!parar) {
             File(dir, "in").listFiles()?.forEach { f ->
                 if (f.extension == "part") return@forEach

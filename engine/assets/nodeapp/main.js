@@ -1,5 +1,5 @@
 // Motor do BotCraft: Baileys dentro do app. Conversa com o Kotlin só por arquivos em work/:
-//   cfg.json (Kotlin -> Node): prefixo, ligado, silêncio, limite, comandos
+//   cfg.json (Kotlin -> Node): prefixo, ligado, silêncio, comandos
 //   pair.txt / qr.txt / sair.txt (Kotlin -> Node): pedidos do usuário (qr.txt = conectar por QR)
 //   set-*.txt (Kotlin -> Node): linhas "jid<TAB>1|0" para ligar/desligar o bot num grupo ("*<TAB>0" desliga todos); grupos-atualizar.txt pede nova leitura
 //   grupos.json (Node -> Kotlin): lista de grupos com o campo ativo
@@ -25,7 +25,7 @@ const log = (m) => {
 process.on('uncaughtException', (e) => log('ERRO ' + e.stack.split('\n').slice(0, 3).join(' | ')));
 process.on('unhandledRejection', (e) => log('REJEIÇÃO ' + (e && e.message)));
 
-let cfg = { prefixo: '!', ligado: false, silencio: false, de: '22:00', ate: '07:00', limite: 0, comandos: [] }, cfgM = 0;
+let cfg = { prefixo: '!', ligado: false, silencio: false, de: '22:00', ate: '07:00', comandos: [] }, cfgM = 0;
 const est = { estado: 'desconectado', registrado: false, codigo: null, qr: null, numero: null, erro: null, usos: [] };
 const salvar = () => { try { fs.writeFileSync(f('estado.tmp'), JSON.stringify(est)); fs.renameSync(f('estado.tmp'), f('estado.json')); } catch {} };
 const poe = (p) => { Object.assign(est, p); salvar(); };
@@ -50,6 +50,10 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   async function prankParticipantes(grupo) {
     try {
       if (!sock || est.estado !== 'conectado') throw new Error('desconectado');
+      if (grupo === 'privado') { // conversa privada: quem já falou com o número (nome guardado) e o próprio contato
+        const l = Object.entries(db.d.privados || {}).map(([jid, nome]) => ({ jid, nome, admin: false })).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+        return gravar('prank-participantes', { grupo, t: Date.now(), participantes: l });
+      }
       const meta = await sock.groupMetadata(grupo), nomes = db.d.nomes || {};
       const lista = (meta.participants || []).map((p) => {
         const numero = (p.phoneNumber || (p.id.endsWith('@s.whatsapp.net') ? p.id : '')).split('@')[0].split(':')[0];
@@ -61,8 +65,10 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   async function prankEnviar(p) {
     try {
       if (!sock || est.estado !== 'conectado') throw new Error('O bot não está conectado.');
-      if (!/@g\.us$/.test(p.chatId || '') || !p.victimJid || !p.fakeText || !p.replyText) throw new Error('Faltou o grupo, a pessoa ou algum dos textos.');
-      const citada = { key: { remoteJid: p.chatId, fromMe: false, id: 'FAKE_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8), participant: p.victimJid }, message: { conversation: String(p.fakeText).slice(0, 500) } };
+      const grupo = /@g\.us$/.test(p.chatId || ''), privado = /^\d{10,15}@s\.whatsapp\.net$|@lid$/.test(p.chatId || '');
+      if (!(grupo && p.victimJid) && !privado) throw new Error('Faltou o grupo ou a pessoa.');
+      if (!p.fakeText || !p.replyText) throw new Error('Faltou algum dos textos.');
+      const citada = { key: { remoteJid: p.chatId, fromMe: false, id: 'FAKE_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8), ...(grupo ? { participant: p.victimJid } : {}) }, message: { conversation: String(p.fakeText).slice(0, 500) } };
       const r = await sock.sendMessage(p.chatId, { text: String(p.replyText).slice(0, 500) }, { quoted: citada }); if (r?.key?.id) enviado(r.key.id);
       log('prank enviado em ' + p.chatId); gravar('prank-resultado', { id: p.id, ok: true });
     } catch (e) { log('prank falhou: ' + e.message); gravar('prank-resultado', { id: p.id, ok: false, erro: e.message }); }
@@ -92,6 +98,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   const guardarNome = (msg) => {
     const jid = msg.key.participant || (msg.key.remoteJid?.endsWith('@s.whatsapp.net') ? msg.key.remoteJid : null), nome = msg.pushName;
     if (!jid || !nome || msg.key.fromMe) return;
+    if (!msg.key.participant && /@(s\.whatsapp\.net|lid)$/.test(msg.key.remoteJid || '')) { db.d.privados ??= {}; if (db.d.privados[jid] !== nome) { if (Object.keys(db.d.privados).length > 500) db.d.privados = {}; db.d.privados[jid] = nome; db.salvar(); } }
     db.d.nomes ??= {}; if (db.d.nomes[jid] === nome) return;
     if (Object.keys(db.d.nomes).length > 3000) db.d.nomes = {};
     db.d.nomes[jid] = nome; db.salvar();
@@ -125,10 +132,6 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
         if (silencioAgora()) continue;
         if (cmd.admin && !admin) continue;
         const jid2 = jid;
-        if (['s', 'fs', 'cs'].includes(cmd.k) && cfg.limite > 0) {
-          const chave = quem + new Date().toDateString(); const n = (contagem.get(chave) || 0) + 1; contagem.set(chave, n);
-          if (n > cfg.limite) { await C.enviar(jid2, { text: 'Limite de figurinhas de hoje atingido.' }, { quoted: msg }); continue; }
-        }
         const ctx = m.extendedTextMessage?.contextInfo || m.imageMessage?.contextInfo;
         const c = { msg, jid: jid2, grupo, quem, quemId, escopo: jid2, nomeUsuario, cmd, nome, pre: cfg.prefixo, args, mencionados: ctx?.mentionedJid || [], admin };
         const ok = await C.H[cmd.k](c);

@@ -21,8 +21,8 @@ import studio.botcraft.Loja
 import studio.botcraft.dados.EstadoBot
 
 /**
- * Prank: o bot responde num grupo citando uma mensagem que a pessoa escolhida nunca escreveu.
- * Você escolhe o grupo e a pessoa, escreve o que ela "disse" e a sua resposta; o Node manda a resposta citando a frase falsa.
+ * Prank: o bot responde num grupo ou numa conversa privada citando uma mensagem que a pessoa escolhida nunca escreveu.
+ * Você escolhe o grupo (ou a conversa privada) e a pessoa, escreve o que ela "disse" e a sua resposta; o Node manda a resposta citando a frase falsa.
  */
 @Composable
 fun TelaPrank(l: Loja, aoMensagem: (String) -> Unit) {
@@ -36,10 +36,16 @@ fun TelaPrank(l: Loja, aoMensagem: (String) -> Unit) {
     var resposta by rememberSaveable { mutableStateOf("") }
     var confirmar by remember { mutableStateOf(false) }
     var pedido by remember { mutableStateOf<String?>(null) }
+    var numero by rememberSaveable { mutableStateOf("") }
+    val privado = grupoId == PRIVADO
     val grupo = grupos.firstOrNull { it.id == grupoId }
+    val nomeConversa = if (privado) t("pr.privado") else grupo?.nome
     val pessoas = part?.takeIf { it.first == grupoId }?.second.orEmpty()
-    val pessoa = pessoas.firstOrNull { it.jid == pessoaJid }
-    val pronto = grupo != null && pessoa != null && falsa.isNotBlank() && resposta.isNotBlank() && estado == EstadoBot.CONECTADO
+    // Na conversa privada dá para digitar um número (DDD + número; sem o código do país, entra o 55).
+    val digitos = numero.filter { it.isDigit() }
+    val jidNumero = if (privado && digitos.length in 10..13) (if (digitos.length <= 11) "55$digitos" else digitos) + "@s.whatsapp.net" else null
+    val pessoa = if (jidNumero != null) studio.botcraft.dados.ParticipanteWa(jidNumero, "+" + jidNumero.substringBefore('@'), false) else pessoas.firstOrNull { it.jid == pessoaJid }
+    val pronto = (grupo != null || privado) && pessoa != null && falsa.isNotBlank() && resposta.isNotBlank() && estado == EstadoBot.CONECTADO
     val ok = t("pr.enviado"); val falhou = t("pr.falhou")
 
     LaunchedEffect(resultado) {
@@ -57,14 +63,20 @@ fun TelaPrank(l: Loja, aoMensagem: (String) -> Unit) {
         if (!conectado) { Aviso(t("gr.semConexao")); return@Column }
         if (estado != EstadoBot.CONECTADO) Aviso(t("gr.botOff"))
 
-        Seletor(t("pr.grupo"), grupo?.nome ?: "", t("pr.escolherGrupo"), Icons.Rounded.Groups, grupos.map { it.id to it.nome }, grupoId) { id ->
-            if (id != grupoId) { grupoId = id; pessoaJid = null; l.real.pedirParticipantes(id) }
+        Seletor(t("pr.grupo"), nomeConversa ?: "", t("pr.escolherGrupo"), Icons.Rounded.Groups, listOf(PRIVADO to t("pr.privado")) + grupos.map { it.id to it.nome }, grupoId) { id ->
+            if (id != grupoId) { grupoId = id; pessoaJid = null; numero = ""; l.real.pedirParticipantes(id) }
         }
-        if (grupo != null) {
+        if (grupo != null || privado) {
             val carregando = pessoas.isEmpty() && !partErro && part?.first != grupoId
             Seletor(t("pr.pessoa"), pessoa?.nome ?: "", if (carregando) t("pr.carregando") else t("pr.escolherPessoa"), Icons.Rounded.Person,
-                pessoas.map { it.jid to (if (it.admin) it.nome + " · " + t("pr.admin") else it.nome) }, pessoaJid, habilitado = pessoas.isNotEmpty()) { pessoaJid = it }
+                pessoas.map { it.jid to (if (it.admin) it.nome + " · " + t("pr.admin") else it.nome) }, pessoaJid, habilitado = pessoas.isNotEmpty()) { pessoaJid = it; numero = "" }
             if (partErro) Aviso(t("pr.erroPessoas"))
+            if (privado) {
+                if (pessoas.isEmpty() && !carregando) Text(t("pr.semContatos"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
+                OutlinedTextField(numero, { numero = it.filter { c -> c.isDigit() || c in "+ ()-" }.take(20); if (numero.isNotBlank()) pessoaJid = null }, Modifier.fillMaxWidth(),
+                    label = { Text(t("pr.numero")) }, placeholder = { Text(t("pr.numeroEx")) }, singleLine = true, shape = RoundedCornerShape(28.dp), leadingIcon = { Icon(Icons.Rounded.Phone, null) },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Phone))
+            }
         }
         OutlinedTextField(falsa, { if (it.length <= 500) falsa = it }, Modifier.fillMaxWidth(), label = { Text(t("pr.falsa")) }, placeholder = { Text(t("pr.falsaEx")) },
             minLines = 2, shape = RoundedCornerShape(20.dp), supportingText = { Text("${falsa.length}/500") })
@@ -81,12 +93,16 @@ fun TelaPrank(l: Loja, aoMensagem: (String) -> Unit) {
         }
         Spacer(Modifier.height(8.dp))
     }
-    if (confirmar && grupo != null && pessoa != null) AlertDialog({ confirmar = false }, title = { Text(t("pr.confirmarT")) }, text = { Text(t("pr.confirmarD", grupo.nome, pessoa.nome)) },
-        confirmButton = { TextButton({ confirmar = false; pedido = l.real.enviarPrank(grupo.id, pessoa.jid, falsa.trim(), resposta.trim()) }) { Text(t("pr.enviar")) } },
+    if (confirmar && (grupo != null || privado) && pessoa != null) AlertDialog({ confirmar = false }, title = { Text(t("pr.confirmarT")) },
+        text = { Text(if (privado) t("pr.confirmarPv", pessoa.nome) else t("pr.confirmarD", grupo!!.nome, pessoa.nome)) },
+        confirmButton = { TextButton({ confirmar = false; pedido = l.real.enviarPrank(if (privado) pessoa.jid else grupo!!.id, pessoa.jid, falsa.trim(), resposta.trim()) }) { Text(t("pr.enviar")) } },
         dismissButton = { TextButton({ confirmar = false }) { Text(t("con.cancelar")) } })
 }
 
-/** Como vai aparecer no grupo: a frase falsa citada e a sua resposta embaixo. */
+/** Id que representa "conversa privada" na lista de conversas (o Node trata como caso especial). */
+private const val PRIVADO = "privado"
+
+/** Como vai aparecer na conversa: a frase falsa citada e a sua resposta embaixo. */
 @Composable
 private fun Previa(nome: String, falsa: String, resposta: String) {
     val m = MaterialTheme.colorScheme; val e = LocalExtras.current

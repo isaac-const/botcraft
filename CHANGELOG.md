@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.8.0] - 2026-12-10
+### Alterado
+- Novo ícone: o bot em forma de figurinha, com antena, olhos e o canto dobrado, em cobalto, branco e azul-claro. Vale para o ícone do app (inclusive o temático do Android 13+) e para a notificação do bot.
+
 ## [0.7.0] - 2026-12-10
 ### Alterado
 - Ajustes virou a quarta aba da barra de baixo (Início, Comandos, Menu, Ajustes). Saiu a engrenagem do topo. Nas subtelas dos Ajustes a barra continua visível, com a seta de voltar no topo.

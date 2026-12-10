@@ -9,11 +9,13 @@ def mistura(a, b, t):
     ca = [int(a[k:k+2], 16) for k in (1, 3, 5)]; cb = [int(b[k:k+2], 16) for k in (1, 3, 5)]
     return "#" + "".join(f"{round(x*(1-t)+y*t):02X}" for x, y in zip(ca, cb))
 
-def corpo(f, c, y0=140, y1=428, canto=104):
-    """Figurinha: quadrado arredondado com o canto de baixo à direita dobrado."""
-    aba = mistura(f, c, .45); r = 80
-    return (f'<path d="M{100+r} {y0} H{412-r} A{r} {r} 0 0 1 412 {y0+r} V{y1-canto} L{412-canto} {y1} H{100+r} A{r} {r} 0 0 1 100 {y1-r} V{y0+r} A{r} {r} 0 0 1 {100+r} {y0} Z" fill="{f}"/>'
-            f'<path d="M412 {y1-canto} L{412-canto} {y1} L{412-canto} {y1-canto} Z" fill="{aba}" stroke="{aba}" stroke-width="10" stroke-linejoin="round"/>')
+def corpo(f, c, y0=140, y1=428, canto=80):
+    """Figurinha: quadrado arredondado com o canto de baixo à direita dobrado.
+    A aba é o canto refletido na diagonal: seus vértices ficam exatamente sobre o contorno do corpo (sem traço, para não vazar)."""
+    aba = mistura(f, c, .45); r = 80; rr = 9
+    p1 = (412, y1 - canto); p2 = (412 - canto, y1); p3 = (412 - canto, y1 - canto)
+    return (f'<path d="M{100+r} {y0} H{412-r} A{r} {r} 0 0 1 412 {y0+r} V{p1[1]} L{p2[0]} {y1} H{100+r} A{r} {r} 0 0 1 100 {y1-r} V{y0+r} A{r} {r} 0 0 1 {100+r} {y0} Z" fill="{f}"/>'
+            f'<path d="M{p1[0]} {p1[1]} L{p3[0]+rr} {p3[1]} Q{p3[0]} {p3[1]} {p3[0]} {p3[1]+rr} L{p2[0]} {p2[1]} Z" fill="{aba}"/>')
 
 def olhos(c, y=268):
     return f'<circle cx="198" cy="{y}" r="28" fill="{c}"/><circle cx="314" cy="{y}" r="28" fill="{c}"/>'
@@ -28,7 +30,7 @@ def raio_antena(f):
 def a(f, c):  # figurinha-bot: olhos e antena
     return corpo(f, c) + olhos(c) + antena(f)
 def b(f, c):  # só olhos, mais limpo
-    return corpo(f, c, 112, 412, 104) + olhos(c, 252)
+    return corpo(f, c, 112, 412) + olhos(c, 252)
 def d(f, c):  # olhos e raio no lugar da antena
     return corpo(f, c) + olhos(c) + raio_antena(f)
 

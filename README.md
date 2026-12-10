@@ -9,7 +9,7 @@ Não afiliado ao WhatsApp nem à Meta.
 - `engine/`: motor do bot (Node 24 embutido com Baileys), usado pelo app.
 - `prototipo/`: protótipo HTML da interface (referência de design).
 - `spike/`: teste de viabilidade do Node com Baileys no Android.
-- `logo/`: alternativas de logo em SVG, geradas por `logo/gerar.py`.
+- `logo/`: o logo do app (`botcraft-icone.svg`, versão escura e só a marca) e as alternativas que foram descartadas. `gerar_mistura.py` desenha o logo e `gerar_android.py` gera os vetores do ícone do app e da notificação a partir da mesma geometria.
 - `tools/gerar-textos.cjs`: gera `strings.xml` a partir dos textos do protótipo.
 
 ## Apoio

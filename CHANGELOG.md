@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.8.5] - 2026-12-10
+### Removido
+- A ideia de nuvem saiu do app: as boas-vindas, Ajustes e os textos de privacidade e de apagar agora dizem que tudo fica só no aparelho. Saíram a linha "Na nuvem" e "Sincronizar configuração".
+
 ## [0.8.4] - 2026-12-10
 ### Adicionado
 - As figurinhas saem com o pacote "BotCraft" e o autor github.com/isaac-const/botcraft (EXIF do WhatsApp), nas estáticas e nas animadas com áudio.

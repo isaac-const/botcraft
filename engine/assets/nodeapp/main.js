@@ -7,6 +7,7 @@
 //   estado.json (Node -> Kotlin): estado, código de pareamento, texto do QR, número, uso recente
 //   in/ e out/: imagens para o Kotlin virar WebP 512x512
 const fs = require('fs'), path = require('path'), os = require('os');
+const I = require('./i18n.js');
 const base = process.argv[2];
 const authDir = path.join(base, 'auth'), work = path.join(base, 'work'), tmp = path.join(work, 'tmp');
 for (const d of ['in', 'out', 'tmp']) fs.mkdirSync(path.join(work, d), { recursive: true });
@@ -90,7 +91,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
     const d = h(cfg.de), t = h(cfg.ate);
     return d <= t ? a >= d && a < t : a >= d || a < t;
   };
-  const achar = (nome) => cfg.comandos.find((c) => c.aliases.includes(nome));
+  const achar = (nome) => cfg.comandos.find((c) => c.aliases.includes(nome)) || cfg.comandos.find((c) => I.apelidos(c.k).includes(nome)); // apelidos de todos os idiomas também valem
 
   const ligado = (k) => !!cfg.comandos.find((c) => c.k === k)?.on;
 
@@ -116,9 +117,10 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
         // Em grupo o bot só responde onde o dono ligou com !ativar (só o dono liga e desliga).
         if (grupo && eu) {
           const w = bruto.slice(cfg.prefixo.length).trim().toLowerCase();
-          if (w === 'ativar' || w === 'desativar') {
-            ligarGrupo(jid, w === 'ativar'); if (!grupos.some((g) => g.id === jid)) buscarGrupos(true);
-            await C.enviar(jid, { text: w === 'ativar' ? '✅ Bot ativado neste grupo.' : '⏹️ Bot desativado neste grupo.' }); continue;
+          const liga = I.apelidos('ativar').includes(w), desliga = I.apelidos('desativar').includes(w);
+          if (liga || desliga) {
+            ligarGrupo(jid, liga); if (!grupos.some((g) => g.id === jid)) buscarGrupos(true);
+            await C.enviar(jid, { text: I.T(cfg.idioma || 'pt', liga ? 'ativado' : 'desativado') }); continue;
           }
         }
         if (grupo && !db.d.ativos?.[jid]) continue;

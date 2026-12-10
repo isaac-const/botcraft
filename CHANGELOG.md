@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.10.0] - 2026-12-10
+### Adicionado
+- Dez idiomas no app e no bot: português, inglês, espanhol, francês, hindi, árabe (com layout da direita para a esquerda), indonésio, russo, alemão e italiano. Escolha separada para o app (Personalizar) e para as respostas do bot (Bot).
+- Os apelidos dos comandos de todos os idiomas funcionam juntos (`!sorteio`, `!raffle`, `!tirage`...), e o `!menu` mostra o apelido do idioma do bot.
+- `!ativar` e `!desativar` também aceitam as palavras dos outros idiomas.
+- `!t` transcreve no idioma do bot; `!termo` ganhou listas de palavras em inglês e espanhol.
+### Alterado
+- O idioma padrão do Android passou a ser o inglês: quem usa um idioma sem tradução vê o app em inglês. Os textos agora vêm de `tools/i18n/<idioma>.json`.
+
 ## [0.9.2] - 2026-12-10
 ### Adicionado
 - Botão "Apoiar no Buy Me a Coffee" no bloco de apoio dos Ajustes, para quem está fora do Brasil e não usa Pix.

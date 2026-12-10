@@ -28,10 +28,13 @@ import studio.botcraft.dados.EstadoBot
 /** Texto por chave, como no protótipo: t("ini.titulo"). Argumentos entram em %1$s, %2$s... */
 @Composable
 fun t(k: String, vararg a: Any): String = tx(LocalContext.current, k, *a)
-fun tx(c: Context, k: String, vararg a: Any): String {
-    val id = c.resources.getIdentifier(k.replace('.', '_'), "string", c.packageName)
+fun tx(c: Context, k: String, vararg a: Any): String = txl(c, studio.botcraft.Idiomas.efetivoApp(c), k, *a)
+/** Texto no idioma [cod] (o bot pode responder num idioma diferente do app). */
+fun txl(c: Context, cod: String, k: String, vararg a: Any): String {
+    val cc = studio.botcraft.Idiomas.contexto(c, cod)
+    val id = cc.resources.getIdentifier(k.replace('.', '_'), "string", c.packageName)
     if (id == 0) return k
-    return if (a.isEmpty()) c.getString(id) else c.getString(id, *a)
+    return if (a.isEmpty()) cc.getString(id) else cc.getString(id, *a)
 }
 
 val Int.dens: Float @Composable get() = this * LocalDensidade.current

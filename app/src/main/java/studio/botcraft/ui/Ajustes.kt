@@ -49,7 +49,7 @@ private fun Bot(l: Loja, ir: (String) -> Unit, nada: () -> Unit) {
     Grupo(t("aj.g.numero")) { Linha(Icons.Rounded.Phone, t("aj.numero"), numero ?: "—") }
     Grupo(t("aj.g.respostas")) {
         Linha(Icons.Rounded.Chat, t("aj.prefixo"), aoClicar = { ir("menu") }); Divisoria()
-        Linha(Icons.Rounded.Language, t("aj.idiomaBot"), t("aj.idiomaBotD"))
+        SeletorIdioma(l, bot = true)
     }
     Grupo(t("aj.g.avisos")) {
         Linha(Icons.Rounded.BedtimeOff, t("aj.silencio"), t("aj.silencioD"), fim = { Interruptor(bot.silencio, t("aj.silencio"), { v -> l.mudarBot { it.copy(silencio = v) } }) }); Divisoria()
@@ -96,7 +96,7 @@ private fun Aparencia(l: Loja) {
         Linha(Icons.Rounded.Checklist, t("b.checklist"), fim = { Interruptor(cfg.blocoChecklist, t("b.checklist"), { v -> l.mudarCfg { it.copy(blocoChecklist = v) } }) }); Divisoria()
         Linha(Icons.Rounded.History, t("b.recentes"), fim = { Interruptor(cfg.blocoRecentes, t("b.recentes"), { v -> l.mudarCfg { it.copy(blocoRecentes = v) } }) })
     }
-    Linha(Icons.Rounded.Language, t("p.idioma"), t("p.idiomaD"))
+    SeletorIdioma(l, bot = false)
     TextButton({ l.mudarCfg { Config() } }) { Icon(Icons.Rounded.RestartAlt, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(t("p.restaurar")) }
 }
 

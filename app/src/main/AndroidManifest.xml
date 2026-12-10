@@ -6,7 +6,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
-    <application android:label="BotCraft Studio" android:icon="@mipmap/ic_launcher" android:allowBackup="false" android:supportsRtl="true"
+    <application android:label="BotCraft Studio" android:icon="@mipmap/ic_launcher" android:allowBackup="false" android:supportsRtl="true" android:localeConfig="@xml/locales_config"
         android:theme="@style/Tema.BotCraft">
         <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter>

@@ -23,6 +23,7 @@ object Catalogo {
         Pacote("diver", listOf(c("sorteio", listOf("sorteio")), c("ship", listOf("ship")), c("roleta", listOf("roleta")), c("dado", listOf("dado")), c("moeda", listOf("moeda")), c("escolher", listOf("escolher")), c("bola", listOf("bola")))),
         Pacote("jogos", listOf(c("saldo", listOf("saldo")), c("diaria", listOf("diaria")), c("ranking", listOf("ranking")), c("apostas", listOf("apostar")), c("termo", listOf("termo")))),
     )
+    fun padrao(k: String): List<String>? = pacotes.flatMap { it.cmds }.firstOrNull { it.k == k }?.aliases
     /** Comandos que o motor já executa de verdade. Os demais só aparecem na lista. */
     val implementados = setOf("s", "fs", "cs", "sa", "fsa", "csa", "midia", "dl", "t", "traduzir", "menu", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "escolher", "bola", "saldo", "diaria", "ranking", "apostas", "termo")
 }

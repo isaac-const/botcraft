@@ -31,9 +31,12 @@ class Transcricao(private val dir: File) {
         // Um modelo carregado por vez e solto no fim: ele ocupa uns 400 MB de memória enquanto trabalha.
         synchronized(trava) {
             val ini = System.currentTimeMillis()
-            Whisper(modelo.path).use { w -> val t = w.transcrever(x, 4).trim(); android.util.Log.i("botcraft-whisper", "${x.size / 16000} s de áudio em ${(System.currentTimeMillis() - ini) / 1000} s"); return t }
+            Whisper(modelo.path).use { w -> val t = w.transcrever(x, 4, idioma()).trim(); android.util.Log.i("botcraft-whisper", "${x.size / 16000} s de áudio em ${(System.currentTimeMillis() - ini) / 1000} s"); return t }
         }
     }
+
+    /** Idioma do bot (cfg.json, escrito pelo app): o Whisper transcreve nesse idioma. */
+    private fun idioma(): String = runCatching { org.json.JSONObject(File(dir, "cfg.json").readText()).optString("idioma", "pt") }.getOrDefault("pt").ifBlank { "pt" }
 
     @Synchronized private fun baixarModelo() {
         if (modelo.exists() && modelo.length() == TAMANHO) return

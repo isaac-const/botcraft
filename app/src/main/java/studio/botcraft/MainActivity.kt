@@ -30,6 +30,8 @@ import studio.botcraft.ui.*
 
 class MainActivity : ComponentActivity() {
     private val loja: Loja by viewModels()
+    /** Aplica o idioma escolhido (também define a direção do texto, para árabe e similares). */
+    override fun attachBaseContext(b: android.content.Context) { super.attachBaseContext(Idiomas.contexto(b, Idiomas.efetivoApp(b))) }
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         enableEdgeToEdge()

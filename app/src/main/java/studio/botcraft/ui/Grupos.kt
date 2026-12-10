@@ -36,7 +36,7 @@ fun TelaGrupos(l: Loja) {
         item {
             Cartao {
                 Text(t("gr.intro"), style = MaterialTheme.typography.bodyLarge)
-                Text(t("gr.dica", prefixo + "ativar", prefixo + "desativar"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
+                Text(t("gr.dica", prefixo + t("an.ativar").substringBefore(","), prefixo + t("an.desativar").substringBefore(",")), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
             }
         }
         if (!conectado) item { Aviso(t("gr.semConexao")) }

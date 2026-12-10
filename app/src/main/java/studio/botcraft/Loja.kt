@@ -8,6 +8,7 @@ import kotlinx.coroutines.launch
 import studio.botcraft.dados.*
 import studio.botcraft.motor.Motor
 import studio.botcraft.ui.tx
+import studio.botcraft.ui.txl
 import studio.botcraft.motor.MotorReal
 import org.json.JSONArray
 import org.json.JSONObject
@@ -25,6 +26,8 @@ class Loja(app: Application) : AndroidViewModel(app) {
     val secoes = MutableStateFlow(carregarSecoes())
     val vistoCmds = MutableStateFlow(arm.flag("cmds"))
     val vistoMenu = MutableStateFlow(arm.flag("menu"))
+    val idiomaApp = MutableStateFlow(arm.idiomaApp)
+    val idiomaBot = MutableStateFlow(arm.idiomaBot)
 
     // Depois de todo o estado acima: o motor lê a configuração já na inicialização (sessão conectada e bot ligado).
     val real = MotorReal(app, viewModelScope, { snapshot() }, { arm.ligado = it }, arm.ligado)
@@ -42,20 +45,29 @@ class Loja(app: Application) : AndroidViewModel(app) {
     /** Texto do !menu: o mesmo que a prévia mostra (só comandos ligados e que já funcionam). */
     fun textoMenu(): String {
         val pre = prefixo.value
-        val sb = StringBuilder(abertura.value ?: tx(getApplication(), "menu.padrao"))
+        val ctx = getApplication<Application>(); val lg = Idiomas.efetivoBot(ctx)
+        val sb = StringBuilder(abertura.value ?: txl(ctx, lg, "menu.padrao"))
         secoes.value.filter { it.vis }.forEach { s ->
             val cs = pacotes.value.firstOrNull { it.id == s.id }?.cmds?.filter { it.on && it.k in Catalogo.implementados }.orEmpty()
             if (cs.isNotEmpty()) {
-                sb.append("\n\n*").append(s.nome.ifBlank { tx(getApplication(), "pk.${s.id}") }).append("*")
-                cs.forEach { sb.append("\n").append(pre).append(it.aliases.first()) }
+                sb.append("\n\n*").append(s.nome.ifBlank { txl(ctx, lg, "pk.${s.id}") }).append("*")
+                cs.forEach { sb.append("\n").append(pre).append(apelidoNoIdioma(it, lg)) }
             }
         }
-        return sb.append("\n\n").append(tx(getApplication(), "menu.chamar")).toString()
+        return sb.append("\n\n").append(txl(ctx, lg, "menu.chamar")).toString()
     }
+    /** Apelido que o menu mostra: o do idioma do bot, a não ser que o usuário tenha mudado os apelidos do comando. */
+    private fun apelidoNoIdioma(c: Comando, lg: String): String {
+        if (c.aliases != Catalogo.padrao(c.k)) return c.aliases.first()
+        val t = txl(getApplication(), lg, "an.${c.k}")
+        return if (t == "an.${c.k}") c.aliases.first() else t.substringBefore(',').trim()
+    }
+    fun mudarIdiomaApp(cod: String) { Idiomas.definirApp(getApplication(), cod); idiomaApp.value = cod; motor.configMudou() }
+    fun mudarIdiomaBot(cod: String) { Idiomas.definirBot(getApplication(), cod); idiomaBot.value = cod; motor.configMudou() }
 
     fun snapshot(): JSONObject {
         val b = bot.value
-        return JSONObject().put("prefixo", prefixo.value).put("silencio", b.silencio).put("de", b.de).put("ate", b.ate).put("menu", textoMenu())
+        return JSONObject().put("prefixo", prefixo.value).put("silencio", b.silencio).put("de", b.de).put("ate", b.ate).put("menu", textoMenu()).put("idioma", Idiomas.efetivoBot(getApplication()))
             .put("comandos", JSONArray().also { a -> pacotes.value.flatMap { it.cmds }.forEach { c -> a.put(JSONObject().put("k", c.k).put("on", c.on).put("admin", c.admin).put("aliases", JSONArray(c.aliases))) } })
     }
     fun mudarCfg(f: (Config) -> Config) { cfg.update(f); arm.salvar(cfg.value) }

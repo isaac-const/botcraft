@@ -29,7 +29,10 @@ Um bot de WhatsApp que roda **dentro do seu celular**, com o seu próprio númer
 - **Grupos**: o bot sempre responde em conversa privada, mas em grupo só onde você ligar. Você liga pela tela Grupos (lista os grupos do número, com busca, interruptor por grupo e "Desligar todos") ou escrevendo `!ativar` e `!desativar` dentro do grupo. Esses dois só valem se saírem do número do dono.
 - **Prank**: o bot responde num grupo ou no privado citando uma frase que a pessoa escolhida nunca escreveu. Você escolhe o grupo (ou a conversa privada) e a pessoa (os nomes vêm do que cada um já escreveu; no privado também dá para digitar o número), escreve a frase falsa e a sua resposta, vê a prévia e confirma o envio.
 - **Conectar**: por **código** (digita o número e o código de 8 caracteres no WhatsApp do mesmo celular) ou por **QR** (para a conta que está em outro celular).
-- **Ajustes**: tema (sistema, claro ou escuro), cor, tamanho do texto, densidade, silêncio, bateria e o bloco de apoio com a chave Pix.
+- **Ajustes**: tema (sistema, claro ou escuro), cor, tamanho do texto, densidade, idiomas, silêncio, bateria e o bloco de apoio com a chave Pix.
+
+## Idiomas
+O app e o bot falam **português, inglês, espanhol, francês, hindi, árabe, indonésio, russo, alemão e italiano** (o árabe com a tela espelhada, da direita para a esquerda). São duas escolhas separadas em Ajustes: o idioma do app (Personalizar) e o idioma das respostas do bot (Bot), que por padrão acompanha o app. O `!t` transcreve no idioma do bot, e o `!termo` tem palavras em português, inglês e espanhol (os outros idiomas usam a lista inglesa). Os apelidos dos comandos valem em todos os idiomas ao mesmo tempo: `!sorteio` e `!raffle` fazem a mesma coisa. Para acrescentar um idioma, copie `tools/i18n/en.json`, traduza e rode `node tools/gerar-textos.cjs`.
 
 ## Privacidade e apoio
 Nada sai do aparelho: não há nuvem, conta nem cadastro. O BotCraft é grátis, sem anúncio, limite ou assinatura. Se ele te ajudou, o bloco no topo dos Ajustes tem a chave Pix com botão de copiar e um botão para o [Buy Me a Coffee](https://buymeacoffee.com/botcraft), que aceita cartão de qualquer país (`CHAVE_PIX` e `LINK_BMC` em `app/src/main/java/studio/botcraft/ui/Apoiar.kt`).
@@ -43,7 +46,7 @@ engine/     motor do bot (Node + Baileys) e os comandos
 prototipo/  protótipo HTML da interface (referência de design)
 spike/      teste de viabilidade do Node com Baileys no Android
 logo/       o logo e os scripts que desenham os ícones
-tools/      gera strings.xml a partir dos textos do protótipo
+tools/      textos de cada idioma (tools/i18n) e o gerador de strings.xml
 ```
 
 ## Como compilar

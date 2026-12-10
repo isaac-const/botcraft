@@ -14,6 +14,8 @@ class Armazem(ctx: Context) {
     var abertura: String? get() = p.getString("abertura", null); set(v) = p.edit().putString("abertura", v).apply()
     var conectouAlgumaVez: Boolean get() = p.getBoolean("conectou", false); set(v) = p.edit().putBoolean("conectou", v).apply()
     var ligado: Boolean get() = p.getBoolean("ligado", false); set(v) = p.edit().putBoolean("ligado", v).apply()
+    var idiomaApp: String get() = p.getString("idiomaApp", "auto")!!; set(v) = p.edit().putString("idiomaApp", v).apply()
+    var idiomaBot: String get() = p.getString("idiomaBot", "auto")!!; set(v) = p.edit().putString("idiomaBot", v).apply()
 
     fun flag(k: String) = p.getBoolean("f_$k", false)
     fun flag(k: String, v: Boolean) = p.edit().putBoolean("f_$k", v).apply()

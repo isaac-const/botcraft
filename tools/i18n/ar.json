@@ -430,5 +430,10 @@
  "bot.dlRdSem": "منشور Reddit هذا لا يحتوي على فيديو.",
  "bot.dlIgNao": "لم أجد منشور Instagram في هذا الرابط.",
  "bot.dlIgFoto": "منشور Instagram هذا لا يحتوي على فيديو (تعمل فقط الفيديوهات والريلز العامة).",
- "bot.dlIgPriv": "لم أستطع جلب فيديو Instagram هذا. يعمل فقط مع المنشورات العامة."
+ "bot.dlIgPriv": "لم أستطع جلب فيديو Instagram هذا. يعمل فقط مع المنشورات العامة.",
+ "ini.reiniciar": "إعادة تشغيل البوت",
+ "servico.tConectando": "BotCraft يتصل",
+ "servico.conectando": "جارٍ الاتصال بواتساب",
+ "servico.tPausado": "BotCraft متوقف مؤقتًا",
+ "servico.pausado": "لا يرد حاليًا"
 }

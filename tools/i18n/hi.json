@@ -430,5 +430,10 @@
  "bot.dlRdSem": "इस Reddit पोस्ट में वीडियो नहीं है।",
  "bot.dlIgNao": "इस लिंक पर मुझे Instagram पोस्ट नहीं मिली।",
  "bot.dlIgFoto": "इस Instagram पोस्ट में वीडियो नहीं है (सिर्फ़ पब्लिक वीडियो और रील्स चलते हैं)।",
- "bot.dlIgPriv": "मैं यह Instagram वीडियो नहीं ला पाया। यह सिर्फ़ पब्लिक पोस्ट के साथ काम करता है।"
+ "bot.dlIgPriv": "मैं यह Instagram वीडियो नहीं ला पाया। यह सिर्फ़ पब्लिक पोस्ट के साथ काम करता है।",
+ "ini.reiniciar": "बॉट रीस्टार्ट करें",
+ "servico.tConectando": "BotCraft कनेक्ट हो रहा है",
+ "servico.conectando": "WhatsApp से कनेक्ट हो रहा है",
+ "servico.tPausado": "BotCraft रुका है",
+ "servico.pausado": "अभी जवाब नहीं दे रहा"
 }

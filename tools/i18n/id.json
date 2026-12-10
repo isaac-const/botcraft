@@ -444,5 +444,10 @@
  "bot.dlRdSem": "Postingan Reddit itu tidak punya video.",
  "bot.dlIgNao": "Saya tidak menemukan postingan Instagram di tautan itu.",
  "bot.dlIgFoto": "Postingan Instagram itu tidak punya video (hanya video dan reels publik yang bisa).",
- "bot.dlIgPriv": "Saya tidak bisa mengambil video Instagram itu. Hanya bisa untuk postingan publik."
+ "bot.dlIgPriv": "Saya tidak bisa mengambil video Instagram itu. Hanya bisa untuk postingan publik.",
+ "ini.reiniciar": "Mulai ulang bot",
+ "servico.tConectando": "BotCraft menyambung",
+ "servico.conectando": "Menyambung ke WhatsApp",
+ "servico.tPausado": "BotCraft dijeda",
+ "servico.pausado": "Tidak membalas saat ini"
 }

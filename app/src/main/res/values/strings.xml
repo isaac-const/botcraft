@@ -351,4 +351,9 @@
     <string name="m_ranking">Who has the most coins</string>
     <string name="m_apostas">Bets your coins</string>
     <string name="m_termo">Guess the word of the day</string>
+    <string name="ini_reiniciar">Restart bot</string>
+    <string name="servico_tConectando">BotCraft connecting</string>
+    <string name="servico_conectando">Connecting to WhatsApp</string>
+    <string name="servico_tPausado">BotCraft paused</string>
+    <string name="servico_pausado">Not replying right now</string>
 </resources>

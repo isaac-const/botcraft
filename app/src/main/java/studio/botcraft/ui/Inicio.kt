@@ -58,6 +58,12 @@ fun TelaInicio(l: Loja, ir: (String) -> Unit) {
                     else -> l.motor.ligar()
                 } }, Modifier.heightIn(min = 56.dp), cores = ButtonDefaults.buttonColors(containerColor = corTexto, contentColor = corCartao))
             else Botao(t("ck.conectar"), { ir("conectar") }, Modifier.heightIn(min = 56.dp))
+            if (conectado && estado in listOf(EstadoBot.CONECTADO, EstadoBot.CONECTANDO, EstadoBot.RECONECTANDO)) {
+                OutlinedButton({ l.motor.reiniciar() }, Modifier.heightIn(min = 52.dp), shape = RoundedCornerShape(28.dp), border = BorderStroke(1.5.dp, corTexto.copy(alpha = 0.5f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = corTexto)) {
+                    Icon(Icons.Rounded.RestartAlt, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text(t("ini.reiniciar"), style = MaterialTheme.typography.labelLarge)
+                }
+            }
             if (numero != null) Text(t("ini.numero") + ": " + numero, style = MaterialTheme.typography.bodySmall, color = corTexto)
         }
 

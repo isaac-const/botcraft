@@ -337,4 +337,9 @@
     <string name="m_ranking">सबसे ज़्यादा सिक्के किसके पास</string>
     <string name="m_apostas">सिक्कों पर दाँव</string>
     <string name="m_termo">आज का शब्द पहचानें</string>
+    <string name="ini_reiniciar">बॉट रीस्टार्ट करें</string>
+    <string name="servico_tConectando">BotCraft कनेक्ट हो रहा है</string>
+    <string name="servico_conectando">WhatsApp से कनेक्ट हो रहा है</string>
+    <string name="servico_tPausado">BotCraft रुका है</string>
+    <string name="servico_pausado">अभी जवाब नहीं दे रहा</string>
 </resources>

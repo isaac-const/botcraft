@@ -351,4 +351,9 @@
     <string name="m_ranking">Siapa punya koin terbanyak</string>
     <string name="m_apostas">Taruhan koin Anda</string>
     <string name="m_termo">Tebak kata hari ini</string>
+    <string name="ini_reiniciar">Mulai ulang bot</string>
+    <string name="servico_tConectando">BotCraft menyambung</string>
+    <string name="servico_conectando">Menyambung ke WhatsApp</string>
+    <string name="servico_tPausado">BotCraft dijeda</string>
+    <string name="servico_pausado">Tidak membalas saat ini</string>
 </resources>

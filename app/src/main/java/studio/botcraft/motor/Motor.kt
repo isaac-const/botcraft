@@ -15,6 +15,8 @@ interface Motor {
     val erro: StateFlow<String?>
     fun ligar()
     fun pausar()
+    /** Reinicia o bot de verdade: o app fecha e abre de novo, com o motor do zero. */
+    fun reiniciar()
     fun gerarCodigo(numeroComDdd: String)
     fun gerarQr()
     fun desconectar()

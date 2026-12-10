@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0] - 2026-12-10
+### Adicionado
+- Botão "Reiniciar bot" na Início: fecha e abre o app de novo com o motor do zero (resolve bot travado sem precisar fechar o app à mão).
+### Corrigido
+- Ao gerar o código (ou QR) de conexão, a notificação dizia que o bot estava ligado e respondendo. Agora ela diz "Conectando ao WhatsApp" até o pareamento terminar, e some se você cancelar. Com o bot pausado ela diz "BotCraft pausado".
+- Telas com campo de texto não subiam com o teclado e o campo ficava escondido. Agora o conteúdo sobe junto com o teclado e a barra de baixo sai da frente enquanto ele está aberto.
+
 ## [0.12.0] - 2026-12-10
 ### Adicionado
 - `!dl` agora baixa de Instagram (reels e vídeos públicos) e de Reddit (vídeos e GIFs). No Reddit o vídeo e o áudio vêm separados, e o celular junta os dois num MP4 só, sem recodificar.

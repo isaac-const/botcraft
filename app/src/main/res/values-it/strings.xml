@@ -351,4 +351,9 @@
     <string name="m_ranking">Chi ha più monete</string>
     <string name="m_apostas">Scommetti le tue monete</string>
     <string name="m_termo">Indovina la parola del giorno</string>
+    <string name="ini_reiniciar">Riavvia il bot</string>
+    <string name="servico_tConectando">BotCraft si connette</string>
+    <string name="servico_conectando">Connessione a WhatsApp</string>
+    <string name="servico_tPausado">BotCraft in pausa</string>
+    <string name="servico_pausado">Al momento non risponde</string>
 </resources>

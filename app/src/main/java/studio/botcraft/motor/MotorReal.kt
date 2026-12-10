@@ -1,6 +1,7 @@
 package studio.botcraft.motor
 
 import android.content.Context
+import android.content.Intent
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -38,7 +39,7 @@ class MotorReal(private val ctx: Context, escopo: CoroutineScope, private val sn
     init {
         lerGrupos()
         File(work, "estado.json").delete() // estado de uma execução anterior; o Node escreve de novo ao subir
-        if (conectado.value && ligado) { escreverCfg(); Servico.iniciar(ctx) }
+        if (conectado.value && ligado) { escreverCfg(); Servico.iniciar(ctx, 0) }
         escopo.launch(Dispatchers.IO) {
             while (isActive) { ler(); delay(700) }
         }
@@ -99,19 +100,23 @@ class MotorReal(private val ctx: Context, escopo: CoroutineScope, private val sn
         j.optJSONArray("usos")?.let { a -> usos.value = List(a.length()) { a.getJSONObject(it).let { o -> Triple(o.getLong("t"), o.getString("k"), o.optString("onde")) } } }
     }
 
-    override fun ligar() { ligado = true; ligadoSalvo(true); escreverCfg(); Servico.iniciar(ctx) }
-    override fun pausar() { ligado = false; ligadoSalvo(false); escreverCfg() }
+    override fun ligar() { ligado = true; ligadoSalvo(true); escreverCfg(); Servico.iniciar(ctx, 0) }
+    override fun pausar() { ligado = false; ligadoSalvo(false); escreverCfg(); if (Servico.node) Servico.iniciar(ctx, 2) }
+    override fun reiniciar() {
+        escreverCfg()
+        ctx.startActivity(Intent(ctx, Reinicio::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("pid", android.os.Process.myPid()))
+    }
     override fun gerarCodigo(numeroComDdd: String) {
         erro.value = null; codigo.value = null; pareando = true
-        escreverCfg(); Servico.iniciar(ctx)
+        escreverCfg(); Servico.iniciar(ctx, 1)
         File(work, "pair.txt").writeText(numeroComDdd)
     }
     override fun gerarQr() {
         erro.value = null; codigo.value = null; qr.value = null; pareando = true
-        escreverCfg(); Servico.iniciar(ctx)
+        escreverCfg(); Servico.iniciar(ctx, 1)
         File(work, "qr.txt").writeText("1")
     }
-    override fun desconectar() { grupos.value = emptyList(); gruposEm.value = 0; ligado = false; ligadoSalvo(false); escreverCfg(); File(work, "sair.txt").writeText("1") }
+    override fun desconectar() { grupos.value = emptyList(); gruposEm.value = 0; ligado = false; pareando = false; ligadoSalvo(false); escreverCfg(); File(work, "sair.txt").writeText("1"); Servico.parar(ctx) }
     override fun configMudou() = escreverCfg()
 
     /** Liga ou desliga o bot em um grupo. A tela muda na hora; o Node grava e confirma em grupos.json. */

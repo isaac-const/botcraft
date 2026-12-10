@@ -430,5 +430,10 @@
  "bot.dlRdSem": "В этом посте Reddit нет видео.",
  "bot.dlIgNao": "Я не нашёл пост Instagram по этой ссылке.",
  "bot.dlIgFoto": "В этом посте Instagram нет видео (работают только публичные видео и reels).",
- "bot.dlIgPriv": "Не удалось получить это видео из Instagram. Работает только с публичными постами."
+ "bot.dlIgPriv": "Не удалось получить это видео из Instagram. Работает только с публичными постами.",
+ "ini.reiniciar": "Перезапустить бота",
+ "servico.tConectando": "BotCraft подключается",
+ "servico.conectando": "Подключение к WhatsApp",
+ "servico.tPausado": "BotCraft на паузе",
+ "servico.pausado": "Сейчас не отвечает"
 }

@@ -337,4 +337,9 @@
     <string name="m_ranking">У кого больше всего монет</string>
     <string name="m_apostas">Ставка монетами</string>
     <string name="m_termo">Угадайте слово дня</string>
+    <string name="ini_reiniciar">Перезапустить бота</string>
+    <string name="servico_tConectando">BotCraft подключается</string>
+    <string name="servico_conectando">Подключение к WhatsApp</string>
+    <string name="servico_tPausado">BotCraft на паузе</string>
+    <string name="servico_pausado">Сейчас не отвечает</string>
 </resources>

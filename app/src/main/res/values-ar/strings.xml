@@ -337,4 +337,9 @@
     <string name="m_ranking">من يملك أكثر العملات</string>
     <string name="m_apostas">الرهان بعملاتك</string>
     <string name="m_termo">خمّن كلمة اليوم</string>
+    <string name="ini_reiniciar">إعادة تشغيل البوت</string>
+    <string name="servico_tConectando">BotCraft يتصل</string>
+    <string name="servico_conectando">جارٍ الاتصال بواتساب</string>
+    <string name="servico_tPausado">BotCraft متوقف مؤقتًا</string>
+    <string name="servico_pausado">لا يرد حاليًا</string>
 </resources>

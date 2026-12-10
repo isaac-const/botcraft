@@ -14,7 +14,11 @@ import java.io.File
 class Servico : Service() {
     companion object {
         @Volatile var node = false
-        fun iniciar(c: Context) = c.startForegroundService(Intent(c, Servico::class.java))
+        /** O que a notificação diz: 0 = bot ligado, 1 = conectando ao WhatsApp (ainda não está respondendo), 2 = pausado. */
+        @Volatile var modo = 0
+        fun iniciar(c: Context, m: Int = modo) { modo = m; c.startForegroundService(Intent(c, Servico::class.java)) }
+        /** Tira a notificação (o Node continua no processo, mas sem o aviso de que está respondendo). */
+        fun parar(c: Context) { c.stopService(Intent(c, Servico::class.java)) }
     }
 
     override fun onBind(i: Intent?): IBinder? = null
@@ -22,7 +26,8 @@ class Servico : Service() {
     override fun onStartCommand(i: Intent?, f: Int, id: Int): Int {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel("bot", tx(this, "ini.notif"), NotificationManager.IMPORTANCE_LOW))
-        val n = Notification.Builder(this, "bot").setContentTitle(tx(this, "ini.notifT")).setContentText(tx(this, "servico.texto"))
+        val n = Notification.Builder(this, "bot").setContentTitle(tx(this, when (modo) { 1 -> "servico.tConectando"; 2 -> "servico.tPausado"; else -> "ini.notifT" }))
+            .setContentText(tx(this, when (modo) { 1 -> "servico.conectando"; 2 -> "servico.pausado"; else -> "servico.texto" }))
             .setSmallIcon(R.drawable.ic_notificacao).setOngoing(true)
             .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)).build()
         startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)

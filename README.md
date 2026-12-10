@@ -23,7 +23,7 @@ Um bot de WhatsApp que roda **dentro do seu celular**, com o seu próprio númer
 - **Mídia**: `!dl link` baixa o vídeo de um link do YouTube, TikTok, X, Reddit ou Instagram (Instagram só posts públicos; no Reddit o celular junta vídeo e áudio; até 90 MB; acima de uns 15 MB vai como documento). `!t` transcreve em texto o áudio que você marcar, no próprio celular, com o Whisper (na primeira vez baixa o modelo de voz, de cerca de 190 MB; um áudio de 30 s leva algum tempo no celular).
 
 ## O app
-- **Início**: o estado do bot (ligado, conectando, pausado, sessão expirada), quantos comandos e grupos estão ativos, os últimos usos e um passo a passo do que falta configurar.
+- **Início**: o estado do bot (ligado, conectando, pausado, sessão expirada), com botões para pausar e para reiniciar, quantos comandos e grupos estão ativos, os últimos usos e um passo a passo do que falta configurar.
 - **Comandos**: liga e desliga cada comando ou o pacote inteiro, com busca, filtros e visão em lista ou grade.
 - **Menu**: monta o `!menu` com uma prévia ao vivo: prefixo (`!`, `.` ou `/`), mensagem de abertura e ordem das seções, arrastando.
 - **Grupos**: o bot sempre responde em conversa privada, mas em grupo só onde você ligar. Você liga pela tela Grupos (lista os grupos do número, com busca, interruptor por grupo e "Desligar todos") ou escrevendo `!ativar` e `!desativar` dentro do grupo. Esses dois só valem se saírem do número do dono.

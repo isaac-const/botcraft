@@ -82,6 +82,7 @@ private fun Raiz(l: Loja) {
     if (tela == "boas") { Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) { TelaBoas(ciente, { if (it) l.ciente() }, { tela = if (conectado) "home" else "conectar" }) }; return }
     val atencao = (if (conectado && estado != EstadoBot.CONECTADO && estado != EstadoBot.DESCONECTADO) 1 else 0) + (if (!bateriaOk) 1 else 0)
     val titulo = when (tela) { "conectar" -> t("con.titulo"); "grupos" -> t("gr.titulo"); "prank" -> t("pr.titulo"); "ajustes" -> if (sub == null) t("aj.titulo") else t(when (sub) { "bot" -> "aj.s.bot"; "dados" -> "aj.s.dados"; "app" -> "aj.pers"; "ajuda" -> "aj.s.ajuda"; "sobre" -> "aj.s.sobre"; else -> "aj.s.risco" }); else -> t("app.nome") }
+    val tecladoAberto = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0 // com o teclado aberto, a barra de baixo sai da frente
     val semBarra = tela == "conectar" || tela == "grupos" || tela == "prank"
     val seta = semBarra || (tela == "ajustes" && sub != null)
     Scaffold(
@@ -92,13 +93,13 @@ private fun Raiz(l: Loja) {
                 } },
             navigationIcon = { if (seta) IconButton({ if (tela == "ajustes" && sub != null) sub = null else tela = "home" }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t("voltar")) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)) },
-        bottomBar = { if (!semBarra) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+        bottomBar = { if (!semBarra && !tecladoAberto) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
             listOf(Triple("home", Icons.Outlined.Home, "nav.inicio"), Triple("comandos", Icons.Outlined.GridView, "nav.comandos"), Triple("menu", Icons.Outlined.ChatBubbleOutline, "nav.menu"), Triple("ajustes", Icons.Outlined.Settings, "aj.titulo")).forEach { (id, ico, k) ->
                 NavigationBarItem(tela == id, { ir(id) }, { BadgedBox({ if (id == "home" && atencao > 0) Badge { Text("$atencao") } }) { Icon(ico, null) } }, label = { Text(t(k)) })
             } } },
         snackbarHost = { SnackbarHost(snack) }, containerColor = MaterialTheme.colorScheme.background,
     ) { pad ->
-        Box(Modifier.padding(pad).consumeWindowInsets(pad)) {
+        Box(Modifier.padding(pad).consumeWindowInsets(pad).imePadding()) { // sobe junto com o teclado
             when (tela) {
                 "conectar" -> TelaConectar(l.motor) { tela = "home" }
                 "home" -> TelaInicio(l, ir)

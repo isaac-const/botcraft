@@ -351,4 +351,9 @@
     <string name="m_ranking">Wer die meisten Münzen hat</string>
     <string name="m_apostas">Wette mit deinen Münzen</string>
     <string name="m_termo">Errate das Wort des Tages</string>
+    <string name="ini_reiniciar">Bot neu starten</string>
+    <string name="servico_tConectando">BotCraft verbindet</string>
+    <string name="servico_conectando">Verbindung mit WhatsApp</string>
+    <string name="servico_tPausado">BotCraft pausiert</string>
+    <string name="servico_pausado">Antwortet gerade nicht</string>
 </resources>

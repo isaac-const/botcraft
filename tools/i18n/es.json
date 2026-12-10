@@ -444,5 +444,10 @@
  "bot.dlRdSem": "Esa publicación de Reddit no tiene video.",
  "bot.dlIgNao": "No encontré la publicación de Instagram en ese enlace.",
  "bot.dlIgFoto": "Esa publicación de Instagram no tiene video (solo funcionan videos y reels públicos).",
- "bot.dlIgPriv": "No pude obtener ese video de Instagram. Solo funciona con publicaciones públicas."
+ "bot.dlIgPriv": "No pude obtener ese video de Instagram. Solo funciona con publicaciones públicas.",
+ "ini.reiniciar": "Reiniciar bot",
+ "servico.tConectando": "BotCraft conectando",
+ "servico.conectando": "Conectando con WhatsApp",
+ "servico.tPausado": "BotCraft en pausa",
+ "servico.pausado": "No está respondiendo ahora"
 }

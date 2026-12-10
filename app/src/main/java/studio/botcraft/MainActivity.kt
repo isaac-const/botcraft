@@ -58,20 +58,20 @@ private fun Raiz(l: Loja) {
         val o = LifecycleEventObserver { _, ev -> if (ev == Lifecycle.Event.ON_RESUME) l.bateriaResolvida(ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName)) }
         dono.lifecycle.addObserver(o); onDispose { dono.lifecycle.removeObserver(o) }
     }
-    val ir: (String) -> Unit = { t -> tela = t; if (t != "ajustes") sub = null }
+    val ir: (String) -> Unit = { t -> tela = t; sub = null }
     BackHandler(enabled = tela == "ajustes" || tela == "conectar" || tela == "grupos") { if (tela == "ajustes" && sub != null) sub = null else tela = if (tela == "conectar" && !ciente) "boas" else "home" }
 
     if (tela == "boas") { Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) { TelaBoas(ciente, { if (it) l.ciente() }, { tela = if (conectado) "home" else "conectar" }) }; return }
     val atencao = (if (conectado && estado != EstadoBot.CONECTADO && estado != EstadoBot.DESCONECTADO) 1 else 0) + (if (!bateriaOk) 1 else 0)
     val titulo = when (tela) { "conectar" -> t("con.titulo"); "grupos" -> t("gr.titulo"); "ajustes" -> if (sub == null) t("aj.titulo") else t(when (sub) { "bot" -> "aj.s.bot"; "dados" -> "aj.s.dados"; "app" -> "aj.pers"; "ajuda" -> "aj.s.ajuda"; "sobre" -> "aj.s.sobre"; else -> "aj.s.risco" }); else -> t("app.nome") }
-    val voltar = tela == "conectar" || tela == "ajustes" || tela == "grupos"
+    val semBarra = tela == "conectar" || tela == "grupos"
+    val seta = semBarra || (tela == "ajustes" && sub != null)
     Scaffold(
         topBar = { TopAppBar(title = { Text(titulo, style = MaterialTheme.typography.titleLarge) },
-            navigationIcon = { if (voltar) IconButton({ if (tela == "ajustes" && sub != null) sub = null else tela = "home" }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t("voltar")) } },
-            actions = { if (!voltar) IconButton({ tela = "ajustes" }) { Icon(Icons.Rounded.Settings, t("aj.titulo")) } },
+            navigationIcon = { if (seta) IconButton({ if (tela == "ajustes" && sub != null) sub = null else tela = "home" }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t("voltar")) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)) },
-        bottomBar = { if (!voltar) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-            listOf(Triple("home", Icons.Outlined.Home, "nav.inicio"), Triple("comandos", Icons.Outlined.GridView, "nav.comandos"), Triple("menu", Icons.Outlined.ChatBubbleOutline, "nav.menu")).forEach { (id, ico, k) ->
+        bottomBar = { if (!semBarra) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+            listOf(Triple("home", Icons.Outlined.Home, "nav.inicio"), Triple("comandos", Icons.Outlined.GridView, "nav.comandos"), Triple("menu", Icons.Outlined.ChatBubbleOutline, "nav.menu"), Triple("ajustes", Icons.Outlined.Settings, "aj.titulo")).forEach { (id, ico, k) ->
                 NavigationBarItem(tela == id, { ir(id) }, { BadgedBox({ if (id == "home" && atencao > 0) Badge { Text("$atencao") } }) { Icon(ico, null) } }, label = { Text(t(k)) })
             } } },
         snackbarHost = { SnackbarHost(snack) }, containerColor = MaterialTheme.colorScheme.background,

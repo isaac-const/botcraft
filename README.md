@@ -5,10 +5,11 @@ Bot de WhatsApp que roda no celular de quem usa, com o número da própria pesso
 Não afiliado ao WhatsApp nem à Meta.
 
 ## Estrutura
-- `app/`: app Android (Kotlin, Jetpack Compose, Material 3), interface da direção D do protótipo: boas-vindas e risco, conectar por código, início com estado e checklist, comandos, menu com prévia e arrastar seções, e ajustes (com o bloco de doação no topo). Quatro temas: cobalto e verde, claro e escuro.
+- `app/`: app Android (Kotlin, Jetpack Compose, Material 3), interface da direção D do protótipo: boas-vindas e risco, conectar por código, início com estado e checklist, comandos, menu com prévia e arrastar seções, e ajustes (com o bloco de doação no topo), as quatro numa barra de baixo. Quatro temas: cobalto e verde, claro e escuro.
 - `engine/`: motor do bot (Node 24 embutido com Baileys), usado pelo app.
 - `prototipo/`: protótipo HTML da interface (referência de design).
 - `spike/`: teste de viabilidade do Node com Baileys no Android.
+- `logo/`: alternativas de logo em SVG, geradas por `logo/gerar.py`.
 - `tools/gerar-textos.cjs`: gera `strings.xml` a partir dos textos do protótipo.
 
 ## Apoio

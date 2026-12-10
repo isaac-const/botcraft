@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.0] - 2026-12-10
+### Alterado
+- Ajustes virou a quarta aba da barra de baixo (Início, Comandos, Menu, Ajustes). Saiu a engrenagem do topo. Nas subtelas dos Ajustes a barra continua visível, com a seta de voltar no topo.
+### Adicionado
+- `logo/`: 5 alternativas de logo em SVG (ícone claro, ícone escuro e só a marca) e a folha de comparação. Gerado por `logo/gerar.py`. Ainda não aplicado ao app.
+
 ## [0.6.0] - 2026-12-10
 ### Alterado
 - O app é grátis e vive de doações: o bloco "O BotCraft é grátis", com a chave Pix e o botão de copiar, fica no topo dos Ajustes. Saiu a aba "Plano" (teste, Pro, preço), e a barra de baixo tem 3 abas.

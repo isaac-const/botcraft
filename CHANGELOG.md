@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.17.0] - 2026-12-10
+### Adicionado
+- `!blackjack`: partida contra a banca com as moedas do grupo. `!blackjack 50` (ou `tudo`) começa, e depois `!pedir`, `!parar` ou `!dobrar`. Blackjack paga 3 para 2, empate devolve a aposta e a partida fica salva (30 minutos sem jogar devolvem a aposta).
+- `!roleta Ana, Bia, Caio`: o app desenha uma roleta girando e parando no sorteado, enviada como figurinha animada, e o bot diz onde ela parou. Aceita de 2 a 12 opções.
+- `!aleatorio`: escolhe uma pessoa do grupo ao acaso (o que a antiga `!roleta` fazia, sem o desafio).
+- Aviso de chamadas repetidas: se dois comandos ficarem com o mesmo nome, a tela Comandos mostra um aviso, marca os comandos e a folha de edição não deixa colocar um apelido que já é de outro.
+### Removido
+- `!bola` e `!escolher` (o `!sorteio` continua sorteando entre opções).
+### Alterado
+- `!roleta` deixou de sortear quem paga o mico: agora é a roleta com as suas opções.
+
 ## [0.16.1] - 2026-12-10
 ### Corrigido
 - `!sa`, `!fsa` e `!csa` respondiam "Não consegui converter esse vídeo" em vídeos pesados de 30 s: o app refazia a leitura de todos os quadros a cada degrau de qualidade e passava dos 5 minutos que o bot espera. Agora ele mede o tamanho de 8 quadros, começa no degrau certo e lê os quadros uma vez só (um vídeo pesado de 30 s caiu de 161 s para 33 s no emulador). Depois de 2 minutos de conversão ele passa a encurtar o vídeo, e o bot espera até 8 minutos.

@@ -31,7 +31,7 @@
 5. Send `!menu` in any chat to see what it can do.
 
 ## Commands
-The default command names are in Portuguese. Every command also answers to its name in all supported languages at the same time (for example `!sorteio` and `!raffle`). You can turn each command on or off, rename its aliases and change the prefix (`!`, `.` or `/`).
+The default command names are in Portuguese. Every command also answers to its name in all supported languages at the same time (for example `!sorteio` and `!raffle`). You can turn each command on or off, rename its aliases and change the prefix (`!`, `.` or `/`). If two commands end up with the same name, the Commands screen flags it so you can fix it.
 
 | Area | Commands | What they do |
 | --- | --- | --- |
@@ -43,8 +43,9 @@ The default command names are in Portuguese. Every command also answers to its n
 | Group | `!menu` | Shows the command menu (your own opening message and sections) |
 | | `!lembretes` `!traduzir` | Reminders and translation of a quoted message |
 | | `!ativar` `!desativar` | Turn the bot on or off in a group (owner only) |
-| Fun | `!sorteio` `!ship` `!roleta` `!dado` `!moeda` `!escolher` `!bola` | Raffle, ship, roulette, dice, coin, choose, 8-ball |
-| Games | `!saldo` `!diaria` `!ranking` `!apostas` `!termo` | Coins, daily bonus, ranking, bets and a daily word game |
+| Fun | `!sorteio` `!ship` `!aleatorio` `!roleta` `!dado` `!moeda` | Raffle, ship, random person, a spinning wheel with your own options (`!roleta Ana, Bia, Caio` sends an animated sticker), dice, coin |
+| Games | `!saldo` `!diaria` `!ranking` `!apostas` `!blackjack` `!termo` | Coins, daily bonus, ranking, bets, blackjack against the dealer (`!blackjack 50`, then `!pedir`, `!parar` or `!dobrar`) and a daily word game |
+| Moderation | `!boasvindas` `!despedida` `!antilink` `!bloquear` `!desbloquear` `!todos` | Welcome and goodbye messages, link and word filter, tag everyone (admins only) |
 
 Notes on the media commands:
 - Stickers are saved with the pack name "BotCraft" and this repository as the author.

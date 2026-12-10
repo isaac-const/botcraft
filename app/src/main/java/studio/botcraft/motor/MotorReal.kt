@@ -14,6 +14,7 @@ class MotorReal(private val ctx: Context, escopo: CoroutineScope, private val sn
     private val work = File(ctx.filesDir, "work").also { it.mkdirs() }
     override val estado = MutableStateFlow(EstadoBot.DESCONECTADO)
     override val codigo = MutableStateFlow<String?>(null)
+    override val qr = MutableStateFlow<String?>(null)
     override val numero = MutableStateFlow<String?>(null)
     override val conectado = MutableStateFlow(sessaoExiste())
     override val erro = MutableStateFlow<String?>(null)
@@ -57,7 +58,7 @@ class MotorReal(private val ctx: Context, escopo: CoroutineScope, private val sn
         val j = runCatching { JSONObject(f.readText()) }.getOrNull() ?: return
         estado.value = runCatching { EstadoBot.valueOf(j.getString("estado").uppercase()) }.getOrDefault(EstadoBot.DESCONECTADO)
         fun txt(k: String) = if (j.isNull(k)) null else j.optString(k).ifBlank { null }  // optString devolve "null" para JSON null
-        codigo.value = txt("codigo"); numero.value = txt("numero"); erro.value = txt("erro")
+        codigo.value = txt("codigo"); qr.value = txt("qr"); numero.value = txt("numero"); erro.value = txt("erro")
         val reg = j.optBoolean("registrado")
         // Acabou de parear: já deixa o bot ligado, sem exigir outro toque.
         if (reg && pareando && estado.value == EstadoBot.CONECTADO) { pareando = false; ligar() }
@@ -72,6 +73,11 @@ class MotorReal(private val ctx: Context, escopo: CoroutineScope, private val sn
         erro.value = null; codigo.value = null; pareando = true
         escreverCfg(); Servico.iniciar(ctx)
         File(work, "pair.txt").writeText(numeroComDdd)
+    }
+    override fun gerarQr() {
+        erro.value = null; codigo.value = null; qr.value = null; pareando = true
+        escreverCfg(); Servico.iniciar(ctx)
+        File(work, "qr.txt").writeText("1")
     }
     override fun desconectar() { grupos.value = emptyList(); gruposEm.value = 0; ligado = false; ligadoSalvo(false); escreverCfg(); File(work, "sair.txt").writeText("1") }
     override fun configMudou() = escreverCfg()

@@ -1,9 +1,9 @@
 // Motor do BotCraft: Baileys dentro do app. Conversa com o Kotlin só por arquivos em work/:
 //   cfg.json (Kotlin -> Node): prefixo, ligado, silêncio, limite, comandos
-//   pair.txt / sair.txt (Kotlin -> Node): pedidos do usuário
+//   pair.txt / qr.txt / sair.txt (Kotlin -> Node): pedidos do usuário (qr.txt = conectar por QR)
 //   set-*.txt (Kotlin -> Node): linhas "jid<TAB>1|0" para ligar/desligar o bot num grupo ("*<TAB>0" desliga todos); grupos-atualizar.txt pede nova leitura
 //   grupos.json (Node -> Kotlin): lista de grupos com o campo ativo
-//   estado.json (Node -> Kotlin): estado, código de pareamento, número, uso recente
+//   estado.json (Node -> Kotlin): estado, código de pareamento, texto do QR, número, uso recente
 //   in/ e out/: imagens para o Kotlin virar WebP 512x512
 const fs = require('fs'), path = require('path'), os = require('os');
 const base = process.argv[2];
@@ -17,7 +17,7 @@ process.on('uncaughtException', (e) => log('ERRO ' + e.stack.split('\n').slice(0
 process.on('unhandledRejection', (e) => log('REJEIÇÃO ' + (e && e.message)));
 
 let cfg = { prefixo: '!', ligado: false, silencio: false, de: '22:00', ate: '07:00', limite: 0, comandos: [] }, cfgM = 0;
-const est = { estado: 'desconectado', registrado: false, codigo: null, numero: null, erro: null, usos: [] };
+const est = { estado: 'desconectado', registrado: false, codigo: null, qr: null, numero: null, erro: null, usos: [] };
 const salvar = () => { try { fs.writeFileSync(f('estado.tmp'), JSON.stringify(est)); fs.renameSync(f('estado.tmp'), f('estado.json')); } catch {} };
 const poe = (p) => { Object.assign(est, p); salvar(); };
 const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m !== cfgM) { cfgM = m; cfg = { ...cfg, ...JSON.parse(fs.readFileSync(f('cfg.json'), 'utf8')) }; } } catch {} };
@@ -25,7 +25,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
 (async () => {
   const B = await import('@whiskeysockets/baileys');
   const pino = require('pino');
-  let auth, sock = null, tentativas = 0, abrindo = false, pedidoCodigo = null, abertoEm = 0, pedindo = false, prontoParaCodigo = false, reabrir = false;
+  let auth, sock = null, tentativas = 0, abrindo = false, pedidoCodigo = null, abertoEm = 0, pedindo = false, prontoParaCodigo = false, reabrir = false, pedidoQr = false;
   const carregarAuth = async () => { auth = await B.useMultiFileAuthState(authDir); est.registrado = !!auth.state.creds.registered; };
   await carregarAuth(); salvar();
   const contagem = new Map(), enviados = new Set();
@@ -106,14 +106,15 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
     s.ev.on('groups.upsert', () => setTimeout(() => buscarGrupos(false), 5000));
     s.ev.on('connection.update', async (u) => {
       if (s !== sock) return;
-      if (u.qr) prontoParaCodigo = true;
+      if (u.qr) { prontoParaCodigo = true; if (pedidoQr) poe({ qr: u.qr, estado: 'conectando', erro: null }); }
       if (u.connection === 'connecting') poe({ estado: tentativas > 0 ? 'reconectando' : 'conectando' });
-      if (u.connection === 'open') { tentativas = 0; pedidoCodigo = null; poe({ estado: 'conectado', codigo: null, erro: null, registrado: true, numero: '+' + (s.user?.id || '').split(':')[0].split('@')[0].replace(/\d(?=\d{4})/g, '•') }); log('conectado'); setTimeout(() => buscarGrupos(true), 4000); }
+      if (u.connection === 'open') { tentativas = 0; pedidoCodigo = null; pedidoQr = false; poe({ estado: 'conectado', codigo: null, qr: null, erro: null, registrado: true, numero: '+' + (s.user?.id || '').split(':')[0].split('@')[0].replace(/\d(?=\d{4})/g, '•') }); log('conectado'); setTimeout(() => buscarGrupos(true), 4000); }
       if (u.connection === 'close') {
         sock = null; const c = u.lastDisconnect?.error?.output?.statusCode; log('fechou ' + c);
         if (c === B.DisconnectReason.loggedOut) { const estava = est.registrado; await limparSessao(); pedidoCodigo = null; poe(estava ? { estado: 'expirada', codigo: null, numero: null } : { estado: 'desconectado', codigo: null, erro: 'codigo' }); return; }
+        if (pedidoQr && c === B.DisconnectReason.timedOut) { pedidoQr = false; poe({ estado: 'desconectado', qr: null, erro: 'qr' }); return; }
         if (c === 405 || c === B.DisconnectReason.forbidden) { poe({ estado: 'recusada' }); return; }
-        if (c !== B.DisconnectReason.restartRequired && !cfg.ligado && !pedidoCodigo) { poe({ estado: 'desconectado' }); return; }
+        if (c !== B.DisconnectReason.restartRequired && !cfg.ligado && !pedidoCodigo && !pedidoQr) { poe({ estado: 'desconectado' }); return; }
         reabrir = true; poe({ estado: 'reconectando' });
         await sleep(c === B.DisconnectReason.restartRequired ? 500 : 3000 + 3000 * Math.min(tentativas++, 6)); abrirSeDeve();
       }
@@ -128,7 +129,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
     lerCfg();
     if (fs.existsSync(f('sair.txt'))) {
       fs.unlinkSync(f('sair.txt'));
-      try { await sock?.logout(); } catch {} fechar(); await limparSessao(); db.d.ativos = {}; db.agora(); grupos = []; salvarGrupos(); pedidoCodigo = null; poe({ estado: 'desconectado', codigo: null, numero: null, erro: null });
+      try { await sock?.logout(); } catch {} fechar(); await limparSessao(); db.d.ativos = {}; db.agora(); grupos = []; salvarGrupos(); pedidoCodigo = null; pedidoQr = false; poe({ estado: 'desconectado', codigo: null, qr: null, numero: null, erro: null });
     }
     if (fs.existsSync(f('grupos-atualizar.txt'))) { try { fs.unlinkSync(f('grupos-atualizar.txt')); } catch {} buscarGrupos(true); }
     for (const nome of fs.readdirSync(work).filter((x) => /^set-.*\.txt$/.test(x))) {
@@ -143,7 +144,12 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
     if (fs.existsSync(f('pair.txt'))) {
       const n = fs.readFileSync(f('pair.txt'), 'utf8').replace(/\D/g, ''); fs.unlinkSync(f('pair.txt'));
       if (est.estado === 'expirada' || est.estado === 'recusada') poe({ estado: 'desconectado' });
-      pedidoCodigo = n; poe({ erro: null, codigo: null, estado: 'conectando' }); if (!sock) abrir();
+      pedidoCodigo = n; pedidoQr = false; poe({ erro: null, codigo: null, qr: null, estado: 'conectando' }); if (!sock) abrir();
+    }
+    if (fs.existsSync(f('qr.txt'))) {
+      fs.unlinkSync(f('qr.txt'));
+      if (est.estado === 'expirada' || est.estado === 'recusada') poe({ estado: 'desconectado' });
+      pedidoCodigo = null; pedidoQr = true; poe({ erro: null, codigo: null, qr: null, estado: 'conectando' }); if (!sock) abrir();
     }
     if (pedidoCodigo && sock && !est.registrado && !pedindo && Date.now() - abertoEm > 1500) {
       // Espera o aperto de mão com o servidor (evento qr) e tenta até 4 vezes: em 4G lento o socket demora a abrir.

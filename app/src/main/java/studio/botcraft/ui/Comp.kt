@@ -135,7 +135,7 @@ fun BotaoSuave(texto: String, aoClicar: () -> Unit, modifier: Modifier = Modifie
 fun Segmentado(opcoes: List<Pair<String, String>>, atual: String, aoMudar: (String) -> Unit, desc: String) {
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().semantics { contentDescription = desc }) {
         opcoes.forEachIndexed { i, (v, rot) ->
-            SegmentedButton(atual == v, { aoMudar(v) }, SegmentedButtonDefaults.itemShape(i, opcoes.size), Modifier.heightIn(min = 48.dp)) { Text(rot, maxLines = 1) }
+            SegmentedButton(atual == v, { aoMudar(v) }, SegmentedButtonDefaults.itemShape(i, opcoes.size), Modifier.heightIn(min = 48.dp)) { Text(rot, maxLines = 1, style = if (opcoes.size > 2) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge) }
         }
     }
 }

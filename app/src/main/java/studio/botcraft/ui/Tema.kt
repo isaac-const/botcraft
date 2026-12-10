@@ -70,8 +70,14 @@ fun TemaBotCraft(cfg: Config, conteudo: @Composable () -> Unit) {
     }
 }
 
+/** Nunito (SIL OFL), a fonte arredondada do protótipo. Fonte variável: um arquivo para todos os pesos. */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+private val Nunito = FontFamily(listOf(400, 500, 600, 700, 800, 900).map { w ->
+    androidx.compose.ui.text.font.Font(studio.botcraft.R.font.nunito, FontWeight(w), variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(w)))
+})
+
 private fun tipografia(): Typography {
-    val f = FontFamily.SansSerif
+    val f = Nunito
     fun s(size: Int, w: FontWeight, lh: Int, ls: Double = 0.0) = TextStyle(fontFamily = f, fontSize = size.sp, fontWeight = w, lineHeight = lh.sp, letterSpacing = ls.sp)
     return Typography(
         displaySmall = s(36, FontWeight.Black, 40, -1.0), headlineMedium = s(26, FontWeight.Black, 30), headlineSmall = s(22, FontWeight.ExtraBold, 27),

@@ -25,13 +25,15 @@ import studio.botcraft.motor.Motor
 @Composable
 fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
     val m = MaterialTheme.colorScheme
-    val codigo by motor.codigo.collectAsState(); val conectado by motor.conectado.collectAsState(); val erro by motor.erro.collectAsState()
+    val qr by motor.qr.collectAsState(); val codigo by motor.codigo.collectAsState(); val conectado by motor.conectado.collectAsState(); val erro by motor.erro.collectAsState()
     var numero by rememberSaveable { mutableStateOf("") }
     var ddi by rememberSaveable { mutableStateOf("55") }
     fun completo() = ddi + numero
+    var aba by rememberSaveable { mutableStateOf("codigo") }
     var pediu by rememberSaveable { mutableStateOf(false) }
-    val passo = when { conectado -> 3; pediu && (codigo != null || erro == null) -> 2; else -> 1 }
-    LaunchedEffect(erro) { if (erro != null) pediu = false }
+    var pediuQr by rememberSaveable { mutableStateOf(false) }
+    val passo = when { conectado -> 3; (pediu || pediuQr) && (codigo != null || qr != null || erro == null) -> 2; else -> 1 }
+    LaunchedEffect(erro) { if (erro != null) { pediu = false; pediuQr = false } }
     val clip = LocalClipboardManager.current
     var copiado by remember { mutableStateOf(false) }
     var digitei by remember(codigo) { mutableStateOf(false) }
@@ -40,6 +42,13 @@ fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
         Passos(passo)
         when (passo) {
             1 -> {
+                Segmentado(listOf("codigo" to t("con.codigo"), "qr" to t("con.qr")), aba, { aba = it }, t("con.passo", 1))
+                if (aba == "qr") {
+                    Text(t("con.qrT"), style = MaterialTheme.typography.headlineSmall)
+                    Text(t("con.qrD"), style = MaterialTheme.typography.bodyLarge, color = m.onSurfaceVariant)
+                    if (erro == "qr") Text(t("con.qrExpirou"), color = LocalExtras.current.danger, style = MaterialTheme.typography.bodyMedium)
+                    Botao(t("con.gerarQr"), { pediuQr = true; motor.gerarQr() }, Modifier.fillMaxWidth(), icone = Icons.Rounded.QrCode2)
+                } else {
                 Text(t("con.p1"), style = MaterialTheme.typography.headlineSmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlinedTextField(ddi, { ddi = it.filter { c -> c.isDigit() }.take(3) }, Modifier.width(96.dp), label = { Text(t("con.pais")) },
@@ -47,14 +56,28 @@ fun TelaConectar(motor: Motor, aoPronto: () -> Unit) {
                     OutlinedTextField(numero, { numero = it.filter { c -> c.isDigit() }.take(13) }, Modifier.weight(1f), label = { Text(t("con.numero")) },
                         placeholder = { Text("86 99999 8888") }, singleLine = true, shape = RoundedCornerShape(22.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone))
                 }
-                if (erro != null) {
+                if (erro != null && erro != "qr") {
                     Text(t("con.erroCodigo"), color = LocalExtras.current.danger, style = MaterialTheme.typography.bodyMedium)
                     val motivo = erro!!.substringAfter("codigo:", "")
                     if (motivo.isNotBlank()) Text(motivo, color = m.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
                 }
                 Botao(t("con.gerar"), { pediu = true; motor.gerarCodigo(completo()) }, Modifier.fillMaxWidth(), ativo = ddi.isNotEmpty() && numero.length >= if (ddi == "55") 10 else 6)
+                }
             }
-            2 -> {
+            2 -> if (pediuQr && !pediu) {
+                Text(t("con.p2qr"), style = MaterialTheme.typography.headlineSmall)
+                if (qr == null) Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 3.dp); Text(t("est.conectandoD")) }
+                else {
+                    QrDesenho(qr!!, Modifier.align(Alignment.CenterHorizontally))
+                    Text(t("con.qrMuda"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
+                    Cartao { listOf("con.q1", "con.q2", "con.q3", "con.q4").forEachIndexed { i, k ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+                            Box(Modifier.size(26.dp).clip(CircleShape).background(m.primary), contentAlignment = Alignment.Center) { Text("${i + 1}", color = m.onPrimary, style = MaterialTheme.typography.labelMedium) }
+                            Text(t(k), style = MaterialTheme.typography.bodyLarge)
+                        } } }
+                }
+                TextButton({ pediuQr = false; motor.desconectar() }) { Text(t("con.cancelar")) }
+            } else {
                 Text(t("con.p2"), style = MaterialTheme.typography.headlineSmall)
                 if (codigo == null) Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 3.dp); Text(t("est.conectandoD")) }
                 else {
@@ -110,5 +133,18 @@ private fun Passos(atual: Int) {
                 Text(t(k), style = MaterialTheme.typography.labelMedium, color = if (ag) m.onSurface else m.onSurfaceVariant)
             }
         }
+    }
+}
+
+/** Desenha o QR com módulos pretos sobre fundo branco e margem (zona de silêncio), como os leitores esperam. */
+@Composable
+private fun QrDesenho(texto: String, modifier: Modifier = Modifier) {
+    val matriz = remember(texto) {
+        com.google.zxing.qrcode.QRCodeWriter().encode(texto, com.google.zxing.BarcodeFormat.QR_CODE, 0, 0, mapOf(com.google.zxing.EncodeHintType.MARGIN to 0, com.google.zxing.EncodeHintType.ERROR_CORRECTION to com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M))
+    }
+    androidx.compose.foundation.Canvas(modifier.size(280.dp).clip(RoundedCornerShape(24.dp)).background(androidx.compose.ui.graphics.Color.White).padding(18.dp)) {
+        val n = matriz.width; val lado = size.width / n
+        for (y in 0 until n) for (x in 0 until n) if (matriz[x, y])
+            drawRect(androidx.compose.ui.graphics.Color.Black, androidx.compose.ui.geometry.Offset(x * lado, y * lado), androidx.compose.ui.geometry.Size(lado + 0.6f, lado + 0.6f))
     }
 }

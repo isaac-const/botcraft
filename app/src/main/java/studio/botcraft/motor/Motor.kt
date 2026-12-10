@@ -8,12 +8,15 @@ interface Motor {
     val estado: StateFlow<EstadoBot>
     /** Código de 8 caracteres para digitar no WhatsApp, quando houver. */
     val codigo: StateFlow<String?>
+    /** Texto do QR de conexão (muda a cada ~20 s), quando o usuário escolheu conectar por QR. */
+    val qr: StateFlow<String?>
     val numero: StateFlow<String?>
     val conectado: StateFlow<Boolean>
     val erro: StateFlow<String?>
     fun ligar()
     fun pausar()
     fun gerarCodigo(numeroComDdd: String)
+    fun gerarQr()
     fun desconectar()
     /** Avisa o motor que a configuração mudou (comandos ligados, prefixo, etc.). */
     fun configMudou()

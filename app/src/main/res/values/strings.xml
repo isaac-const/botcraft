@@ -38,7 +38,7 @@
     <string name="con_copiar">Copiar código</string>
     <string name="con_copiado">Código copiado</string>
     <string name="con_qrT">Tem um segundo aparelho\?</string>
-    <string name="con_qrD">Abra este app nele, vá em Aparelhos conectados e escaneie o QR. No mesmo celular, use o código.</string>
+    <string name="con_qrD">Abra o WhatsApp no celular da sua conta, vá em Aparelhos conectados e escaneie o QR que vai aparecer aqui. No mesmo celular do WhatsApp, use o código.</string>
     <string name="con_qrEx">QR de exemplo, não funciona</string>
     <string name="con_dica">Sem sinal\? O código vale por poucos minutos. Gere outro se passar do tempo.</string>
     <string name="est_conectado">Bot ligado</string>
@@ -352,4 +352,12 @@
     <string name="gr_membros">%1$s participantes</string>
     <string name="gr_interruptor">Bot no grupo %1$s</string>
     <string name="ck_grupos">Escolher os grupos</string>
+    <string name="con_gerarQr">Gerar QR</string>
+    <string name="con_p2qr">Escaneie o QR no outro celular</string>
+    <string name="con_qrMuda">O QR muda sozinho a cada poucos segundos. Se ele sumir, aguarde o próximo.</string>
+    <string name="con_qrExpirou">O QR venceu antes de ser lido. Gere outro.</string>
+    <string name="con_q1">Abra o WhatsApp no celular da sua conta.</string>
+    <string name="con_q2">Toque em Aparelhos conectados.</string>
+    <string name="con_q3">Toque em Conectar um aparelho.</string>
+    <string name="con_q4">Aponte a câmera para o QR desta tela.</string>
 </resources>

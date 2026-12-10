@@ -53,13 +53,10 @@
  "con.q2": "Toque em Aparelhos conectados.",
  "con.q3": "Toque em Conectar um aparelho.",
  "con.q4": "Aponte a câmera para o QR desta tela.",
- "nav.apoiar": "Apoiar",
- "aj.plano": "Apoiar o BotCraft",
- "aj.planoD": "O app é grátis. Ajude com uma doação.",
  "ap.h": "O BotCraft é grátis",
- "ap.d": "Sem assinatura, sem limite e sem anúncio. Se ele te ajudou, uma doação paga as horas de desenvolvimento e mantém o app vivo.",
- "ap.b": "Apoiar com uma doação",
- "ap.breve": "O link de doação ainda não foi definido.",
- "ap.uso": "Doar é opcional e não muda nada no que o bot faz. O valor vai para manter e melhorar o app.",
- "ap.risco": "Lembrete: o app usa uma conexão não oficial com o WhatsApp, e o número pode ser bloqueado. A doação não muda esse risco."
+ "ap.d": "Sem assinatura, sem limite e sem anúncio. Se ele te ajudou, uma doação por Pix mantém o app vivo.",
+ "ap.uso": "Doar é opcional e não muda nada no que o bot faz. O app usa uma conexão não oficial com o WhatsApp, e a doação não muda o risco de bloqueio do número.",
+ "ap.pix": "Chave Pix (aleatória)",
+ "ap.copiar": "Copiar chave Pix",
+ "ap.copiada": "Chave copiada. Obrigado!"
 }

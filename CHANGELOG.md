@@ -2,7 +2,9 @@
 
 ## [0.6.0] - 2026-12-10
 ### Alterado
-- O app é grátis e vive de doações: a aba "Plano" (teste, Pro, preço) virou "Apoiar", sem limite, teste ou assinatura. O botão de doação fica desligado até o link ser definido em `LINK_APOIO` (`ui/Apoiar.kt`).
+- O app é grátis e vive de doações: o bloco "O BotCraft é grátis", com a chave Pix e o botão de copiar, fica no topo dos Ajustes. Saiu a aba "Plano" (teste, Pro, preço), e a barra de baixo tem 3 abas.
+### Removido
+- O grupo "Conta" dos Ajustes (e-mail e plano), que não tinha função.
 
 ## [0.5.0] - 2026-12-10
 ### Adicionado

@@ -5,14 +5,14 @@ Bot de WhatsApp que roda no celular de quem usa, com o número da própria pesso
 Não afiliado ao WhatsApp nem à Meta.
 
 ## Estrutura
-- `app/`: app Android (Kotlin, Jetpack Compose, Material 3), interface da direção D do protótipo: boas-vindas e risco, conectar por código, início com estado e checklist, comandos, menu com prévia e arrastar seções, apoiar (o app é grátis e recebe doações) e ajustes. Quatro temas: cobalto e verde, claro e escuro.
+- `app/`: app Android (Kotlin, Jetpack Compose, Material 3), interface da direção D do protótipo: boas-vindas e risco, conectar por código, início com estado e checklist, comandos, menu com prévia e arrastar seções, e ajustes (com o bloco de doação no topo). Quatro temas: cobalto e verde, claro e escuro.
 - `engine/`: motor do bot (Node 24 embutido com Baileys), usado pelo app.
 - `prototipo/`: protótipo HTML da interface (referência de design).
 - `spike/`: teste de viabilidade do Node com Baileys no Android.
 - `tools/gerar-textos.cjs`: gera `strings.xml` a partir dos textos do protótipo.
 
 ## Apoio
-O app é grátis, sem teste, limite ou assinatura. A aba Apoiar leva à página de doação definida em `LINK_APOIO` (`app/src/main/java/studio/botcraft/ui/Apoiar.kt`); enquanto estiver vazio, o botão fica desligado.
+O app é grátis, sem teste, limite ou assinatura. O bloco no topo dos Ajustes mostra a chave Pix (`CHAVE_PIX` em `app/src/main/java/studio/botcraft/ui/Apoiar.kt`) com botão de copiar.
 
 ## Conectar
 Duas formas, em abas na tela Conectar: **Código** (digita o número e o código de 8 caracteres no WhatsApp do mesmo celular) e **QR** (para a conta que está em outro celular: o app mostra o QR do WhatsApp, que o Node renova em `estado.json`, e o outro aparelho escaneia em Aparelhos conectados). O QR é desenhado com a biblioteca zxing (só o gerador). A fonte do app é a Nunito (`licencas/Nunito-OFL.txt`).

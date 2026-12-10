@@ -92,7 +92,7 @@
     <string name="c_fsa">Seperti !sa, tetapi meregangkan video jadi 1:1.</string>
     <string name="c_csa">Seperti !sa, tetapi memotong video jadi 1:1.</string>
     <string name="c_midia">Mengambil foto atau video dari stiker.</string>
-    <string name="c_dl">Mengunduh video dari tautan YouTube, TikTok, atau X: !dl tautan.</string>
+    <string name="c_dl">Mengunduh video dari tautan YouTube, TikTok, X, Reddit, atau Instagram: !dl tautan.</string>
     <string name="c_t">Menyalin audio yang dibalas menjadi teks, di ponsel Anda sendiri, dalam bahasa bot.</string>
     <string name="c_traduzir">Menerjemahkan pesan yang dibalas ke bahasa bot. Contoh: !tr en untuk bahasa Inggris.</string>
     <string name="c_menu">Menampilkan menu perintah grup.</string>
@@ -334,7 +334,7 @@
     <string name="m_fsa">Stiker animasi diregangkan ke 1:1</string>
     <string name="m_csa">Stiker animasi dipotong ke 1:1</string>
     <string name="m_midia">Stiker jadi foto atau video</string>
-    <string name="m_dl">Unduh video YouTube, TikTok atau X</string>
+    <string name="m_dl">Unduh video YouTube, TikTok, X, Reddit atau Instagram</string>
     <string name="m_t">Ubah audio jadi teks</string>
     <string name="m_traduzir">Terjemahkan pesan yang dibalas</string>
     <string name="m_menu">Tampilkan menu ini</string>

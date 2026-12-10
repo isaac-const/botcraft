@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0] - 2026-12-10
+### Adicionado
+- `!dl` agora baixa de Instagram (reels e vídeos públicos) e de Reddit (vídeos e GIFs). No Reddit o vídeo e o áudio vêm separados, e o celular junta os dois num MP4 só, sem recodificar.
+- Mensagens novas para post sem vídeo, link não encontrado e post privado do Instagram, nos dez idiomas.
+### Observações
+- Instagram: só posts públicos e depende da página de incorporação do site, que pode mudar. Stories e contas privadas não funcionam.
+
 ## [0.11.1] - 2026-12-10
 ### Alterado
 - O `!menu` mostra cada comando entre crases (`!s`) seguido de uma descrição curta depois de um traço, no idioma do bot. A prévia do app segue o mesmo formato.

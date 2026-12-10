@@ -92,7 +92,7 @@
     <string name="c_fsa">Same as !sa, but stretches the video to 1:1.</string>
     <string name="c_csa">Same as !sa, but crops the video to 1:1.</string>
     <string name="c_midia">Extracts the photo or video from a sticker.</string>
-    <string name="c_dl">Downloads the video from a YouTube, TikTok or X link: !dl link.</string>
+    <string name="c_dl">Downloads the video from a YouTube, TikTok, X, Reddit or Instagram link: !dl link.</string>
     <string name="c_t">Transcribes the quoted audio to text, on your own phone, in the bot\'s language.</string>
     <string name="c_traduzir">Translates the quoted message into the bot\'s language. E.g. !tr es for Spanish.</string>
     <string name="c_menu">Shows the group\'s command menu.</string>
@@ -334,7 +334,7 @@
     <string name="m_fsa">Animated sticker stretched to 1:1</string>
     <string name="m_csa">Animated sticker cropped to 1:1</string>
     <string name="m_midia">Sticker back to photo or video</string>
-    <string name="m_dl">Downloads video from YouTube, TikTok or X</string>
+    <string name="m_dl">Downloads video from YouTube, TikTok, X, Reddit or Instagram</string>
     <string name="m_t">Transcribes an audio to text</string>
     <string name="m_traduzir">Translates the quoted message</string>
     <string name="m_menu">Shows this menu</string>

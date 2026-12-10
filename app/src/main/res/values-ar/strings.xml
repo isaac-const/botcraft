@@ -92,7 +92,7 @@
     <string name="c_fsa">مثل !sa لكنه يمدّد الفيديو إلى 1:1.</string>
     <string name="c_csa">مثل !sa لكنه يقصّ الفيديو إلى 1:1.</string>
     <string name="c_midia">يستخرج الصورة أو الفيديو من ملصق.</string>
-    <string name="c_dl">ينزّل الفيديو من رابط YouTube أو TikTok أو X: !dl الرابط.</string>
+    <string name="c_dl">ينزّل الفيديو من رابط YouTube أو TikTok أو X أو Reddit أو Instagram: !dl الرابط.</string>
     <string name="c_t">يحوّل الرسالة الصوتية المحددة إلى نص على هاتفك نفسه، بلغة البوت.</string>
     <string name="c_traduzir">يترجم الرسالة المحددة إلى لغة البوت. مثال: !tr en للإنجليزية.</string>
     <string name="c_menu">يعرض قائمة أوامر المجموعة.</string>
@@ -320,7 +320,7 @@
     <string name="m_fsa">ملصق متحرك ممدّد إلى 1:1</string>
     <string name="m_csa">ملصق متحرك مقصوص إلى 1:1</string>
     <string name="m_midia">الملصق يعود صورة أو فيديو</string>
-    <string name="m_dl">تنزيل فيديو من YouTube أو TikTok أو X</string>
+    <string name="m_dl">تنزيل فيديو من YouTube أو TikTok أو X أو Reddit أو Instagram</string>
     <string name="m_t">تحويل رسالة صوتية إلى نص</string>
     <string name="m_traduzir">ترجمة الرسالة المحددة</string>
     <string name="m_menu">عرض هذه القائمة</string>

@@ -92,7 +92,7 @@
     <string name="c_fsa">Как !sa, но растягивает видео до 1:1.</string>
     <string name="c_csa">Как !sa, но обрезает видео до 1:1.</string>
     <string name="c_midia">Достаёт фото или видео из стикера.</string>
-    <string name="c_dl">Скачивает видео по ссылке YouTube, TikTok или X: !dl ссылка.</string>
+    <string name="c_dl">Скачивает видео по ссылке YouTube, TikTok, X, Reddit или Instagram: !dl ссылка.</string>
     <string name="c_t">Превращает выбранное аудио в текст прямо на вашем телефоне, на языке бота.</string>
     <string name="c_traduzir">Переводит выбранное сообщение на язык бота. Напр.: !tr en для английского.</string>
     <string name="c_menu">Показывает меню команд группы.</string>
@@ -320,7 +320,7 @@
     <string name="m_fsa">Анимированный стикер, растянутый до 1:1</string>
     <string name="m_csa">Анимированный стикер, обрезанный до 1:1</string>
     <string name="m_midia">Стикер обратно в фото или видео</string>
-    <string name="m_dl">Скачивает видео с YouTube, TikTok или X</string>
+    <string name="m_dl">Скачивает видео с YouTube, TikTok, X, Reddit или Instagram</string>
     <string name="m_t">Расшифровывает аудио в текст</string>
     <string name="m_traduzir">Переводит выбранное сообщение</string>
     <string name="m_menu">Показывает это меню</string>

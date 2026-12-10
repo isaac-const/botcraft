@@ -93,7 +93,7 @@ module.exports = (env) => {
       if (!p) return false;
       await enviar(c.jid, { image: p }, { quoted: c.msg }); return true;
     },
-    // !dl: baixa o vídeo de um link (YouTube, TikTok ou X) e manda no chat.
+    // !dl: baixa o vídeo de um link (YouTube, TikTok, X, Reddit ou Instagram) e manda no chat.
     async dl(c) {
       const m = c.msg.message, q = (m.extendedTextMessage?.contextInfo || m.imageMessage?.contextInfo || m.videoMessage?.contextInfo)?.quotedMessage;
       const url = achaLink(c.args) || achaLink(q?.conversation || q?.extendedTextMessage?.text || q?.imageMessage?.caption || q?.videoMessage?.caption);
@@ -101,7 +101,21 @@ module.exports = (env) => {
       const reagir = (t) => sock().sendMessage(c.jid, { react: { text: t, key: c.msg.key } }).catch(() => {});
       await reagir('⏳');
       try {
-        const r = await baixarLink(url, log);
+        const r = await baixarLink(url, log, async (video, audio) => { // Reddit: o celular junta vídeo e áudio
+          const id = Date.now() + '-' + Math.random().toString(36).slice(2, 6), tmp = path.join(work, 'tmp'), sai = path.join(work, 'out');
+          fs.mkdirSync(tmp, { recursive: true });
+          const pv = path.join(tmp, id + '-v.bin'), pa = path.join(tmp, id + '-a.bin'), ent = path.join(work, 'in');
+          fs.writeFileSync(pv, video); fs.writeFileSync(pa, audio);
+          fs.writeFileSync(path.join(ent, id + '.part'), pv + '\n' + pa); fs.renameSync(path.join(ent, id + '.part'), path.join(ent, id + '.mux'));
+          try {
+            for (let i = 0; i < 120; i++) { // até 2 minutos
+              await sleep(500);
+              if (fs.existsSync(path.join(sai, id + '.mp4'))) return fs.readFileSync(path.join(sai, id + '.mp4'));
+              if (fs.existsSync(path.join(sai, id + '.err'))) throw new Error(fs.readFileSync(path.join(sai, id + '.err'), 'utf8'));
+            }
+            throw new Error('demorou demais');
+          } finally { for (const f of [pv, pa, path.join(sai, id + '.mp4'), path.join(sai, id + '.err')]) try { fs.unlinkSync(f); } catch {} }
+        });
         const grande = r.buffer.length > 15 * 1024 * 1024; // o WhatsApp recusa vídeo comum acima de uns 16 MB: vai como documento
         if (grande) await enviar(c.jid, { document: r.buffer, mimetype: 'video/mp4', fileName: r.nome, caption: r.titulo.slice(0, 200) }, { quoted: c.msg });
         else await enviar(c.jid, { video: r.buffer, mimetype: 'video/mp4', caption: r.titulo.slice(0, 200) }, { quoted: c.msg });

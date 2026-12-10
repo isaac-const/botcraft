@@ -91,9 +91,8 @@ class VideoFigurinha(private val dir: File) {
         val fixo = pcm.copyOf(alvo) // corta ou completa com silêncio
         val fmt = MediaFormat.createAudioFormat("audio/opus", 48000, 1).apply { setInteger(MediaFormat.KEY_BIT_RATE, 32000) }
         val enc = MediaCodec.createEncoderByType("audio/opus"); enc.configure(fmt, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE); enc.start()
-        val mux = MediaMuxer(saida.path, MediaMuxer.OutputFormat.MUXER_OUTPUT_OGG)
         var faixa = -1; var pos = 0; var entradaFim = false; var fim = false; val info = MediaCodec.BufferInfo()
-        var csd: ByteBuffer? = null
+        val pacotes = ArrayList<ByteArray>()
         try {
             while (!fim) {
                 if (!entradaFim) {
@@ -110,21 +109,22 @@ class VideoFigurinha(private val dir: File) {
                 }
                 val o = enc.dequeueOutputBuffer(info, 10_000)
                 when {
-                    o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> { faixa = mux.addTrack(enc.outputFormat); mux.start() }
+                    o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> faixa = 0
                     o >= 0 -> {
                         val b = enc.getOutputBuffer(o)!!
-                        if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0) info.size = 0
-                        if (info.size > 0 && faixa >= 0) { b.position(info.offset); b.limit(info.offset + info.size); mux.writeSampleData(faixa, b, info) }
+                        if (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG == 0 && info.size > 0) {
+                            b.position(info.offset); b.limit(info.offset + info.size)
+                            pacotes.add(ByteArray(info.size).also { b.get(it) })
+                        }
                         enc.releaseOutputBuffer(o, false)
                         if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) fim = true
                     }
                 }
             }
-        } finally {
-            runCatching { enc.stop() }; enc.release()
-            runCatching { if (faixa >= 0) mux.stop() }; mux.release()
-        }
-        return faixa >= 0 && saida.length() > 0
+        } finally { runCatching { enc.stop() }; enc.release() }
+        if (pacotes.isEmpty()) return false
+        saida.writeBytes(OggOpus.montar(pacotes, fixo.size))
+        return true
     }
 
     /** PCM mono 48 kHz do começo do vídeo (até [durMs]); null se não há trilha de áudio. */
@@ -168,6 +168,46 @@ class VideoFigurinha(private val dir: File) {
             }
         } finally { runCatching { dec.stop() }; dec.release(); ex.release() }
         return saida.toShortArray()
+    }
+}
+
+/** Empacota pacotes Opus (20 ms, 48 kHz, mono) em Ogg do jeito do ffmpeg: cabeçalhos, até 50 pacotes por página e a última página marcada como fim.
+ *  O MediaMuxer do Android deixa o arquivo sem a marca de fim, e o WhatsApp pode recusar o áudio da figurinha por isso. */
+object OggOpus {
+    private const val PRE_SKIP = 312
+    private val tabela = IntArray(256) { var r = it shl 24; repeat(8) { r = if (r and 0x80000000.toInt() != 0) (r shl 1) xor 0x04C11DB7 else r shl 1 }; r }
+    private fun crc(d: ByteArray): Int { var c = 0; for (b in d) c = (c shl 8) xor tabela[((c ushr 24) xor (b.toInt() and 0xff)) and 0xff]; return c }
+    private fun le(n: Long, bytes: Int) = ByteArray(bytes) { ((n shr (8 * it)) and 0xff).toByte() }
+
+    private fun pagina(flags: Int, granulo: Long, serie: Int, seq: Int, pacotes: List<ByteArray>): ByteArray {
+        val segs = ArrayList<Int>()
+        for (p in pacotes) { var r = p.size; while (r >= 255) { segs.add(255); r -= 255 }; segs.add(r) }
+        val corpo = java.io.ByteArrayOutputStream(); for (p in pacotes) corpo.write(p)
+        val cab = java.io.ByteArrayOutputStream()
+        cab.write("OggS".toByteArray()); cab.write(0); cab.write(flags); cab.write(le(granulo, 8)); cab.write(le(serie.toLong(), 4)); cab.write(le(seq.toLong(), 4))
+        cab.write(ByteArray(4)); cab.write(segs.size); for (x in segs) cab.write(x)
+        val todo = cab.toByteArray() + corpo.toByteArray()
+        System.arraycopy(le(crc(todo).toLong(), 4), 0, todo, 22, 4)
+        return todo
+    }
+
+    /** [amostras] = total de amostras de 48 kHz de áudio de verdade (sem o preenchimento do codificador). */
+    fun montar(pacotes: List<ByteArray>, amostras: Int): ByteArray {
+        val serie = 0x42436674; val saida = java.io.ByteArrayOutputStream(); var seq = 0
+        val cabeca = "OpusHead".toByteArray() + byteArrayOf(1, 1) + le(PRE_SKIP.toLong(), 2) + le(48000, 4) + le(0, 2) + byteArrayOf(0)
+        saida.write(pagina(2, 0, serie, seq++, listOf(cabeca)))
+        val tags = "OpusTags".toByteArray() + le(7, 4) + "libopus".toByteArray() + le(0, 4)
+        saida.write(pagina(0, 0, serie, seq++, listOf(tags)))
+        val fimGranulo = amostras.toLong() + PRE_SKIP
+        var i = 0
+        while (i < pacotes.size) {
+            val grupo = ArrayList<ByteArray>(); var segs = 0
+            while (i < pacotes.size && grupo.size < 50) { val s = pacotes[i].size / 255 + 1; if (segs + s > 255) break; grupo.add(pacotes[i]); segs += s; i++ }
+            val ultima = i >= pacotes.size
+            val granulo = if (ultima) minOf(fimGranulo, i * 960L) else i * 960L
+            saida.write(pagina(if (ultima) 4 else 0, granulo, serie, seq++, grupo))
+        }
+        return saida.toByteArray()
     }
 }
 

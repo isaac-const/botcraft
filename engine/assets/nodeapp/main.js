@@ -48,13 +48,47 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   const ligarGrupo = (jid, on) => { db.d.ativos ??= {}; if (on) db.d.ativos[jid] = true; else delete db.d.ativos[jid]; db.agora(); salvarGrupos(); };
   // Prank: lista as pessoas de um grupo e manda uma resposta citando uma mensagem que a pessoa nunca escreveu.
   const gravar = (nome, obj) => { try { fs.writeFileSync(f(nome + '.tmp'), JSON.stringify(obj)); fs.renameSync(f(nome + '.tmp'), f(nome + '.json')); } catch {} };
+  // Contatos para a tela Prank: guardados dos eventos do WhatsApp (agenda, conversas, histórico) e de quem já falou com o bot.
+  // db.d.contatos: jid -> { n: nome, a: 1 se o nome vem da agenda do celular }
+  const ehPrivado = (jid) => /^\d{5,20}(:\d+)?@(s\.whatsapp\.net|lid)$/.test(jid || '');
+  const guardarContato = (jid, nome, agenda) => {
+    if (!ehPrivado(jid)) return;
+    jid = jid.replace(/:\d+@/, '@');
+    const c = (db.d.contatos ??= {});
+    const at = c[jid];
+    if (!at) { if (Object.keys(c).length > 5000) return; c[jid] = { n: nome || '', a: agenda && nome ? 1 : 0 }; db.salvar(); return; }
+    if (!nome || (at.a && !agenda) || at.n === nome) return;
+    at.n = nome; at.a = agenda ? 1 : 0; db.salvar();
+  };
+  const contatosDe = (lista) => { for (const c of lista || []) try {
+    const nome = c.name || c.verifiedName || c.notify || c.pushName || '';
+    guardarContato(c.id, nome, !!c.name);
+    if (c.lid) guardarContato(c.lid, nome, !!c.name);
+    if (c.phoneNumber) guardarContato(c.phoneNumber, nome, !!c.name);
+  } catch {} };
+  const chatsDe = (lista) => { for (const c of lista || []) try { guardarContato(c.id, c.name || c.displayName || '', false); } catch {} };
+  async function listaPrivados() {
+    const meu = ((sock?.user?.id || '').split(':')[0].split('@')[0]), meuLid = ((sock?.user?.lid || '').split(':')[0].split('@')[0]);
+    const mapa = new Map(); // chave = número (ou jid de @lid sem número) para juntar duplicados
+    for (const [jid, c] of Object.entries(db.d.contatos || {})) {
+      const id = jid.split('@')[0]; if (id === meu || id === meuLid || id === '0') continue;
+      let pn = jid;
+      if (jid.endsWith('@lid')) { try { pn = (await sock.signalRepository.lidMapping.getPNForLID(jid)) || jid; } catch {} }
+      pn = String(pn).replace(/:\d+@/, '@');
+      const num = pn.endsWith('@s.whatsapp.net') ? pn.split('@')[0] : '';
+      const nome = c.n || (db.d.nomes || {})[jid] || (db.d.privados || {})[jid] || '';
+      const ant = mapa.get(pn);
+      if (!ant || (!ant.nome && nome) || (nome && c.a && !ant.agenda)) mapa.set(pn, { jid: pn, nome: nome || (num ? '+' + num : 'Sem nome'), numero: num ? '+' + num : '', agenda: !!c.a, admin: false, tem: !!nome });
+    }
+    for (const [jid, nome] of Object.entries(db.d.privados || {})) { // quem falou com o bot antes de existir a lista de contatos
+      const pn = jid.replace(/:\d+@/, '@'); if (!mapa.has(pn) && ![...mapa.values()].some((x) => x.jid === pn)) mapa.set(pn, { jid: pn, nome, numero: pn.endsWith('@s.whatsapp.net') ? '+' + pn.split('@')[0] : '', agenda: false, admin: false, tem: true });
+    }
+    return [...mapa.values()].sort((a, b) => (b.tem - a.tem) || a.nome.localeCompare(b.nome, 'pt')).map(({ jid, nome, numero, agenda, admin }) => ({ jid, nome, numero, agenda, admin }));
+  }
   async function prankParticipantes(grupo) {
     try {
       if (!sock || est.estado !== 'conectado') throw new Error('desconectado');
-      if (grupo === 'privado') { // conversa privada: quem já falou com o número (nome guardado) e o próprio contato
-        const l = Object.entries(db.d.privados || {}).map(([jid, nome]) => ({ jid, nome, admin: false })).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
-        return gravar('prank-participantes', { grupo, t: Date.now(), participantes: l });
-      }
+      if (grupo === 'privado') return gravar('prank-participantes', { grupo, t: Date.now(), participantes: await listaPrivados() });
       const meta = await sock.groupMetadata(grupo), nomes = db.d.nomes || {};
       const lista = (meta.participants || []).map((p) => {
         const numero = (p.phoneNumber || (p.id.endsWith('@s.whatsapp.net') ? p.id : '')).split('@')[0].split(':')[0];
@@ -62,6 +96,15 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
       }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
       gravar('prank-participantes', { grupo, t: Date.now(), participantes: lista });
     } catch (e) { log('prank participantes falhou: ' + e.message); gravar('prank-participantes', { grupo, t: Date.now(), participantes: [], erro: e.message }); }
+  }
+  // Pede ao WhatsApp a agenda de contatos (uma vez por dia): é de onde vêm os nomes e as conversas antigas.
+  async function sincronizarContatos(s) {
+    try {
+      if (s !== sock || Date.now() - (db.d.contatosEm || 0) < 24 * 3600e3) return;
+      db.d.contatosEm = Date.now(); db.agora();
+      await s.resyncAppState(B.ALL_WA_PATCH_NAMES || ['critical_block', 'critical_unblock_low', 'regular_high', 'regular_low', 'regular'], true);
+      log('contatos sincronizados: ' + Object.keys(db.d.contatos || {}).length);
+    } catch (e) { log('sincronizar contatos falhou: ' + e.message); db.d.contatosEm = 0; }
   }
   async function prankEnviar(p) {
     try {
@@ -97,6 +140,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
 
   // Nomes (pushName) de quem escreve nos grupos, para a tela Prank mostrar nomes em vez de números.
   const guardarNome = (msg) => {
+    if (!msg.key.participant && ehPrivado(msg.key.remoteJid)) guardarContato(msg.key.remoteJid, msg.key.fromMe ? '' : msg.pushName, false);
     const jid = msg.key.participant || (msg.key.remoteJid?.endsWith('@s.whatsapp.net') ? msg.key.remoteJid : null), nome = msg.pushName;
     if (!jid || !nome || msg.key.fromMe) return;
     if (!msg.key.participant && /@(s\.whatsapp\.net|lid)$/.test(msg.key.remoteJid || '')) { db.d.privados ??= {}; if (db.d.privados[jid] !== nome) { if (Object.keys(db.d.privados).length > 500) db.d.privados = {}; db.d.privados[jid] = nome; db.salvar(); } }
@@ -148,12 +192,17 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
     sock = s; abrindo = false; prontoParaCodigo = false; reabrir = false;
     s.ev.on('creds.update', async () => { await auth.saveCreds(); est.registrado = !!auth.state.creds.registered; salvar(); });
     s.ev.on('messages.upsert', aoReceber);
+    s.ev.on('contacts.upsert', (l) => contatosDe(l));
+    s.ev.on('contacts.update', (l) => contatosDe(l));
+    s.ev.on('chats.upsert', chatsDe);
+    s.ev.on('chats.update', chatsDe);
+    s.ev.on('messaging-history.set', (h) => { contatosDe(h.contacts); chatsDe(h.chats); });
     s.ev.on('groups.upsert', () => setTimeout(() => buscarGrupos(false), 5000));
     s.ev.on('connection.update', async (u) => {
       if (s !== sock) return;
       if (u.qr) { prontoParaCodigo = true; if (pedidoQr) poe({ qr: u.qr, estado: 'conectando', erro: null }); }
       if (u.connection === 'connecting') poe({ estado: tentativas > 0 ? 'reconectando' : 'conectando' });
-      if (u.connection === 'open') { tentativas = 0; pedidoCodigo = null; pedidoQr = false; poe({ estado: 'conectado', codigo: null, qr: null, erro: null, registrado: true, numero: '+' + (s.user?.id || '').split(':')[0].split('@')[0].replace(/\d(?=\d{4})/g, '•') }); log('conectado'); setTimeout(() => buscarGrupos(true), 4000); }
+      if (u.connection === 'open') { tentativas = 0; pedidoCodigo = null; pedidoQr = false; poe({ estado: 'conectado', codigo: null, qr: null, erro: null, registrado: true, numero: '+' + (s.user?.id || '').split(':')[0].split('@')[0].replace(/\d(?=\d{4})/g, '•') }); log('conectado'); setTimeout(() => buscarGrupos(true), 4000); setTimeout(() => sincronizarContatos(s), 9000); }
       if (u.connection === 'close') {
         sock = null; const c = u.lastDisconnect?.error?.output?.statusCode; log('fechou ' + c);
         if (c === B.DisconnectReason.loggedOut) { const estava = est.registrado; await limparSessao(); pedidoCodigo = null; poe(estava ? { estado: 'expirada', codigo: null, numero: null } : { estado: 'desconectado', codigo: null, erro: 'codigo' }); return; }

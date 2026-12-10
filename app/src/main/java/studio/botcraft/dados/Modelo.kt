@@ -35,4 +35,4 @@ data class GrupoWa(val id: String, val nome: String, val membros: Int, val ativo
 enum class EstadoBot { CONECTADO, CONECTANDO, RECONECTANDO, DESCONECTADO, EXPIRADA, RECUSADA, PAUSADO }
 
 /** Pessoa de um grupo, para a tela Prank. [nome] vem do que ela já escreveu nos grupos (ou do número). */
-data class ParticipanteWa(val jid: String, val nome: String, val admin: Boolean)
+data class ParticipanteWa(val jid: String, val nome: String, val admin: Boolean, val numero: String = "")

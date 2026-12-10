@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -36,15 +37,12 @@ fun TelaPrank(l: Loja, aoMensagem: (String) -> Unit) {
     var resposta by rememberSaveable { mutableStateOf("") }
     var confirmar by remember { mutableStateOf(false) }
     var pedido by remember { mutableStateOf<String?>(null) }
-    var numero by rememberSaveable { mutableStateOf("") }
     val privado = grupoId == PRIVADO
     val grupo = grupos.firstOrNull { it.id == grupoId }
     val nomeConversa = if (privado) t("pr.privado") else grupo?.nome
     val pessoas = part?.takeIf { it.first == grupoId }?.second.orEmpty()
-    // Na conversa privada dá para digitar um número (DDD + número; sem o código do país, entra o 55).
-    val digitos = numero.filter { it.isDigit() }
-    val jidNumero = if (privado && digitos.length in 10..13) (if (digitos.length <= 11) "55$digitos" else digitos) + "@s.whatsapp.net" else null
-    val pessoa = if (jidNumero != null) studio.botcraft.dados.ParticipanteWa(jidNumero, "+" + jidNumero.substringBefore('@'), false) else pessoas.firstOrNull { it.jid == pessoaJid }
+    // Na conversa privada a pessoa pode ser um número digitado (fora da lista): vira um jid e entra como "pessoa".
+    val pessoa = pessoas.firstOrNull { it.jid == pessoaJid } ?: pessoaJid?.takeIf { privado }?.let { studio.botcraft.dados.ParticipanteWa(it, "+" + it.substringBefore('@'), false, "+" + it.substringBefore('@')) }
     val pronto = (grupo != null || privado) && pessoa != null && falsa.isNotBlank() && resposta.isNotBlank() && estado == EstadoBot.CONECTADO
     val ok = t("pr.enviado"); val falhou = t("pr.falhou")
 
@@ -64,19 +62,13 @@ fun TelaPrank(l: Loja, aoMensagem: (String) -> Unit) {
         if (estado != EstadoBot.CONECTADO) Aviso(t("gr.botOff"))
 
         Seletor(t("pr.grupo"), nomeConversa ?: "", t("pr.escolherGrupo"), Icons.Rounded.Groups, listOf(PRIVADO to t("pr.privado")) + grupos.map { it.id to it.nome }, grupoId) { id ->
-            if (id != grupoId) { grupoId = id; pessoaJid = null; numero = ""; l.real.pedirParticipantes(id) }
+            if (id != grupoId) { grupoId = id; pessoaJid = null; l.real.pedirParticipantes(id) }
         }
         if (grupo != null || privado) {
             val carregando = pessoas.isEmpty() && !partErro && part?.first != grupoId
-            Seletor(t("pr.pessoa"), pessoa?.nome ?: "", if (carregando) t("pr.carregando") else t("pr.escolherPessoa"), Icons.Rounded.Person,
-                pessoas.map { it.jid to (if (it.admin) it.nome + " · " + t("pr.admin") else it.nome) }, pessoaJid, habilitado = pessoas.isNotEmpty()) { pessoaJid = it; numero = "" }
+            SeletorPessoa(pessoa?.nome ?: "", if (carregando) t("pr.carregando") else t("pr.escolherPessoa"), pessoas, pessoaJid, privado, habilitado = privado || pessoas.isNotEmpty()) { pessoaJid = it }
             if (partErro) Aviso(t("pr.erroPessoas"))
-            if (privado) {
-                if (pessoas.isEmpty() && !carregando) Text(t("pr.semContatos"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
-                OutlinedTextField(numero, { numero = it.filter { c -> c.isDigit() || c in "+ ()-" }.take(20); if (numero.isNotBlank()) pessoaJid = null }, Modifier.fillMaxWidth(),
-                    label = { Text(t("pr.numero")) }, placeholder = { Text(t("pr.numeroEx")) }, singleLine = true, shape = RoundedCornerShape(28.dp), leadingIcon = { Icon(Icons.Rounded.Phone, null) },
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Phone))
-            }
+            if (privado && pessoas.isEmpty() && !carregando) Text(t("pr.semContatos"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
         }
         OutlinedTextField(falsa, { if (it.length <= 500) falsa = it }, Modifier.fillMaxWidth(), label = { Text(t("pr.falsa")) }, placeholder = { Text(t("pr.falsaEx")) },
             minLines = 2, shape = RoundedCornerShape(20.dp), supportingText = { Text("${falsa.length}/500") })
@@ -115,17 +107,23 @@ private fun Previa(nome: String, falsa: String, resposta: String) {
     }
 }
 
-/** Campo que abre uma lista com busca para escolher um item (os grupos podem ser dezenas). */
+/** Campo (só leitura) que abre uma janela de escolha ao tocar. */
 @Composable
-private fun Seletor(rotulo: String, valor: String, dica: String, icone: androidx.compose.ui.graphics.vector.ImageVector, itens: List<Pair<String, String>>, escolhido: String?, habilitado: Boolean = true, aoEscolher: (String) -> Unit) {
-    var aberto by remember { mutableStateOf(false) }
+private fun CampoSeletor(rotulo: String, valor: String, dica: String, icone: androidx.compose.ui.graphics.vector.ImageVector, habilitado: Boolean, aoAbrir: () -> Unit) {
     Box {
         OutlinedTextField(valor, {}, Modifier.fillMaxWidth(), readOnly = true, enabled = false, label = { Text(rotulo) }, placeholder = { Text(dica) },
             leadingIcon = { Icon(icone, null) }, trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) }, singleLine = true, shape = RoundedCornerShape(28.dp),
             colors = OutlinedTextFieldDefaults.colors(disabledTextColor = MaterialTheme.colorScheme.onSurface, disabledBorderColor = MaterialTheme.colorScheme.outline, disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 disabledLeadingIconColor = MaterialTheme.colorScheme.onSurfaceVariant, disabledTrailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant, disabledPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant))
-        Box(Modifier.matchParentSize().clip(RoundedCornerShape(28.dp)).then(if (habilitado) Modifier.clickable { aberto = true } else Modifier))
+        Box(Modifier.matchParentSize().clip(RoundedCornerShape(28.dp)).then(if (habilitado) Modifier.clickable { aoAbrir() } else Modifier))
     }
+}
+
+/** Campo que abre uma lista com busca para escolher um item (os grupos podem ser dezenas). */
+@Composable
+private fun Seletor(rotulo: String, valor: String, dica: String, icone: androidx.compose.ui.graphics.vector.ImageVector, itens: List<Pair<String, String>>, escolhido: String?, habilitado: Boolean = true, aoEscolher: (String) -> Unit) {
+    var aberto by remember { mutableStateOf(false) }
+    CampoSeletor(rotulo, valor, dica, icone, habilitado) { aberto = true }
     if (aberto) {
         var busca by remember { mutableStateOf("") }
         val lista = itens.filter { busca.isBlank() || it.second.contains(busca, true) }
@@ -144,4 +142,54 @@ private fun Seletor(rotulo: String, valor: String, dica: String, icone: androidx
                 }
             })
     }
+}
+
+/** Número digitado vira jid do WhatsApp: DDD + número (10 a 11 dígitos) entra com o 55; com código do país (12 a 13), vale como está. */
+private fun jidDoNumero(texto: String): String? {
+    val d = texto.filter { it.isDigit() }
+    if (d.length !in 10..13) return null
+    return (if (d.length <= 11) "55$d" else d) + "@s.whatsapp.net"
+}
+
+/** Escolha de pessoa: busca por nome ou número, avatar com a inicial e, no privado, a opção de usar um número digitado. */
+@Composable
+private fun SeletorPessoa(valor: String, dica: String, pessoas: List<studio.botcraft.dados.ParticipanteWa>, escolhido: String?, privado: Boolean, habilitado: Boolean, aoEscolher: (String) -> Unit) {
+    val m = MaterialTheme.colorScheme
+    var aberto by remember { mutableStateOf(false) }
+    CampoSeletor(t("pr.pessoa"), valor, dica, Icons.Rounded.Person, habilitado) { aberto = true }
+    if (!aberto) return
+    var busca by remember { mutableStateOf("") }
+    val digitos = busca.filter { it.isDigit() }
+    val lista = pessoas.filter { busca.isBlank() || it.nome.contains(busca, true) || (digitos.length >= 3 && it.jid.substringBefore('@').contains(digitos)) }
+    val jidNumero = if (privado) jidDoNumero(busca)?.takeIf { j -> pessoas.none { it.jid == j } } else null
+    AlertDialog({ aberto = false }, title = { Text(t("pr.pessoa")) }, confirmButton = { TextButton({ aberto = false }) { Text(t("fechar")) } },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(busca, { busca = it.take(40) }, Modifier.fillMaxWidth(), placeholder = { Text(t("pr.buscaPessoa")) }, leadingIcon = { Icon(Icons.Rounded.Search, null) }, singleLine = true, shape = RoundedCornerShape(28.dp))
+                LazyColumn(Modifier.heightIn(max = 380.dp)) {
+                    if (jidNumero != null) item(key = "numero") {
+                        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable { aoEscolher(jidNumero); aberto = false }.padding(vertical = 10.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Box(Modifier.size(40.dp).clip(CircleShape).background(m.primary), contentAlignment = Alignment.Center) { Icon(Icons.Rounded.Dialpad, null, tint = m.onPrimary, modifier = Modifier.size(20.dp)) }
+                            Text(t("pr.usarNumero", "+" + jidNumero.substringBefore('@')), style = MaterialTheme.typography.bodyLarge, color = m.primary)
+                        }
+                    }
+                    items(lista, key = { it.jid }) { p ->
+                        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable { aoEscolher(p.jid); aberto = false }.padding(vertical = 10.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Box(Modifier.size(40.dp).clip(CircleShape).background(if (p.jid == escolhido) m.primary else m.primaryContainer), contentAlignment = Alignment.Center) {
+                                val ini = p.nome.firstOrNull { it.isLetterOrDigit() }
+                                if (ini != null && !p.nome.startsWith("+")) Text(ini.uppercase(), style = MaterialTheme.typography.titleMedium, color = if (p.jid == escolhido) m.onPrimary else m.onPrimaryContainer)
+                                else Icon(Icons.Rounded.Person, null, tint = if (p.jid == escolhido) m.onPrimary else m.onPrimaryContainer, modifier = Modifier.size(22.dp))
+                            }
+                            Column(Modifier.weight(1f)) {
+                                Text(p.nome, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                                val sub = listOfNotNull(p.numero.takeIf { it.isNotBlank() && it != p.nome }, t("pr.admin").takeIf { p.admin }).joinToString(" · ")
+                                if (sub.isNotBlank()) Text(sub, style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
+                            }
+                            if (p.jid == escolhido) Icon(Icons.Rounded.Check, null, tint = m.primary)
+                        }
+                    }
+                    if (lista.isEmpty() && jidNumero == null) item(key = "vazio") { Text(t(if (privado && busca.isBlank()) "pr.semContatos" else "pr.semResultado"), Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium, color = m.onSurfaceVariant) }
+                }
+            }
+        })
 }

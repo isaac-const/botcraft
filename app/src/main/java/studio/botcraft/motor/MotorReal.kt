@@ -51,7 +51,7 @@ class MotorReal(private val ctx: Context, escopo: CoroutineScope, private val sn
             partMod = f.lastModified()
             runCatching { JSONObject(f.readText()) }.getOrNull()?.let { j ->
                 val a = j.optJSONArray("participantes")
-                participantes.value = j.optString("grupo") to List(a?.length() ?: 0) { a!!.getJSONObject(it).let { o -> studio.botcraft.dados.ParticipanteWa(o.getString("jid"), o.optString("nome"), o.optBoolean("admin")) } }
+                participantes.value = j.optString("grupo") to List(a?.length() ?: 0) { a!!.getJSONObject(it).let { o -> studio.botcraft.dados.ParticipanteWa(o.getString("jid"), o.optString("nome"), o.optBoolean("admin"), o.optString("numero")) } }
                 participantesErro.value = !j.isNull("erro") && j.optString("erro").isNotEmpty()
             }
         }

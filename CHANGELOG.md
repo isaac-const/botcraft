@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.15.0] - 2026-12-10
+### Adicionado
+- Instalação da atualização direto pelo app: o botão "Atualizar agora" baixa o APK com barra de progresso, tamanho e velocidade, e abre a confirmação de instalação do Android. Na primeira vez o Android pede para liberar "Instalar apps desconhecidos" para o BotCraft; ao voltar, o download começa sozinho. Dá para cancelar, e há "Abrir no GitHub" se o download falhar.
+- Tela "Novidades das versões" (Ajustes e botão "Ver novidades" no aviso de atualização): histórico dos releases do GitHub, versão por versão, em seções Novidades, Melhorias, Correções e Avisos, com a versão instalada marcada. Fica guardado para abrir sem internet.
+- Prank: busca por nome ou número, avatar com a inicial e a opção "Usar o número ..." para digitar um número direto na busca.
+### Corrigido
+- Prank, conversa privada: a lista ficava quase vazia porque só mostrava quem tinha escrito depois do bot ligar. Agora ela usa os contatos e as conversas do WhatsApp (sincronizados ao conectar, no máximo uma vez por dia), junta o mesmo contato que aparece com número e com ID interno, e mostra o nome da agenda quando existe.
+- Os releases passam a seguir o formato de seções que a tela Novidades lê; os antigos foram padronizados.
+
 ## [0.14.1] - 2026-12-10
 ### Corrigido
 - Ao sair do app e voltar, a tela dizia "Bot desligado" com o bot ainda conectado, e o botão de ligar parecia não fazer nada. O app agora lê o estado real do bot e mostra "Conectando" na hora em que você liga.

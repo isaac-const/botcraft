@@ -32,6 +32,22 @@ class Loja(app: Application) : AndroidViewModel(app) {
     val nova = MutableStateFlow(Nova.de(arm.novaVersao))
     val ignorada = MutableStateFlow(arm.versaoIgnorada)
     val verificando = MutableStateFlow(false)
+    /** Instala a atualização por dentro do app (baixa o APK e entrega ao instalador do Android). */
+    val atualizador = studio.botcraft.dados.Atualizador(app)
+    init { viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { atualizador.limparAntigos(BuildConfig.VERSION_NAME) } }
+    /** Histórico de versões para a tela Novidades: o que está guardado aparece na hora e a internet atualiza. */
+    val historico = MutableStateFlow(studio.botcraft.dados.Versao.lista(arm.historico))
+    val carregandoHistorico = MutableStateFlow(false)
+    val erroHistorico = MutableStateFlow(false)
+    fun carregarHistorico() {
+        if (carregandoHistorico.value || real.demo) return
+        carregandoHistorico.value = true; erroHistorico.value = false
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            try { val l = Atualizacao.listar(); if (l.isNotEmpty()) { historico.value = l; arm.historico = studio.botcraft.dados.Versao.json(l) } }
+            catch (e: Exception) { erroHistorico.value = true }
+            carregandoHistorico.value = false
+        }
+    }
     /** Resultado da última verificação: "atual", "nova" ou "erro" (null = ainda não verificou nesta sessão). */
     val resultadoVerif = MutableStateFlow<String?>(null)
 

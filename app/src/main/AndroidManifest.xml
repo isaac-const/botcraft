@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application android:label="BotCraft Studio" android:icon="@mipmap/ic_launcher" android:allowBackup="false" android:supportsRtl="true" android:localeConfig="@xml/locales_config"
         android:theme="@style/Tema.BotCraft">
@@ -15,6 +16,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".motor.Reinicio" android:process=":reinicio" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <receiver android:name=".dados.ResultadoInstalacao" android:exported="false" />
         <service android:name=".motor.Servico" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Mantém a conexão do bot do próprio usuário ativa enquanto o app está em segundo plano" />

@@ -47,7 +47,8 @@ private fun Raiz(l: Loja, abrir: (String?) -> Unit, ir: (String) -> Unit, nada: 
         Linha(Icons.Rounded.Palette, t("aj.pers"), t("aj.d.app"), aoClicar = { abrir("app") })
         Linha(Icons.Rounded.SystemUpdate, t("up.verificar"),
             when { verif -> t("up.verificando"); res == "erro" -> t("up.erro"); temNova -> t("up.disponivel", nova!!.versao); res == "atual" -> t("up.atual", BuildConfig.VERSION_NAME); else -> t("up.sub", BuildConfig.VERSION_NAME) },
-            aviso = temNova, aoClicar = { if (temNova) uri.openUri(nova!!.apk ?: nova!!.link) else l.verificarAtualizacao(true) })
+            aviso = temNova, aoClicar = { if (temNova) ir("novidades") else l.verificarAtualizacao(true) })
+        Linha(Icons.Rounded.NewReleases, t("nv.linha"), t("nv.linhaD"), aoClicar = { ir("novidades") })
         Linha(Icons.Rounded.HelpOutline, t("aj.s.ajuda"), t("aj.d.ajuda"), aoClicar = { abrir("ajuda") })
         Linha(Icons.Rounded.Info, t("aj.s.sobre"), t("aj.d.sobre"), aoClicar = { abrir("sobre") })
         Linha(Icons.Rounded.WarningAmber, t("aj.s.risco"), perigo = true, aoClicar = { abrir("risco") })

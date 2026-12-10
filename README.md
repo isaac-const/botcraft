@@ -56,7 +56,8 @@ Notes on the media commands:
 - **Commands**: turn each command or a whole pack on or off, with search, filters and list or grid view.
 - **Menu**: build the `!menu` message with a live preview: prefix, opening message and section order (drag to reorder).
 - **Groups**: list your WhatsApp groups and switch the bot on per group, or use `!ativar` and `!desativar` inside the group.
-- **Prank**: the bot replies in a group or private chat quoting a sentence the chosen person never wrote. Pick the chat and the person, write the fake sentence and your reply, check the preview and confirm.
+- **Prank**: the bot replies in a group or private chat quoting a sentence the chosen person never wrote. Pick the chat and the person (search by name or number, private chats use your WhatsApp contacts), write the fake sentence and your reply, check the preview and confirm.
+- **Updates**: the app checks GitHub releases, downloads the new APK with progress and installs it in place (Android asks once to allow installs from BotCraft). **What's new** lists every release by version, grouped as new, improvements, fixes and notices.
 - **Settings**: theme (system, light, dark), accent color, text size, density, languages, quiet hours and battery.
 
 ## How it works

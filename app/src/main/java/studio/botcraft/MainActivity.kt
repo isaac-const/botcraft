@@ -72,18 +72,18 @@ private fun Raiz(l: Loja) {
     // A bateria é lida do Android toda vez que o app volta para a frente.
     val dono = LocalLifecycleOwner.current
     DisposableEffect(dono) {
-        val o = LifecycleEventObserver { _, ev -> if (ev == Lifecycle.Event.ON_RESUME && !l.real.demo) l.verificarAtualizacao(false)
+        val o = LifecycleEventObserver { _, ev -> if (ev == Lifecycle.Event.ON_RESUME && !l.real.demo) { l.verificarAtualizacao(false); l.atualizador.retomar() }
             if (ev == Lifecycle.Event.ON_RESUME && !l.real.demo) l.bateriaResolvida(ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName)) }
         dono.lifecycle.addObserver(o); onDispose { dono.lifecycle.removeObserver(o) }
     }
     val ir: (String) -> Unit = { t -> tela = t; sub = null }
-    BackHandler(enabled = tela == "ajustes" || tela == "conectar" || tela == "grupos" || tela == "prank") { if (tela == "ajustes" && sub != null) sub = null else tela = if (tela == "conectar" && !ciente) "boas" else "home" }
+    BackHandler(enabled = tela == "ajustes" || tela == "conectar" || tela == "grupos" || tela == "prank" || tela == "novidades") { if (tela == "ajustes" && sub != null) sub = null else tela = if (tela == "conectar" && !ciente) "boas" else "home" }
 
     if (tela == "boas") { Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) { TelaBoas(ciente, { if (it) l.ciente() }, { tela = if (conectado) "home" else "conectar" }) }; return }
     val atencao = (if (conectado && estado != EstadoBot.CONECTADO && estado != EstadoBot.DESCONECTADO) 1 else 0) + (if (!bateriaOk) 1 else 0)
-    val titulo = when (tela) { "conectar" -> t("con.titulo"); "grupos" -> t("gr.titulo"); "prank" -> t("pr.titulo"); "ajustes" -> if (sub == null) t("aj.titulo") else t(when (sub) { "bot" -> "aj.s.bot"; "dados" -> "aj.s.dados"; "app" -> "aj.pers"; "ajuda" -> "aj.s.ajuda"; "sobre" -> "aj.s.sobre"; else -> "aj.s.risco" }); else -> t("app.nome") }
+    val titulo = when (tela) { "conectar" -> t("con.titulo"); "grupos" -> t("gr.titulo"); "prank" -> t("pr.titulo"); "novidades" -> t("nv.titulo"); "ajustes" -> if (sub == null) t("aj.titulo") else t(when (sub) { "bot" -> "aj.s.bot"; "dados" -> "aj.s.dados"; "app" -> "aj.pers"; "ajuda" -> "aj.s.ajuda"; "sobre" -> "aj.s.sobre"; else -> "aj.s.risco" }); else -> t("app.nome") }
     val tecladoAberto = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0 // com o teclado aberto, a barra de baixo sai da frente
-    val semBarra = tela == "conectar" || tela == "grupos" || tela == "prank"
+    val semBarra = tela == "conectar" || tela == "grupos" || tela == "prank" || tela == "novidades"
     val seta = semBarra || (tela == "ajustes" && sub != null)
     Scaffold(
         topBar = { TopAppBar(title = {
@@ -105,6 +105,7 @@ private fun Raiz(l: Loja) {
                 "home" -> TelaInicio(l, ir)
                 "comandos" -> TelaComandos(l)
                 "grupos" -> TelaGrupos(l)
+                "novidades" -> TelaNovidades(l)
                 "prank" -> TelaPrank(l) { msg -> escopo.launch { snack.showSnackbar(msg) } }
                 "menu" -> TelaMenu(l)
                 "ajustes" -> TelaAjustes(l, sub, { sub = it }, ir) { msg -> escopo.launch { snack.showSnackbar(msg) } }

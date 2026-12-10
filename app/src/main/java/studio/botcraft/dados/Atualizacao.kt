@@ -33,6 +33,25 @@ object Atualizacao {
         } finally { c.disconnect() }
     }
 
+    /** Todos os releases publicados (do mais novo ao mais antigo). Lança exceção se a internet falhar. */
+    fun listar(): List<Versao> {
+        val c = URL("https://api.github.com/repos/$REPO/releases?per_page=30").openConnection() as HttpURLConnection
+        try {
+            c.connectTimeout = 10_000; c.readTimeout = 10_000
+            c.setRequestProperty("Accept", "application/vnd.github+json"); c.setRequestProperty("User-Agent", "BotCraft-Studio")
+            if (c.responseCode != 200) throw java.io.IOException("HTTP ${c.responseCode}")
+            val a = org.json.JSONArray(c.inputStream.bufferedReader().readText())
+            val l = ArrayList<Versao>()
+            for (i in 0 until a.length()) {
+                val j = a.getJSONObject(i); if (j.optBoolean("draft")) continue
+                var apk: String? = null; val ass = j.optJSONArray("assets")
+                if (ass != null) for (k in 0 until ass.length()) { val o = ass.getJSONObject(k); if (o.optString("name").endsWith(".apk")) { apk = o.optString("browser_download_url"); break } }
+                l.add(Versao(j.getString("tag_name").removePrefix("v"), j.optString("published_at").take(10), j.optString("body"), j.optString("html_url", LINK_REPO), apk))
+            }
+            return l.sortedWith { x, y -> if (maisNova(x.versao, y.versao)) -1 else if (maisNova(y.versao, x.versao)) 1 else 0 }
+        } finally { c.disconnect() }
+    }
+
     /** true se [a] é uma versão maior que [b] (compara os números: 0.10.0 > 0.9.2). */
     fun maisNova(a: String, b: String): Boolean {
         val x = a.split(".", "-").map { it.toIntOrNull() ?: 0 }; val y = b.split(".", "-").map { it.toIntOrNull() ?: 0 }

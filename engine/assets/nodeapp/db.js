@@ -8,6 +8,7 @@ module.exports = (arq) => {
     if (t) return;
     t = setTimeout(() => { t = null; try { fs.writeFileSync(arq + '.tmp', JSON.stringify(d)); fs.renameSync(arq + '.tmp', arq); } catch {} }, 2000);
   };
+  const agora = () => { if (t) { clearTimeout(t); t = null; } try { fs.writeFileSync(arq + '.tmp', JSON.stringify(d)); fs.renameSync(arq + '.tmp', arq); } catch {} };
   const g = (jid) => (d.g[jid] ??= { xp: {}, eco: {}, nivers: [], avisou: '' });
-  return { d, g, salvar };
+  return { d, g, salvar, agora };
 };

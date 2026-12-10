@@ -59,12 +59,12 @@ private fun Raiz(l: Loja) {
         dono.lifecycle.addObserver(o); onDispose { dono.lifecycle.removeObserver(o) }
     }
     val ir: (String) -> Unit = { t -> tela = t; if (t != "ajustes") sub = null }
-    BackHandler(enabled = tela == "ajustes" || tela == "conectar") { if (tela == "ajustes" && sub != null) sub = null else tela = if (tela == "conectar" && !ciente) "boas" else "home" }
+    BackHandler(enabled = tela == "ajustes" || tela == "conectar" || tela == "grupos") { if (tela == "ajustes" && sub != null) sub = null else tela = if (tela == "conectar" && !ciente) "boas" else "home" }
 
     if (tela == "boas") { Surface(color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) { TelaBoas(ciente, { if (it) l.ciente() }, { tela = if (conectado) "home" else "conectar" }) }; return }
     val atencao = (if (conectado && estado != EstadoBot.CONECTADO && estado != EstadoBot.DESCONECTADO) 1 else 0) + (if (!bateriaOk) 1 else 0)
-    val titulo = when (tela) { "conectar" -> t("con.titulo"); "ajustes" -> if (sub == null) t("aj.titulo") else t(when (sub) { "bot" -> "aj.s.bot"; "dados" -> "aj.s.dados"; "app" -> "aj.pers"; "ajuda" -> "aj.s.ajuda"; "sobre" -> "aj.s.sobre"; else -> "aj.s.risco" }); else -> t("app.nome") }
-    val voltar = tela == "conectar" || tela == "ajustes"
+    val titulo = when (tela) { "conectar" -> t("con.titulo"); "grupos" -> t("gr.titulo"); "ajustes" -> if (sub == null) t("aj.titulo") else t(when (sub) { "bot" -> "aj.s.bot"; "dados" -> "aj.s.dados"; "app" -> "aj.pers"; "ajuda" -> "aj.s.ajuda"; "sobre" -> "aj.s.sobre"; else -> "aj.s.risco" }); else -> t("app.nome") }
+    val voltar = tela == "conectar" || tela == "ajustes" || tela == "grupos"
     Scaffold(
         topBar = { TopAppBar(title = { Text(titulo, style = MaterialTheme.typography.titleLarge) },
             navigationIcon = { if (voltar) IconButton({ if (tela == "ajustes" && sub != null) sub = null else tela = "home" }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t("voltar")) } },
@@ -81,6 +81,7 @@ private fun Raiz(l: Loja) {
                 "conectar" -> TelaConectar(l.motor) { tela = "home" }
                 "home" -> TelaInicio(l, ir)
                 "comandos" -> TelaComandos(l)
+                "grupos" -> TelaGrupos(l)
                 "menu" -> TelaMenu(l)
                 "plano" -> TelaPlano()
                 "ajustes" -> TelaAjustes(l, sub, { sub = it }, ir) { msg -> escopo.launch { snack.showSnackbar(msg) } }

@@ -31,8 +31,10 @@ fun TelaInicio(l: Loja, ir: (String) -> Unit) {
     val visto by l.vistoCmds.collectAsState(); val vistoMenu by l.vistoMenu.collectAsState()
     var folhaBateria by remember { mutableStateOf(false) }
     val todos = pacotes.flatMap { it.cmds }; val ligados = todos.count { it.on }
+    val grupos by l.real.grupos.collectAsState(); val gruposAtivos = grupos.count { it.ativo }
     val passos = listOf(
         Triple("ck.conectar", conectado) { ir("conectar") }, Triple("ck.bateria", bateriaOk) { folhaBateria = true },
+        Triple("ck.grupos", gruposAtivos > 0) { ir("grupos") },
         Triple("ck.comandos", visto) { ir("comandos") }, Triple("ck.menu", vistoMenu) { ir("menu") },
     )
     val feitos = passos.count { it.second }
@@ -77,7 +79,7 @@ fun TelaInicio(l: Loja, ir: (String) -> Unit) {
                     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(22.dp)).background(m.surface).clickable(enabled = !feito, onClick = acao).padding(6.dp, 6.dp, 12.dp, 6.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Box(Modifier.size(40.dp).clip(RoundedCornerShape(14.dp)).background(if (feito) m.primary else m.primaryContainer), contentAlignment = Alignment.Center) {
-                            Icon(if (feito) Icons.Rounded.Check else when (k) { "ck.conectar" -> Icons.Rounded.Link; "ck.bateria" -> Icons.Rounded.BatteryChargingFull; "ck.comandos" -> Icons.Rounded.GridView; else -> Icons.Rounded.ChatBubble }, null, Modifier.size(22.dp), tint = if (feito) m.onPrimary else m.onPrimaryContainer)
+                            Icon(if (feito) Icons.Rounded.Check else when (k) { "ck.conectar" -> Icons.Rounded.Link; "ck.bateria" -> Icons.Rounded.BatteryChargingFull; "ck.grupos" -> Icons.Rounded.Groups; "ck.comandos" -> Icons.Rounded.GridView; else -> Icons.Rounded.ChatBubble }, null, Modifier.size(22.dp), tint = if (feito) m.onPrimary else m.onPrimaryContainer)
                         }
                         Text(t(k), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = if (feito) m.onSurfaceVariant else m.onSurface)
                         if (feito) Text(t("ck.feito"), style = MaterialTheme.typography.labelMedium, color = m.onSurfaceVariant) else Icon(Icons.Rounded.ChevronRight, null, tint = m.onSurfaceVariant)
@@ -92,10 +94,10 @@ fun TelaInicio(l: Loja, ir: (String) -> Unit) {
                 Text(t("ini.comandos"), style = MaterialTheme.typography.labelLarge)
                 Text("${t("ini.de")} ${todos.size}", style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
             }
-            Cartao(Modifier.weight(1f)) {
-                Text("—", style = MaterialTheme.typography.displaySmall, color = m.onSurfaceVariant)
+            Cartao(Modifier.weight(1f).clickable { ir("grupos") }) {
+                Text(if (conectado) gruposAtivos.toString() else "—", style = MaterialTheme.typography.displaySmall)
                 Text(t("ini.grupos"), style = MaterialTheme.typography.labelLarge)
-                Text(t("aj.naoConstruido"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
+                Text(t("ini.gruposDica"), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)
             }
         }
         if (cfg.blocoRecentes && conectado) {

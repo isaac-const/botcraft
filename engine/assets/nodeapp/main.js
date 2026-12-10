@@ -1,6 +1,8 @@
 // Motor do BotCraft: Baileys dentro do app. Conversa com o Kotlin só por arquivos em work/:
 //   cfg.json (Kotlin -> Node): prefixo, ligado, silêncio, limite, comandos
 //   pair.txt / sair.txt (Kotlin -> Node): pedidos do usuário
+//   set-*.txt (Kotlin -> Node): linhas "jid<TAB>1|0" para ligar/desligar o bot num grupo ("*<TAB>0" desliga todos); grupos-atualizar.txt pede nova leitura
+//   grupos.json (Node -> Kotlin): lista de grupos com o campo ativo
 //   estado.json (Node -> Kotlin): estado, código de pareamento, número, uso recente
 //   in/ e out/: imagens para o Kotlin virar WebP 512x512
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -29,6 +31,20 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   const contagem = new Map(), enviados = new Set();
   const enviado = (id) => { enviados.add(id); if (enviados.size > 500) enviados.delete(enviados.values().next().value); };
   const db = require('./db.js')(f('dados.json'));
+  // Lista de grupos para a tela Grupos do app. O bot só responde em grupo onde o dono ligou (db.d.ativos).
+  let grupos = []; try { grupos = JSON.parse(fs.readFileSync(f('grupos.json'), 'utf8')).grupos.map(({ id, nome, membros }) => ({ id, nome, membros })); } catch {}
+  let gruposEm = 0, buscandoGrupos = false;
+  const salvarGrupos = (erro = null) => { try { fs.writeFileSync(f('grupos.tmp'), JSON.stringify({ t: Date.now(), erro, grupos: grupos.map((g) => ({ ...g, ativo: !!db.d.ativos?.[g.id] })) })); fs.renameSync(f('grupos.tmp'), f('grupos.json')); } catch {} };
+  const ligarGrupo = (jid, on) => { db.d.ativos ??= {}; if (on) db.d.ativos[jid] = true; else delete db.d.ativos[jid]; db.agora(); salvarGrupos(); };
+  async function buscarGrupos(forcar) {
+    if (buscandoGrupos || !sock || est.estado !== 'conectado' || (!forcar && Date.now() - gruposEm < 60000)) return;
+    buscandoGrupos = true;
+    try {
+      const todos = await sock.groupFetchAllParticipating();
+      grupos = Object.values(todos).map((g) => ({ id: g.id, nome: g.subject || '', membros: (g.participants || []).length })).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+      gruposEm = Date.now(); salvarGrupos(); log('grupos: ' + grupos.length);
+    } catch (e) { log('grupos falhou: ' + e.message); salvarGrupos('falha'); } finally { buscandoGrupos = false; }
+  }
   const C = require('./comandos.js')({ B, pino, db, cfg: () => cfg, sock: () => sock, work, sleep, log, enviado });
 
   const silencioAgora = () => {
@@ -54,7 +70,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
         if (grupo && eu) {
           const w = bruto.slice(cfg.prefixo.length).trim().toLowerCase();
           if (w === 'ativar' || w === 'desativar') {
-            db.d.ativos ??= {}; if (w === 'ativar') db.d.ativos[jid] = true; else delete db.d.ativos[jid]; db.salvar();
+            ligarGrupo(jid, w === 'ativar'); if (!grupos.some((g) => g.id === jid)) buscarGrupos(true);
             await C.enviar(jid, { text: w === 'ativar' ? '✅ Bot ativado neste grupo.' : '⏹️ Bot desativado neste grupo.' }); continue;
           }
         }
@@ -87,11 +103,12 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
     sock = s; abrindo = false; prontoParaCodigo = false; reabrir = false;
     s.ev.on('creds.update', async () => { await auth.saveCreds(); est.registrado = !!auth.state.creds.registered; salvar(); });
     s.ev.on('messages.upsert', aoReceber);
+    s.ev.on('groups.upsert', () => setTimeout(() => buscarGrupos(false), 5000));
     s.ev.on('connection.update', async (u) => {
       if (s !== sock) return;
       if (u.qr) prontoParaCodigo = true;
       if (u.connection === 'connecting') poe({ estado: tentativas > 0 ? 'reconectando' : 'conectando' });
-      if (u.connection === 'open') { tentativas = 0; pedidoCodigo = null; poe({ estado: 'conectado', codigo: null, erro: null, registrado: true, numero: '+' + (s.user?.id || '').split(':')[0].split('@')[0].replace(/\d(?=\d{4})/g, '•') }); log('conectado'); }
+      if (u.connection === 'open') { tentativas = 0; pedidoCodigo = null; poe({ estado: 'conectado', codigo: null, erro: null, registrado: true, numero: '+' + (s.user?.id || '').split(':')[0].split('@')[0].replace(/\d(?=\d{4})/g, '•') }); log('conectado'); setTimeout(() => buscarGrupos(true), 4000); }
       if (u.connection === 'close') {
         sock = null; const c = u.lastDisconnect?.error?.output?.statusCode; log('fechou ' + c);
         if (c === B.DisconnectReason.loggedOut) { const estava = est.registrado; await limparSessao(); pedidoCodigo = null; poe(estava ? { estado: 'expirada', codigo: null, numero: null } : { estado: 'desconectado', codigo: null, erro: 'codigo' }); return; }
@@ -111,7 +128,17 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
     lerCfg();
     if (fs.existsSync(f('sair.txt'))) {
       fs.unlinkSync(f('sair.txt'));
-      try { await sock?.logout(); } catch {} fechar(); await limparSessao(); pedidoCodigo = null; poe({ estado: 'desconectado', codigo: null, numero: null, erro: null });
+      try { await sock?.logout(); } catch {} fechar(); await limparSessao(); db.d.ativos = {}; db.agora(); grupos = []; salvarGrupos(); pedidoCodigo = null; poe({ estado: 'desconectado', codigo: null, numero: null, erro: null });
+    }
+    if (fs.existsSync(f('grupos-atualizar.txt'))) { try { fs.unlinkSync(f('grupos-atualizar.txt')); } catch {} buscarGrupos(true); }
+    for (const nome of fs.readdirSync(work).filter((x) => /^set-.*\.txt$/.test(x))) {
+      try {
+        for (const linha of fs.readFileSync(f(nome), 'utf8').split('\n')) {
+          const [jid, v] = linha.split('\t'); if (!jid) continue;
+          if (jid === '*') { if (v === '0') { db.d.ativos = {}; db.agora(); salvarGrupos(); } } else ligarGrupo(jid, v === '1');
+        }
+        fs.unlinkSync(f(nome));
+      } catch (e) { log('set falhou: ' + e.message); }
     }
     if (fs.existsSync(f('pair.txt'))) {
       const n = fs.readFileSync(f('pair.txt'), 'utf8').replace(/\D/g, ''); fs.unlinkSync(f('pair.txt'));

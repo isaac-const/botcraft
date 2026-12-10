@@ -228,7 +228,7 @@
     <string name="con_st3">Pronto</string>
     <string name="con_cancelar">Cancelar</string>
     <string name="con_pronto">Conectado</string>
-    <string name="con_prontoD">Seu bot já responde nos grupos.</string>
+    <string name="con_prontoD">Responde em conversa privada e nos grupos que você ligar.</string>
     <string name="con_irInicio">Ir para o início</string>
     <string name="aj_titulo">Ajustes</string>
     <string name="aj_s_conta">Conta</string>
@@ -334,4 +334,22 @@
     <string name="c_xp">Mostra seu nível e XP. Você ganha XP conversando.</string>
     <string name="c_rankxp">Quem tem mais XP no grupo.</string>
     <string name="c_termo">Termo diário: adivinhe a palavra de 5 letras. !termo palavra</string>
+    <string name="gr_titulo">Grupos</string>
+    <string name="gr_intro">O bot só responde nos grupos que você ligar aqui. Em conversa privada ele funciona normalmente.</string>
+    <string name="gr_dica">Também dá para ligar dentro do grupo: mande %1$s para ligar e %2$s para parar. Só você consegue, pelo seu número.</string>
+    <string name="gr_semConexao">Conecte seu número para ver os seus grupos.</string>
+    <string name="gr_botOff">O bot está desligado. A lista é a da última vez que ele ficou conectado, e a mudança vale quando você ligar.</string>
+    <string name="gr_erro">Não consegui atualizar a lista agora. Mostrando a última que o bot leu.</string>
+    <string name="gr_busca">Buscar grupo</string>
+    <string name="gr_contagem">%1$s de %2$s ligados</string>
+    <string name="gr_desligarTodos">Desligar todos</string>
+    <string name="gr_desligarTodosD">O bot para de responder em %1$s grupos. Você pode ligar de novo quando quiser.</string>
+    <string name="gr_atualizar">Atualizar a lista</string>
+    <string name="gr_vazio">Nenhum grupo na lista ainda. Com o bot ligado, toque em atualizar.</string>
+    <string name="gr_semResultado">Nenhum grupo com esse nome.</string>
+    <string name="gr_semNome">Grupo sem nome</string>
+    <string name="gr_ligado">Bot ligado · %1$s participantes</string>
+    <string name="gr_membros">%1$s participantes</string>
+    <string name="gr_interruptor">Bot no grupo %1$s</string>
+    <string name="ck_grupos">Escolher os grupos</string>
 </resources>

@@ -9,6 +9,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.lifecycle.viewModelScope
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -67,7 +69,11 @@ private fun Raiz(l: Loja) {
     val semBarra = tela == "conectar" || tela == "grupos"
     val seta = semBarra || (tela == "ajustes" && sub != null)
     Scaffold(
-        topBar = { TopAppBar(title = { Text(titulo, style = MaterialTheme.typography.titleLarge) },
+        topBar = { TopAppBar(title = {
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (tela == "home" || tela == "comandos" || tela == "menu") LogoMarca()
+                    Text(titulo, style = MaterialTheme.typography.titleLarge)
+                } },
             navigationIcon = { if (seta) IconButton({ if (tela == "ajustes" && sub != null) sub = null else tela = "home" }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t("voltar")) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)) },
         bottomBar = { if (!semBarra) NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
@@ -86,5 +92,14 @@ private fun Raiz(l: Loja) {
                 "ajustes" -> TelaAjustes(l, sub, { sub = it }, ir) { msg -> escopo.launch { snack.showSnackbar(msg) } }
             }
         }
+    }
+}
+
+/** A marca do app (o bot em forma de figurinha) em um quadrado na cor de destaque do tema. */
+@Composable
+private fun LogoMarca() {
+    val m = MaterialTheme.colorScheme
+    Box(Modifier.size(34.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)).background(m.primary), contentAlignment = androidx.compose.ui.Alignment.Center) {
+        Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_marca), null, Modifier.size(width = 17.dp, height = 20.dp), tint = m.onPrimary)
     }
 }

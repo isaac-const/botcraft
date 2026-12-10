@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.1] - 2026-12-10
+### Adicionado
+- A marca do app (o bot em forma de figurinha) no canto de cima, ao lado do nome, nas abas Início, Comandos e Menu. Ela usa a cor de destaque do tema.
+### Corrigido
+- O desenho do ícone ocupava demais o espaço que o lançador mostra; agora tem 44 dp de altura, com folga em volta (também no ícone temático).
+
 ## [0.8.0] - 2026-12-10
 ### Alterado
 - Novo ícone: o bot em forma de figurinha, com antena, olhos e o canto dobrado, em cobalto, branco e azul-claro. Vale para o ícone do app (inclusive o temático do Android 13+) e para a notificação do bot.

@@ -20,8 +20,8 @@ def vetor(larg, vp, escala, partes, nome):
     open(os.path.join(RES, "drawable", nome), "w").write(xml)
 
 branco, cobalto, aba = "#FFFFFF", "#2745C9", "#9EABE7"
-# Ícone adaptativo: 108 dp, o desenho cabe na zona segura central (cerca de 62 dp de altura).
-vetor(108, 108, 62 / 377, [
+# Ícone adaptativo: 108 dp. Os lançadores mostram só o miolo (cerca de 72 dp), então o desenho tem 44 dp de altura, com folga em volta.
+vetor(108, 108, 44 / 377, [
     f'        <path android:fillColor="{branco}" android:pathData="{CORPO}"/>',
     f'        <path android:fillColor="{aba}" android:pathData="{ABA}"/>',
     f'        <path android:fillColor="{cobalto}" android:pathData="{OLHOS}"/>',
@@ -32,7 +32,14 @@ mono = [f'        <path android:fillColor="#000000" android:fillType="evenOdd" a
         f'        <path android:fillColor="#000000" android:fillAlpha="0.45" android:pathData="{ABA}"/>',
         f'        <path android:strokeColor="#000000" android:strokeWidth="22" android:strokeLineCap="round" android:pathData="{HASTE}"/>',
         f'        <path android:fillColor="#000000" android:pathData="{BOLA}"/>']
-vetor(108, 108, 62 / 377, mono, "ic_monocromatico.xml")
+vetor(108, 108, 44 / 377, mono, "ic_monocromatico.xml")
+# Marca dentro do app (barra de cima): viewport justo em volta do desenho (312 x 377), uma cor só, olhos furados.
+def marca():
+    corpo = "\n".join(mono)
+    xml = ('<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="20dp" android:height="24dp" android:viewportWidth="312" android:viewportHeight="377">\n'
+           f'    <group android:translateX="-100" android:translateY="-51">\n{corpo}\n    </group>\n</vector>\n')
+    open(os.path.join(RES, "drawable", "ic_marca.xml"), "w").write(xml)
+marca()
 # Notificação (barra de status, 24 dp, só silhueta branca).
 vetor(24, 24, 20 / 377, [p.replace("#000000", "#FFFFFF").replace(' android:fillAlpha="0.45"', "") for p in mono], "ic_notificacao.xml")
 open(os.path.join(RES, "mipmap-anydpi-v26", "ic_launcher.xml"), "w").write(

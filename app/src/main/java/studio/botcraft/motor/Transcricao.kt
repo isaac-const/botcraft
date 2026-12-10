@@ -3,24 +3,16 @@ package studio.botcraft.motor
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
-import org.json.JSONObject
-import org.vosk.LibVosk
-import org.vosk.LogLevel
-import org.vosk.Model
-import org.vosk.Recognizer
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.nio.ByteOrder
-import java.util.zip.ZipInputStream
 
-/** !t: transcreve um áudio no próprio celular com o Vosk (modelo pequeno em português, baixado na primeira vez). */
+/** !t: transcreve um áudio no próprio celular com o Whisper (modelo small quantizado, baixado na primeira vez). */
 class Transcricao(private val dir: File) {
-    private val pastaModelo = File(dir.parentFile, "vosk-pt")
-    private val marcador = File(dir, "vosk-pronto")
+    private val modelo = File(dir.parentFile, "whisper-small-q5_1.bin")
 
-    /** Chamado ao subir o motor: deixa o aviso de "modelo pronto" em dia para o Node saber se vai demorar. */
-    fun marcar() { if (File(pastaModelo, "am/final.mdl").exists()) marcador.writeText("1") else marcador.delete() }
+    init { File(dir.parentFile, "vosk-pt").takeIf { it.exists() }?.deleteRecursively() } // modelo antigo (Vosk), que errava muito
 
     fun processar(f: File) {
         val id = f.nameWithoutExtension; val out = File(dir, "out")
@@ -33,50 +25,25 @@ class Transcricao(private val dir: File) {
     }
 
     private fun transcrever(f: File): String {
-        val pcm = decodificar(f, 300_000) ?: throw IllegalStateException("sem áudio")
-        val modelo = carregarModelo()
-        val rec = Recognizer(modelo, 16000f)
-        val partes = ArrayList<String>()
-        try {
-            val buf = ByteArray(8000); var i = 0
-            while (i < pcm.size) {
-                val n = minOf(4000, pcm.size - i)
-                for (j in 0 until n) { val v = pcm[i + j].toInt(); buf[2 * j] = (v and 0xff).toByte(); buf[2 * j + 1] = (v shr 8).toByte() }
-                if (rec.acceptWaveForm(buf, n * 2)) JSONObject(rec.result).optString("text").takeIf { it.isNotBlank() }?.let(partes::add)
-                i += n
-            }
-            JSONObject(rec.finalResult).optString("text").takeIf { it.isNotBlank() }?.let(partes::add)
-        } finally { rec.close() }
-        val t = partes.joinToString(" ").trim()
-        return if (t.isEmpty()) "" else t.replaceFirstChar { it.uppercase() } + "."
+        val pcm = decodificar(f, 600_000) ?: throw IllegalStateException("sem áudio")
+        val x = FloatArray(pcm.size) { pcm[it] / 32768f }
+        baixarModelo()
+        // Um modelo carregado por vez e solto no fim: ele ocupa uns 400 MB de memória enquanto trabalha.
+        synchronized(trava) {
+            val ini = System.currentTimeMillis()
+            Whisper(modelo.path).use { w -> val t = w.transcrever(x, 4).trim(); android.util.Log.i("botcraft-whisper", "${x.size / 16000} s de áudio em ${(System.currentTimeMillis() - ini) / 1000} s"); return t }
+        }
     }
 
-    @Synchronized private fun carregarModelo(): Model {
-        modeloCache?.let { return it }
-        if (!File(pastaModelo, "am/final.mdl").exists()) baixarModelo()
-        LibVosk.setLogLevel(LogLevel.WARNINGS)
-        return Model(pastaModelo.path).also { modeloCache = it; marcar() }
-    }
-
-    private fun baixarModelo() {
-        val zip = File(dir.parentFile, "vosk.zip.part"); val tmp = File(dir.parentFile, "vosk-pt.tmp")
-        tmp.deleteRecursively()
+    @Synchronized private fun baixarModelo() {
+        if (modelo.exists() && modelo.length() == TAMANHO) return
+        modelo.delete()
+        val parte = File(dir.parentFile, modelo.name + ".part")
         val c = URL(URL_MODELO).openConnection() as HttpURLConnection
         c.connectTimeout = 20_000; c.readTimeout = 30_000
-        c.inputStream.use { i -> zip.outputStream().use { o -> i.copyTo(o) } }
-        ZipInputStream(zip.inputStream()).use { z ->
-            var e = z.nextEntry
-            while (e != null) {
-                val rel = e.name.substringAfter('/') // tira a pasta raiz do zip
-                if (rel.isNotEmpty() && !rel.contains("..")) {
-                    val alvo = File(tmp, rel)
-                    if (e.isDirectory) alvo.mkdirs() else { alvo.parentFile?.mkdirs(); alvo.outputStream().use { z.copyTo(it) } }
-                }
-                e = z.nextEntry
-            }
-        }
-        zip.delete(); pastaModelo.deleteRecursively()
-        if (!tmp.renameTo(pastaModelo)) throw IllegalStateException("não consegui guardar o modelo de voz")
+        c.inputStream.use { i -> parte.outputStream().use { o -> i.copyTo(o) } }
+        if (parte.length() != TAMANHO) { parte.delete(); throw IllegalStateException("o download do modelo de voz veio incompleto") }
+        parte.renameTo(modelo)
     }
 
     /** PCM mono 16 kHz do começo do arquivo (até [maxMs]); null se não há trilha de áudio. */
@@ -126,7 +93,8 @@ class Transcricao(private val dir: File) {
     }
 
     companion object {
-        const val URL_MODELO = "https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip"
-        @Volatile private var modeloCache: Model? = null
+        const val URL_MODELO = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin"
+        const val TAMANHO = 190_085_487L
+        private val trava = Any()
     }
 }

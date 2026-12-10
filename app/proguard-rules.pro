@@ -2,8 +2,5 @@
 -keep class studio.botcraft.motor.Node { *; }
 -keep class studio.botcraft.motor.Servico { *; }
 
-# Vosk (transcrição) usa JNA, que acha as classes por nome.
--keep class com.sun.jna.** { *; }
--keep class * extends com.sun.jna.** { *; }
--keep class org.vosk.** { *; }
--dontwarn java.awt.**
+# Whisper: o JNI chama os métodos por nome.
+-keep class studio.botcraft.motor.Whisper { *; }

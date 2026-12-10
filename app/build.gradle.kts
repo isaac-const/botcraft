@@ -11,8 +11,8 @@ android {
         applicationId = "studio.botcraft"
         minSdk = 30
         targetSdk = 36
-        versionCode = 14
-        versionName = "0.9.0"
+        versionCode = 15
+        versionName = "0.9.1"
         // ./gradlew -Pabi=arm64-v8a gera um APK só para celular (bem menor, com bibliotecas compactadas).
         ndk { abiFilters += ((findProperty("abi") as String?)?.split(",") ?: listOf("x86_64", "arm64-v8a")) }
         externalNativeBuild { cmake { arguments += "-DANDROID_STL=c++_shared" } }
@@ -59,8 +59,6 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.core:core-ktx:1.19.1")
-    implementation("com.alphacephei:vosk-android:0.3.47") // !t: transcrição no aparelho
-    implementation("net.java.dev.jna:jna:5.13.0@aar")
     implementation("com.google.zxing:core:3.5.3") // só o gerador de QR da tela Conectar
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")

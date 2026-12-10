@@ -112,7 +112,7 @@ module.exports = (env) => {
         return fim(false, c, 'Não consegui baixar (link privado, expirado ou o site bloqueou).');
       }
     },
-    // !t: transcreve um áudio (responda o áudio com o comando). Roda no celular, com o Vosk em português.
+    // !t: transcreve um áudio (responda o áudio com o comando). Roda no celular, com o Whisper.
     async t(c) {
       const alvo = achar(c, 'audioMessage') || achar(c, 'videoMessage');
       if (!alvo) return fim(false, c, `Responda um áudio ou nota de voz com ${c.pre}${c.nome} que eu transcrevo.`);
@@ -120,7 +120,6 @@ module.exports = (env) => {
       await reagir('⏳');
       const id = Date.now() + '-' + Math.random().toString(36).slice(2, 6), ent = path.join(work, 'in'), sai = path.join(work, 'out');
       try {
-        if (!fs.existsSync(path.join(work, 'vosk-pronto'))) await resp(c, 'Na primeira vez eu baixo o modelo de voz (uns 30 MB). Pode levar alguns minutos.');
         fs.writeFileSync(path.join(ent, id + '.part'), await baixar(alvo)); fs.renameSync(path.join(ent, id + '.part'), path.join(ent, id + '.t'));
         let texto = null, erro = null;
         for (let i = 0; i < 900 && texto === null && !erro; i++) { // até 15 minutos (a primeira vez inclui o download do modelo)

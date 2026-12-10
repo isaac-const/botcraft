@@ -32,10 +32,6 @@ fun BlocoApoio() {
             Text(t("ap.h"), style = MaterialTheme.typography.titleLarge, color = m.onPrimary)
         }
         Text(t("ap.d"), style = MaterialTheme.typography.bodyMedium, color = m.onPrimary)
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(m.onPrimary.copy(alpha = .16f)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(t("ap.pix"), style = MaterialTheme.typography.labelSmall, color = m.onPrimary)
-            Text(CHAVE_PIX, fontFamily = FontFamily.Monospace, fontSize = 11.sp, color = m.onPrimary)
-        }
         Button({ clip.setText(AnnotatedString(CHAVE_PIX)); copiada = true }, Modifier.fillMaxWidth().heightIn(min = 40.dp), shape = RoundedCornerShape(24.dp),
             colors = ButtonDefaults.buttonColors(containerColor = m.onPrimary, contentColor = m.primary)) {
             Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))

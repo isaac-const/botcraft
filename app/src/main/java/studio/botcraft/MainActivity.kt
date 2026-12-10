@@ -95,11 +95,8 @@ private fun Raiz(l: Loja) {
     }
 }
 
-/** A marca do app (o bot em forma de figurinha) em um quadrado na cor de destaque do tema. */
+/** A marca do app (o bot em forma de figurinha), sem fundo, na cor de destaque do tema. */
 @Composable
 private fun LogoMarca() {
-    val m = MaterialTheme.colorScheme
-    Box(Modifier.size(34.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)).background(m.primary), contentAlignment = androidx.compose.ui.Alignment.Center) {
-        Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_marca), null, Modifier.size(width = 17.dp, height = 20.dp), tint = m.onPrimary)
-    }
+    Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_marca), null, Modifier.size(width = 25.dp, height = 30.dp), tint = MaterialTheme.colorScheme.primary)
 }

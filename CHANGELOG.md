@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.8.2] - 2026-12-10
+### Alterado
+- A marca no canto de cima agora aparece sem o quadrado de fundo, só o bot, na cor de destaque do tema.
+
 ## [0.8.1] - 2026-12-10
 ### Adicionado
 - A marca do app (o bot em forma de figurinha) no canto de cima, ao lado do nome, nas abas Início, Comandos e Menu. Ela usa a cor de destaque do tema.

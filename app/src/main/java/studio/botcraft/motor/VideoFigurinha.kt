@@ -32,21 +32,29 @@ class VideoFigurinha(private val dir: File) {
         val id = f.nameWithoutExtension
         val fit = when (f.extension) { "fsa" -> "fill"; "csa" -> "cover"; else -> "contain" }
         val out = File(dir, "out")
+        val inicio = System.nanoTime()
         try {
             val r = MediaMetadataRetriever().apply { setDataSource(f.path) }
             val total = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
             if (total <= 0) throw IllegalStateException("sem duração")
+            val quadro = Quadro(r, fit)
             var webp = ByteArray(0); var dur = 0L
-            for ((i, rung) in ESCADA.withIndex()) {
-                val (q, fps, teto) = rung
+            // Extrair quadros é o que custa (cada um decodifica o vídeo). Em vez de refazer tudo a cada degrau, mede o tamanho de poucos quadros
+            // e já começa no primeiro degrau que deve caber; os degraus seguintes só entram se a estimativa errar.
+            var i = estimar(quadro, total)
+            while (i < ESCADA.size) {
+                val (q, fps, teto) = ESCADA[i]
                 val ms = min(total, teto); val passo = 1000 / fps; val n = max(1, ceil(ms / passo.toDouble()).toInt())
                 val ultimo = i == ESCADA.lastIndex
                 // montar para cedo (null) quando os quadros já passaram do limite: um degrau que não cabe não custa o vídeo inteiro.
-                val w = montar(r, fit, q, n, passo, if (ultimo) Int.MAX_VALUE else LIMITE_BYTES) ?: continue
-                webp = w; dur = n * passo.toLong()
-                if (webp.size <= LIMITE_BYTES) break
+                val w = montar(quadro, q, n, passo, if (ultimo) Int.MAX_VALUE else LIMITE_BYTES)
+                if (w != null) { webp = w; dur = n * passo.toLong(); if (webp.size <= LIMITE_BYTES) break }
+                i++
+                // celular lento: depois de 2 minutos pula para os degraus de vídeo mais curto, para o bot não desistir de esperar
+                if (i < ESCADA.size && (System.nanoTime() - inicio) / 1_000_000_000L > 120) i = max(i, ESCADA.indexOfFirst { it.third <= 12_000L })
             }
-            r.release()
+            quadro.liberar(); r.release()
+            if (webp.isEmpty()) throw IllegalStateException("sem quadros")
             val ogg = File(out, "$id.ogg.tmp")
             val temAudio = runCatching { audioOgg(f, dur, ogg) }.getOrDefault(false)
             File(out, "$id.webp.tmp").apply { writeBytes(webp); renameTo(File(out, "$id.webp")) }
@@ -62,17 +70,22 @@ class VideoFigurinha(private val dir: File) {
     }
 
     // ---------- quadros ----------
-    private fun montar(r: MediaMetadataRetriever, fit: String, q: Int, n: Int, passoMs: Int, limite: Int): ByteArray? {
-        var w = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)!!.toInt()
-        var h = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)!!.toInt()
-        val rot = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
-        if (rot == 90 || rot == 270) { val t = w; w = h; h = t }
-        val k = if (fit == "cover") 512f / min(w, h) else 512f / max(w, h)
-        val dw = if (fit == "fill") 512 else max(2, (w * k).roundToInt()); val dh = if (fit == "fill") 512 else max(2, (h * k).roundToInt())
-        val quadros = ArrayList<ByteArray>(n); var soma = 0
-        val tela = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888); val c = Canvas(tela); val pa = Paint(Paint.FILTER_BITMAP_FLAG)
-        for (i in 0 until n) {
-            val src = r.getScaledFrameAtTime(i * passoMs * 1000L, MediaMetadataRetriever.OPTION_CLOSEST, dw, dh) ?: continue
+    /** Leitor de quadros do vídeo, já desenhados na tela 512x512 (com o ajuste proporção, esticar ou cortar). */
+    private class Quadro(val r: MediaMetadataRetriever, val fit: String) {
+        val dw: Int; val dh: Int
+        val tela: Bitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888)
+        private val c = Canvas(tela); private val pa = Paint(Paint.FILTER_BITMAP_FLAG)
+        init {
+            var w = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: throw IllegalStateException("sem vídeo")
+            var h = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: throw IllegalStateException("sem vídeo")
+            val rot = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
+            if (rot == 90 || rot == 270) { val t = w; w = h; h = t }
+            val k = if (fit == "cover") 512f / min(w, h) else 512f / max(w, h)
+            dw = if (fit == "fill") 512 else max(2, (w * k).roundToInt()); dh = if (fit == "fill") 512 else max(2, (h * k).roundToInt())
+        }
+        /** Desenha o quadro do instante [tMs] na tela. false se o vídeo não deu o quadro. */
+        fun desenhar(tMs: Long): Boolean {
+            val src = r.getScaledFrameAtTime(tMs * 1000L, MediaMetadataRetriever.OPTION_CLOSEST, dw, dh) ?: return false
             tela.eraseColor(Color.TRANSPARENT)
             // O retriever pode devolver outro tamanho que o pedido: o destino sai das medidas reais do quadro.
             if (fit == "fill") c.drawBitmap(src, null, RectF(0f, 0f, 512f, 512f), pa)
@@ -81,13 +94,38 @@ class VideoFigurinha(private val dir: File) {
                 val ww = src.width * kk; val hh = src.height * kk
                 c.drawBitmap(src, null, RectF((512 - ww) / 2, (512 - hh) / 2, (512 + ww) / 2, (512 + hh) / 2), pa)
             }
-            src.recycle()
-            val bos = ByteArrayOutputStream(24_000)
-            tela.compress(Bitmap.CompressFormat.WEBP_LOSSY, q, bos)
-            quadros.add(bos.toByteArray()); soma += quadros.last().size
-            if (soma > limite) { tela.recycle(); return null } // só os quadros já passam do limite (o container soma um pouco mais)
+            src.recycle(); return true
         }
-        tela.recycle()
+        fun liberar() { tela.recycle() }
+    }
+
+    /** Índice do primeiro degrau da escada que deve caber em [LIMITE_BYTES], pelo tamanho médio de 8 quadros espalhados pelo vídeo. */
+    private fun estimar(q: Quadro, total: Long): Int {
+        val qs = ESCADA.map { it.first }.distinct(); val soma = HashMap<Int, Long>(); var cont = 0
+        val tmax = min(total, MAX_MS)
+        for (k in 0 until 8) {
+            if (!q.desenhar((tmax * (k + 0.5) / 8).toLong())) continue
+            cont++
+            for (qq in qs) { val bos = ByteArrayOutputStream(24_000); q.tela.compress(Bitmap.CompressFormat.WEBP_LOSSY, qq, bos); soma[qq] = (soma[qq] ?: 0L) + bos.size() }
+        }
+        if (cont == 0) return 0
+        for ((i, rung) in ESCADA.withIndex()) {
+            val (qq, fps, teto) = rung
+            val n = max(1, ceil(min(total, teto) / (1000 / fps).toDouble()).toInt())
+            if ((soma[qq] ?: 0L) / cont * n * 1.05 + 3000 <= LIMITE_BYTES) return i
+        }
+        return ESCADA.lastIndex
+    }
+
+    private fun montar(q: Quadro, qual: Int, n: Int, passoMs: Int, limite: Int): ByteArray? {
+        val quadros = ArrayList<ByteArray>(n); var soma = 0
+        for (i in 0 until n) {
+            if (!q.desenhar(i * passoMs.toLong())) continue
+            val bos = ByteArrayOutputStream(24_000)
+            q.tela.compress(Bitmap.CompressFormat.WEBP_LOSSY, qual, bos)
+            quadros.add(bos.toByteArray()); soma += quadros.last().size
+            if (soma > limite) return null // só os quadros já passam do limite (o container soma um pouco mais)
+        }
         if (quadros.isEmpty()) throw IllegalStateException("sem quadros")
         return WebpAnimado.montar(quadros, passoMs)
     }
@@ -144,7 +182,7 @@ class VideoFigurinha(private val dir: File) {
         val fmt = ex.getTrackFormat(idx)
         val dec = MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME)!!); dec.configure(fmt, null, null, 0); dec.start()
         val limiteUs = durMs * 1000
-        val saida = ArrayList<Short>(); var taxa = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE); var canais = fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+        var saida = ShortArray((durMs * 48).toInt() + 48_000); var nSaida = 0; var taxa = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE); var canais = fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
         var entradaFim = false; var fim = false; val info = MediaCodec.BufferInfo()
         var acum = 0.0; var ultimo = 0f; var passoIn = 0.0 // reamostragem linear
         try {
@@ -167,7 +205,7 @@ class VideoFigurinha(private val dir: File) {
                             var soma = 0; for (ch in 0 until canais) soma += sh.get(q * canais + ch)
                             val v = soma / canais.toFloat()
                             // gera amostras de 48 kHz enquanto a posição de entrada acumulada cobre o passo
-                            while (acum < 1.0) { saida.add((ultimo + (v - ultimo) * acum.toFloat()).toInt().toShort()); acum += passo }
+                            while (acum < 1.0) { if (nSaida == saida.size) saida = saida.copyOf(saida.size * 2); saida[nSaida++] = (ultimo + (v - ultimo) * acum.toFloat()).toInt().toShort(); acum += passo }
                             acum -= 1.0; ultimo = v
                         }
                         dec.releaseOutputBuffer(o, false)
@@ -176,7 +214,7 @@ class VideoFigurinha(private val dir: File) {
                 }
             }
         } finally { runCatching { dec.stop() }; dec.release(); ex.release() }
-        return saida.toShortArray()
+        return saida.copyOf(nSaida)
     }
 }
 

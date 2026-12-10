@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.16.1] - 2026-12-10
+### Corrigido
+- `!sa`, `!fsa` e `!csa` respondiam "Não consegui converter esse vídeo" em vídeos pesados de 30 s: o app refazia a leitura de todos os quadros a cada degrau de qualidade e passava dos 5 minutos que o bot espera. Agora ele mede o tamanho de 8 quadros, começa no degrau certo e lê os quadros uma vez só (um vídeo pesado de 30 s caiu de 161 s para 33 s no emulador). Depois de 2 minutos de conversão ele passa a encurtar o vídeo, e o bot espera até 8 minutos.
+- Quando a conversão falha, a resposta agora diz o motivo entre parênteses, para dar para diagnosticar.
+- Menos memória na conversão do áudio de figurinhas longas.
+
 ## [0.16.0] - 2026-12-10
 ### Adicionado
 - Moderação de grupo, um pacote novo de comandos só para admin: `!boasvindas` e `!despedida` (ligam e desligam a mensagem de quem entra e de quem sai; texto próprio com `@nome` e `@grupo`), `!antilink` (apaga links de quem não é admin), `!bloquear` e `!desbloquear` (palavras que o bot apaga; sem texto, lista as bloqueadas) e `!todos` (marca todo mundo). Para apagar mensagens o número do bot precisa ser admin do grupo; se não for, o bot avisa.

@@ -2,6 +2,7 @@
 const fs = require('fs'), path = require('path');
 const PALAVRAS = require('./palavras.js');
 const { enviarFigurinhaComAudio } = require('./figaudio.js');
+const { comPacote } = require('./exif.js');
 
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -45,7 +46,7 @@ module.exports = (env) => {
     const ext = modo === 'midia' ? 'png' : 'webp', o = path.join(work, 'out', id + '.' + ext);
     for (let i = 0; i < 60; i++) {
       await sleep(250);
-      if (fs.existsSync(o)) { const w = fs.readFileSync(o); fs.unlinkSync(o); return w; }
+      if (fs.existsSync(o)) { const w = fs.readFileSync(o); fs.unlinkSync(o); return ext === 'webp' ? comPacote(w) : w; }
     }
     return null;
   }
@@ -69,7 +70,7 @@ module.exports = (env) => {
     for (let i = 0; i < 240 && !r; i++) { await sleep(500); if (fs.existsSync(arq('fim'))) r = JSON.parse(fs.readFileSync(arq('fim'), 'utf8')); }
     const limpar = () => { for (const e of ['fim', 'webp', 'ogg']) try { fs.unlinkSync(arq(e)); } catch {} };
     if (!r || !r.ok) { log('figurinha com áudio: ' + (r ? r.erro : 'demorou demais')); limpar(); return fim(false, c, 'Não consegui converter esse vídeo.'); }
-    const webp = fs.readFileSync(arq('webp')), ogg = r.audio ? fs.readFileSync(arq('ogg')) : null; limpar();
+    const webp = comPacote(fs.readFileSync(arq('webp'))), ogg = r.audio ? fs.readFileSync(arq('ogg')) : null; limpar();
     try {
       if (ogg) await enviarFigurinhaComAudio(B, sock(), c.jid, webp, ogg, r.s);
       else await enviar(c.jid, { sticker: webp }, { quoted: c.msg }); // vídeo sem som: vai só a figurinha animada

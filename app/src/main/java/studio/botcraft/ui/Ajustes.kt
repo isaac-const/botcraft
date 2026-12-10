@@ -49,13 +49,7 @@ private fun Bot(l: Loja, ir: (String) -> Unit, nada: () -> Unit) {
     Grupo(t("aj.g.numero")) { Linha(Icons.Rounded.Phone, t("aj.numero"), numero ?: "—") }
     Grupo(t("aj.g.respostas")) {
         Linha(Icons.Rounded.Chat, t("aj.prefixo"), aoClicar = { ir("menu") }); Divisoria()
-        Linha(Icons.Rounded.Language, t("aj.idiomaBot"), t("aj.idiomaBotD")); Divisoria()
-        Linha(Icons.Rounded.StickyNote2, t("aj.limite"), if (bot.limite == 0) t("aj.semLimite") else t("aj.limiteN", bot.limite)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton({ l.mudarBot { it.copy(limite = maxOf(0, it.limite - 5)) } }) { Icon(Icons.Rounded.Remove, t("aj.menos")) }
-                IconButton({ l.mudarBot { it.copy(limite = it.limite + 5) } }) { Icon(Icons.Rounded.Add, t("aj.mais")) }
-            }
-        }
+        Linha(Icons.Rounded.Language, t("aj.idiomaBot"), t("aj.idiomaBotD"))
     }
     Grupo(t("aj.g.avisos")) {
         Linha(Icons.Rounded.BedtimeOff, t("aj.silencio"), t("aj.silencioD"), fim = { Interruptor(bot.silencio, t("aj.silencio"), { v -> l.mudarBot { it.copy(silencio = v) } }) }); Divisoria()

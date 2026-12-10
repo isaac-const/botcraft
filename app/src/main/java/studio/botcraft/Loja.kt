@@ -55,7 +55,7 @@ class Loja(app: Application) : AndroidViewModel(app) {
 
     fun snapshot(): JSONObject {
         val b = bot.value
-        return JSONObject().put("prefixo", prefixo.value).put("silencio", b.silencio).put("de", b.de).put("ate", b.ate).put("limite", b.limite).put("menu", textoMenu())
+        return JSONObject().put("prefixo", prefixo.value).put("silencio", b.silencio).put("de", b.de).put("ate", b.ate).put("menu", textoMenu())
             .put("comandos", JSONArray().also { a -> pacotes.value.flatMap { it.cmds }.forEach { c -> a.put(JSONObject().put("k", c.k).put("on", c.on).put("admin", c.admin).put("aliases", JSONArray(c.aliases))) } })
     }
     fun mudarCfg(f: (Config) -> Config) { cfg.update(f); arm.salvar(cfg.value) }

@@ -67,7 +67,6 @@
     <string name="ini_bateriaA">Fix in 3 steps</string>
     <string name="ini_bateriaOk">I already did this</string>
     <string name="ini_notif">Persistent notification</string>
-    <string name="ini_notifT">BotCraft is on</string>
     <string name="cmd_busca">Search commands</string>
     <string name="cmd_futuro">Coming soon</string>
     <string name="cmd_admins">Admins only</string>
@@ -309,7 +308,6 @@
     <string name="an_termo">word</string>
     <string name="an_ativar">enable,activate</string>
     <string name="an_desativar">disable,deactivate</string>
-    <string name="servico_texto">Replying on WhatsApp</string>
     <string name="ini_recentesVazio">No uses yet. Send a photo with the caption %1$s in a private chat or in a group you turned on.</string>
     <string name="con_pais">Country</string>
     <string name="con_erroCodigo">Could not generate the code. Check the number and your internet and try again.</string>
@@ -352,8 +350,8 @@
     <string name="m_apostas">Bets your coins</string>
     <string name="m_termo">Guess the word of the day</string>
     <string name="ini_reiniciar">Restart bot</string>
-    <string name="servico_tConectando">BotCraft connecting</string>
     <string name="servico_conectando">Connecting to WhatsApp</string>
-    <string name="servico_tPausado">BotCraft paused</string>
-    <string name="servico_pausado">Not replying right now</string>
+    <string name="servico_conectado">Connected</string>
+    <string name="servico_reconectando">Reconnecting…</string>
+    <string name="servico_desconectado">Disconnected</string>
 </resources>

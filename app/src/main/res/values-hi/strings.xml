@@ -67,7 +67,6 @@
     <string name="ini_bateriaA">3 स्टेप में ठीक करें</string>
     <string name="ini_bateriaOk">मैंने यह कर लिया</string>
     <string name="ini_notif">स्थायी नोटिफ़िकेशन</string>
-    <string name="ini_notifT">BotCraft चालू है</string>
     <string name="cmd_busca">कमांड खोजें</string>
     <string name="cmd_futuro">जल्द आ रहा है</string>
     <string name="cmd_admins">सिर्फ़ एडमिन</string>
@@ -295,7 +294,6 @@
     <string name="idioma_auto">अपने आप (फ़ोन की भाषा)</string>
     <string name="idioma_igual">ऐप जैसी</string>
     <string name="idioma_atual">%1$s</string>
-    <string name="servico_texto">WhatsApp पर जवाब दे रहा है</string>
     <string name="ini_recentesVazio">अभी कोई उपयोग नहीं। निजी चैट में या चालू किए ग्रुप में %1$s कैप्शन के साथ फ़ोटो भेजें।</string>
     <string name="con_pais">देश</string>
     <string name="con_erroCodigo">कोड नहीं बन सका। नंबर और इंटरनेट जाँचें और फिर कोशिश करें।</string>
@@ -338,8 +336,8 @@
     <string name="m_apostas">सिक्कों पर दाँव</string>
     <string name="m_termo">आज का शब्द पहचानें</string>
     <string name="ini_reiniciar">बॉट रीस्टार्ट करें</string>
-    <string name="servico_tConectando">BotCraft कनेक्ट हो रहा है</string>
     <string name="servico_conectando">WhatsApp से कनेक्ट हो रहा है</string>
-    <string name="servico_tPausado">BotCraft रुका है</string>
-    <string name="servico_pausado">अभी जवाब नहीं दे रहा</string>
+    <string name="servico_conectado">कनेक्टेड</string>
+    <string name="servico_reconectando">फिर से कनेक्ट हो रहा है…</string>
+    <string name="servico_desconectado">डिस्कनेक्ट</string>
 </resources>

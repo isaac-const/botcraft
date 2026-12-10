@@ -65,7 +65,6 @@
  "ini.bateriaA": "Fix in 3 steps",
  "ini.bateriaOk": "I already did this",
  "ini.notif": "Persistent notification",
- "ini.notifT": "BotCraft is on",
  "cmd.busca": "Search commands",
  "cmd.futuro": "Coming soon",
  "cmd.admins": "Admins only",
@@ -398,7 +397,6 @@
  "bot.termoPerdeu": "😢 Out of tries. The word was *{x}*.",
  "bot.ativado": "✅ Bot enabled in this group.",
  "bot.desativado": "⏹️ Bot disabled in this group.",
- "servico.texto": "Replying on WhatsApp",
  "ini.recentesVazio": "No uses yet. Send a photo with the caption {c} in a private chat or in a group you turned on.",
  "con.pais": "Country",
  "con.erroCodigo": "Could not generate the code. Check the number and your internet and try again.",
@@ -446,8 +444,8 @@
  "bot.dlIgFoto": "That Instagram post has no video (only public videos and reels work).",
  "bot.dlIgPriv": "I couldn't get that Instagram video. It only works with public posts.",
  "ini.reiniciar": "Restart bot",
- "servico.tConectando": "BotCraft connecting",
  "servico.conectando": "Connecting to WhatsApp",
- "servico.tPausado": "BotCraft paused",
- "servico.pausado": "Not replying right now"
+ "servico.conectado": "Connected",
+ "servico.reconectando": "Reconnecting…",
+ "servico.desconectado": "Disconnected"
 }

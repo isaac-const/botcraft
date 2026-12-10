@@ -65,7 +65,6 @@
  "ini.bateriaA": "Resolver en 3 pasos",
  "ini.bateriaOk": "Ya lo hice",
  "ini.notif": "Notificación fija",
- "ini.notifT": "BotCraft encendido",
  "cmd.busca": "Buscar comando",
  "cmd.futuro": "Próximamente",
  "cmd.admins": "Solo admins",
@@ -293,7 +292,6 @@
  "idioma.auto": "Automático (idioma del celular)",
  "idioma.igual": "Igual que la app",
  "idioma.atual": "{nome}",
- "servico.texto": "Respondiendo en WhatsApp",
  "ini.recentesVazio": "Aún no hay usos. Envía una foto con el texto {c} en un chat privado o en un grupo que activaste.",
  "con.pais": "País",
  "con.erroCodigo": "No pude generar el código. Revisa el número y tu internet e inténtalo de nuevo.",
@@ -446,8 +444,8 @@
  "bot.dlIgFoto": "Esa publicación de Instagram no tiene video (solo funcionan videos y reels públicos).",
  "bot.dlIgPriv": "No pude obtener ese video de Instagram. Solo funciona con publicaciones públicas.",
  "ini.reiniciar": "Reiniciar bot",
- "servico.tConectando": "BotCraft conectando",
  "servico.conectando": "Conectando con WhatsApp",
- "servico.tPausado": "BotCraft en pausa",
- "servico.pausado": "No está respondiendo ahora"
+ "servico.conectado": "Conectado",
+ "servico.reconectando": "Reconectando…",
+ "servico.desconectado": "Desconectado"
 }

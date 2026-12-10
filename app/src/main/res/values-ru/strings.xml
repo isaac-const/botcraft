@@ -67,7 +67,6 @@
     <string name="ini_bateriaA">Решить в 3 шага</string>
     <string name="ini_bateriaOk">Я это сделал</string>
     <string name="ini_notif">Постоянное уведомление</string>
-    <string name="ini_notifT">BotCraft включён</string>
     <string name="cmd_busca">Найти команду</string>
     <string name="cmd_futuro">Скоро</string>
     <string name="cmd_admins">Только админы</string>
@@ -295,7 +294,6 @@
     <string name="idioma_auto">Автоматически (язык телефона)</string>
     <string name="idioma_igual">Как в приложении</string>
     <string name="idioma_atual">%1$s</string>
-    <string name="servico_texto">Отвечает в WhatsApp</string>
     <string name="ini_recentesVazio">Пока нет использований. Отправьте фото с подписью %1$s в личном чате или во включённой группе.</string>
     <string name="con_pais">Страна</string>
     <string name="con_erroCodigo">Не удалось получить код. Проверьте номер и интернет и повторите.</string>
@@ -338,8 +336,8 @@
     <string name="m_apostas">Ставка монетами</string>
     <string name="m_termo">Угадайте слово дня</string>
     <string name="ini_reiniciar">Перезапустить бота</string>
-    <string name="servico_tConectando">BotCraft подключается</string>
     <string name="servico_conectando">Подключение к WhatsApp</string>
-    <string name="servico_tPausado">BotCraft на паузе</string>
-    <string name="servico_pausado">Сейчас не отвечает</string>
+    <string name="servico_conectado">Подключено</string>
+    <string name="servico_reconectando">Переподключение…</string>
+    <string name="servico_desconectado">Отключено</string>
 </resources>

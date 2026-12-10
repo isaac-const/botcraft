@@ -67,7 +67,6 @@
     <string name="ini_bateriaA">Selesaikan dalam 3 langkah</string>
     <string name="ini_bateriaOk">Sudah saya lakukan</string>
     <string name="ini_notif">Notifikasi tetap</string>
-    <string name="ini_notifT">BotCraft aktif</string>
     <string name="cmd_busca">Cari perintah</string>
     <string name="cmd_futuro">Segera hadir</string>
     <string name="cmd_admins">Hanya admin</string>
@@ -295,7 +294,6 @@
     <string name="idioma_auto">Otomatis (bahasa ponsel)</string>
     <string name="idioma_igual">Sama seperti aplikasi</string>
     <string name="idioma_atual">%1$s</string>
-    <string name="servico_texto">Membalas di WhatsApp</string>
     <string name="ini_recentesVazio">Belum ada penggunaan. Kirim foto dengan keterangan %1$s di chat pribadi atau di grup yang Anda aktifkan.</string>
     <string name="con_pais">Negara</string>
     <string name="con_erroCodigo">Tidak bisa membuat kode. Periksa nomor dan internet lalu coba lagi.</string>
@@ -352,8 +350,8 @@
     <string name="m_apostas">Taruhan koin Anda</string>
     <string name="m_termo">Tebak kata hari ini</string>
     <string name="ini_reiniciar">Mulai ulang bot</string>
-    <string name="servico_tConectando">BotCraft menyambung</string>
     <string name="servico_conectando">Menyambung ke WhatsApp</string>
-    <string name="servico_tPausado">BotCraft dijeda</string>
-    <string name="servico_pausado">Tidak membalas saat ini</string>
+    <string name="servico_conectado">Terhubung</string>
+    <string name="servico_reconectando">Menyambung ulang…</string>
+    <string name="servico_desconectado">Terputus</string>
 </resources>

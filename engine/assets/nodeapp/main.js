@@ -172,6 +172,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
   // Laço de 1 segundo: lê pedidos do Kotlin.
   setInterval(async () => {
     lerCfg();
+    if (!fs.existsSync(f('estado.json'))) salvar(); // o app apaga o arquivo ao abrir; o estado real do Node é reescrito na hora
     if (fs.existsSync(f('sair.txt'))) {
       fs.unlinkSync(f('sair.txt'));
       try { await sock?.logout(); } catch {} fechar(); await limparSessao(); db.d.ativos = {}; db.agora(); grupos = []; salvarGrupos(); pedidoCodigo = null; pedidoQr = false; poe({ estado: 'desconectado', codigo: null, qr: null, numero: null, erro: null });

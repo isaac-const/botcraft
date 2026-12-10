@@ -67,7 +67,6 @@
     <string name="ini_bateriaA">Régler en 3 étapes</string>
     <string name="ini_bateriaOk">C\'est fait</string>
     <string name="ini_notif">Notification permanente</string>
-    <string name="ini_notifT">BotCraft activé</string>
     <string name="cmd_busca">Rechercher une commande</string>
     <string name="cmd_futuro">Bientôt</string>
     <string name="cmd_admins">Admins uniquement</string>
@@ -295,7 +294,6 @@
     <string name="idioma_auto">Automatique (langue du téléphone)</string>
     <string name="idioma_igual">Comme l\'appli</string>
     <string name="idioma_atual">%1$s</string>
-    <string name="servico_texto">Répond sur WhatsApp</string>
     <string name="ini_recentesVazio">Aucun usage pour l\'instant. Envoyez une photo avec la légende %1$s dans une conversation privée ou dans un groupe activé.</string>
     <string name="con_pais">Pays</string>
     <string name="con_erroCodigo">Impossible de générer le code. Vérifiez le numéro et la connexion, puis réessayez.</string>
@@ -352,8 +350,8 @@
     <string name="m_apostas">Pariez vos pièces</string>
     <string name="m_termo">Devinez le mot du jour</string>
     <string name="ini_reiniciar">Redémarrer le bot</string>
-    <string name="servico_tConectando">BotCraft se connecte</string>
     <string name="servico_conectando">Connexion à WhatsApp</string>
-    <string name="servico_tPausado">BotCraft en pause</string>
-    <string name="servico_pausado">Ne répond pas pour le moment</string>
+    <string name="servico_conectado">Connecté</string>
+    <string name="servico_reconectando">Reconnexion…</string>
+    <string name="servico_desconectado">Déconnecté</string>
 </resources>

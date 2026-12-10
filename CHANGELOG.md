@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.1] - 2026-12-10
+### Corrigido
+- Ao sair do app e voltar, a tela dizia "Bot desligado" com o bot ainda conectado, e o botão de ligar parecia não fazer nada. O app agora lê o estado real do bot e mostra "Conectando" na hora em que você liga.
+- A notificação ficava dizendo que o bot estava ligado mesmo com ele desligado. Agora ela acompanha o estado real (Conectado, Conectando, Reconectando, Desconectado) e some sozinha quando o bot está desligado.
+### Alterado
+- O texto da notificação deixou de ser "Respondendo no WhatsApp" e passou a mostrar só o estado, como "Conectado".
+
 ## [0.14.0] - 2026-12-10
 ### Alterado
 - As figurinhas animadas com som (`!sa`, `!fsa`, `!csa`) agora têm até 30 segundos, como no ZapBot Studio (antes eram 10). Para caber em 600 KB, o app baixa a qualidade e os quadros por segundo antes de encurtar o vídeo: vídeos simples saem fluidos, vídeos pesados saem com poucos quadros por segundo.

@@ -67,7 +67,6 @@
     <string name="ini_bateriaA">Resolver em 3 passos</string>
     <string name="ini_bateriaOk">Já fiz isso</string>
     <string name="ini_notif">Notificação fixa</string>
-    <string name="ini_notifT">BotCraft ligado</string>
     <string name="cmd_busca">Buscar comando</string>
     <string name="cmd_futuro">Em breve</string>
     <string name="cmd_admins">Só admins</string>
@@ -309,7 +308,6 @@
     <string name="an_termo">termo</string>
     <string name="an_ativar">ativar</string>
     <string name="an_desativar">desativar</string>
-    <string name="servico_texto">Respondendo no WhatsApp</string>
     <string name="ini_recentesVazio">Nenhum uso ainda. Mande uma foto com a legenda %1$s numa conversa privada ou num grupo que você ligou.</string>
     <string name="con_pais">País</string>
     <string name="con_erroCodigo">Não consegui gerar o código. Confira o número e a internet e tente de novo.</string>
@@ -352,8 +350,8 @@
     <string name="m_apostas">Aposta suas moedas</string>
     <string name="m_termo">Adivinhe a palavra do dia</string>
     <string name="ini_reiniciar">Reiniciar bot</string>
-    <string name="servico_tConectando">BotCraft conectando</string>
     <string name="servico_conectando">Conectando ao WhatsApp</string>
-    <string name="servico_tPausado">BotCraft pausado</string>
-    <string name="servico_pausado">Não está respondendo agora</string>
+    <string name="servico_conectado">Conectado</string>
+    <string name="servico_reconectando">Reconectando…</string>
+    <string name="servico_desconectado">Desconectado</string>
 </resources>

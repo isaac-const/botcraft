@@ -65,7 +65,6 @@
  "ini.bateriaA": "Resolver em 3 passos",
  "ini.bateriaOk": "Já fiz isso",
  "ini.notif": "Notificação fixa",
- "ini.notifT": "BotCraft ligado",
  "cmd.busca": "Buscar comando",
  "cmd.futuro": "Em breve",
  "cmd.admins": "Só admins",
@@ -398,7 +397,6 @@
  "bot.termoPerdeu": "😢 Acabaram as tentativas. A palavra era *{x}*.",
  "bot.ativado": "✅ Bot ativado neste grupo.",
  "bot.desativado": "⏹️ Bot desativado neste grupo.",
- "servico.texto": "Respondendo no WhatsApp",
  "ini.recentesVazio": "Nenhum uso ainda. Mande uma foto com a legenda {c} numa conversa privada ou num grupo que você ligou.",
  "con.pais": "País",
  "con.erroCodigo": "Não consegui gerar o código. Confira o número e a internet e tente de novo.",
@@ -446,8 +444,8 @@
  "bot.dlIgFoto": "Esse post do Instagram não tem vídeo (só vídeos e reels públicos funcionam).",
  "bot.dlIgPriv": "Não consegui pegar esse vídeo do Instagram. Só funciona com posts públicos.",
  "ini.reiniciar": "Reiniciar bot",
- "servico.tConectando": "BotCraft conectando",
  "servico.conectando": "Conectando ao WhatsApp",
- "servico.tPausado": "BotCraft pausado",
- "servico.pausado": "Não está respondendo agora"
+ "servico.conectado": "Conectado",
+ "servico.reconectando": "Reconectando…",
+ "servico.desconectado": "Desconectado"
 }

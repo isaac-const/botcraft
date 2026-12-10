@@ -67,7 +67,6 @@
     <string name="ini_bateriaA">الحل في 3 خطوات</string>
     <string name="ini_bateriaOk">قمت بذلك</string>
     <string name="ini_notif">إشعار دائم</string>
-    <string name="ini_notifT">BotCraft يعمل</string>
     <string name="cmd_busca">ابحث عن أمر</string>
     <string name="cmd_futuro">قريبًا</string>
     <string name="cmd_admins">للمشرفين فقط</string>
@@ -295,7 +294,6 @@
     <string name="idioma_auto">تلقائي (لغة الهاتف)</string>
     <string name="idioma_igual">نفس لغة التطبيق</string>
     <string name="idioma_atual">%1$s</string>
-    <string name="servico_texto">يردّ على واتساب</string>
     <string name="ini_recentesVazio">لا توجد استخدامات بعد. أرسل صورة بالتعليق %1$s في محادثة خاصة أو في مجموعة فعّلتها.</string>
     <string name="con_pais">الدولة</string>
     <string name="con_erroCodigo">تعذّر إنشاء الرمز. تحقق من الرقم والإنترنت وحاول مجددًا.</string>
@@ -338,8 +336,8 @@
     <string name="m_apostas">الرهان بعملاتك</string>
     <string name="m_termo">خمّن كلمة اليوم</string>
     <string name="ini_reiniciar">إعادة تشغيل البوت</string>
-    <string name="servico_tConectando">BotCraft يتصل</string>
     <string name="servico_conectando">جارٍ الاتصال بواتساب</string>
-    <string name="servico_tPausado">BotCraft متوقف مؤقتًا</string>
-    <string name="servico_pausado">لا يرد حاليًا</string>
+    <string name="servico_conectado">متصل</string>
+    <string name="servico_reconectando">جارٍ إعادة الاتصال…</string>
+    <string name="servico_desconectado">غير متصل</string>
 </resources>

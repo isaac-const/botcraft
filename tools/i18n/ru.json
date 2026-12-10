@@ -65,7 +65,6 @@
  "ini.bateriaA": "Решить в 3 шага",
  "ini.bateriaOk": "Я это сделал",
  "ini.notif": "Постоянное уведомление",
- "ini.notifT": "BotCraft включён",
  "cmd.busca": "Найти команду",
  "cmd.futuro": "Скоро",
  "cmd.admins": "Только админы",
@@ -293,7 +292,6 @@
  "idioma.auto": "Автоматически (язык телефона)",
  "idioma.igual": "Как в приложении",
  "idioma.atual": "{nome}",
- "servico.texto": "Отвечает в WhatsApp",
  "ini.recentesVazio": "Пока нет использований. Отправьте фото с подписью {c} в личном чате или во включённой группе.",
  "con.pais": "Страна",
  "con.erroCodigo": "Не удалось получить код. Проверьте номер и интернет и повторите.",
@@ -432,8 +430,8 @@
  "bot.dlIgFoto": "В этом посте Instagram нет видео (работают только публичные видео и reels).",
  "bot.dlIgPriv": "Не удалось получить это видео из Instagram. Работает только с публичными постами.",
  "ini.reiniciar": "Перезапустить бота",
- "servico.tConectando": "BotCraft подключается",
  "servico.conectando": "Подключение к WhatsApp",
- "servico.tPausado": "BotCraft на паузе",
- "servico.pausado": "Сейчас не отвечает"
+ "servico.conectado": "Подключено",
+ "servico.reconectando": "Переподключение…",
+ "servico.desconectado": "Отключено"
 }

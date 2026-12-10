@@ -65,7 +65,6 @@
  "ini.bateriaA": "Régler en 3 étapes",
  "ini.bateriaOk": "C'est fait",
  "ini.notif": "Notification permanente",
- "ini.notifT": "BotCraft activé",
  "cmd.busca": "Rechercher une commande",
  "cmd.futuro": "Bientôt",
  "cmd.admins": "Admins uniquement",
@@ -293,7 +292,6 @@
  "idioma.auto": "Automatique (langue du téléphone)",
  "idioma.igual": "Comme l'appli",
  "idioma.atual": "{nome}",
- "servico.texto": "Répond sur WhatsApp",
  "ini.recentesVazio": "Aucun usage pour l'instant. Envoyez une photo avec la légende {c} dans une conversation privée ou dans un groupe activé.",
  "con.pais": "Pays",
  "con.erroCodigo": "Impossible de générer le code. Vérifiez le numéro et la connexion, puis réessayez.",
@@ -446,8 +444,8 @@
  "bot.dlIgFoto": "Ce post Instagram n'a pas de vidéo (seuls les vidéos et reels publics fonctionnent).",
  "bot.dlIgPriv": "Je n'ai pas pu récupérer cette vidéo Instagram. Cela ne marche qu'avec les posts publics.",
  "ini.reiniciar": "Redémarrer le bot",
- "servico.tConectando": "BotCraft se connecte",
  "servico.conectando": "Connexion à WhatsApp",
- "servico.tPausado": "BotCraft en pause",
- "servico.pausado": "Ne répond pas pour le moment"
+ "servico.conectado": "Connecté",
+ "servico.reconectando": "Reconnexion…",
+ "servico.desconectado": "Déconnecté"
 }

@@ -65,7 +65,6 @@
  "ini.bateriaA": "الحل في 3 خطوات",
  "ini.bateriaOk": "قمت بذلك",
  "ini.notif": "إشعار دائم",
- "ini.notifT": "BotCraft يعمل",
  "cmd.busca": "ابحث عن أمر",
  "cmd.futuro": "قريبًا",
  "cmd.admins": "للمشرفين فقط",
@@ -293,7 +292,6 @@
  "idioma.auto": "تلقائي (لغة الهاتف)",
  "idioma.igual": "نفس لغة التطبيق",
  "idioma.atual": "{nome}",
- "servico.texto": "يردّ على واتساب",
  "ini.recentesVazio": "لا توجد استخدامات بعد. أرسل صورة بالتعليق {c} في محادثة خاصة أو في مجموعة فعّلتها.",
  "con.pais": "الدولة",
  "con.erroCodigo": "تعذّر إنشاء الرمز. تحقق من الرقم والإنترنت وحاول مجددًا.",
@@ -432,8 +430,8 @@
  "bot.dlIgFoto": "منشور Instagram هذا لا يحتوي على فيديو (تعمل فقط الفيديوهات والريلز العامة).",
  "bot.dlIgPriv": "لم أستطع جلب فيديو Instagram هذا. يعمل فقط مع المنشورات العامة.",
  "ini.reiniciar": "إعادة تشغيل البوت",
- "servico.tConectando": "BotCraft يتصل",
  "servico.conectando": "جارٍ الاتصال بواتساب",
- "servico.tPausado": "BotCraft متوقف مؤقتًا",
- "servico.pausado": "لا يرد حاليًا"
+ "servico.conectado": "متصل",
+ "servico.reconectando": "جارٍ إعادة الاتصال…",
+ "servico.desconectado": "غير متصل"
 }

@@ -67,7 +67,6 @@
     <string name="ini_bateriaA">In 3 Schritten lösen</string>
     <string name="ini_bateriaOk">Habe ich erledigt</string>
     <string name="ini_notif">Dauerhafte Benachrichtigung</string>
-    <string name="ini_notifT">BotCraft ist an</string>
     <string name="cmd_busca">Befehl suchen</string>
     <string name="cmd_futuro">Demnächst</string>
     <string name="cmd_admins">Nur Admins</string>
@@ -295,7 +294,6 @@
     <string name="idioma_auto">Automatisch (Handysprache)</string>
     <string name="idioma_igual">Wie die App</string>
     <string name="idioma_atual">%1$s</string>
-    <string name="servico_texto">Antwortet auf WhatsApp</string>
     <string name="ini_recentesVazio">Noch keine Nutzung. Sende ein Foto mit dem Text %1$s in einem privaten Chat oder in einer eingeschalteten Gruppe.</string>
     <string name="con_pais">Land</string>
     <string name="con_erroCodigo">Der Code konnte nicht erzeugt werden. Prüfe Nummer und Internet und versuche es erneut.</string>
@@ -352,8 +350,8 @@
     <string name="m_apostas">Wette mit deinen Münzen</string>
     <string name="m_termo">Errate das Wort des Tages</string>
     <string name="ini_reiniciar">Bot neu starten</string>
-    <string name="servico_tConectando">BotCraft verbindet</string>
     <string name="servico_conectando">Verbindung mit WhatsApp</string>
-    <string name="servico_tPausado">BotCraft pausiert</string>
-    <string name="servico_pausado">Antwortet gerade nicht</string>
+    <string name="servico_conectado">Verbunden</string>
+    <string name="servico_reconectando">Verbindung wird neu aufgebaut…</string>
+    <string name="servico_desconectado">Getrennt</string>
 </resources>

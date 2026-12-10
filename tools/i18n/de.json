@@ -65,7 +65,6 @@
  "ini.bateriaA": "In 3 Schritten lösen",
  "ini.bateriaOk": "Habe ich erledigt",
  "ini.notif": "Dauerhafte Benachrichtigung",
- "ini.notifT": "BotCraft ist an",
  "cmd.busca": "Befehl suchen",
  "cmd.futuro": "Demnächst",
  "cmd.admins": "Nur Admins",
@@ -293,7 +292,6 @@
  "idioma.auto": "Automatisch (Handysprache)",
  "idioma.igual": "Wie die App",
  "idioma.atual": "{nome}",
- "servico.texto": "Antwortet auf WhatsApp",
  "ini.recentesVazio": "Noch keine Nutzung. Sende ein Foto mit dem Text {c} in einem privaten Chat oder in einer eingeschalteten Gruppe.",
  "con.pais": "Land",
  "con.erroCodigo": "Der Code konnte nicht erzeugt werden. Prüfe Nummer und Internet und versuche es erneut.",
@@ -446,8 +444,8 @@
  "bot.dlIgFoto": "Dieser Instagram-Beitrag hat kein Video (nur öffentliche Videos und Reels funktionieren).",
  "bot.dlIgPriv": "Ich konnte dieses Instagram-Video nicht holen. Es funktioniert nur mit öffentlichen Beiträgen.",
  "ini.reiniciar": "Bot neu starten",
- "servico.tConectando": "BotCraft verbindet",
  "servico.conectando": "Verbindung mit WhatsApp",
- "servico.tPausado": "BotCraft pausiert",
- "servico.pausado": "Antwortet gerade nicht"
+ "servico.conectado": "Verbunden",
+ "servico.reconectando": "Verbindung wird neu aufgebaut…",
+ "servico.desconectado": "Getrennt"
 }

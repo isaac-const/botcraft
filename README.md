@@ -32,7 +32,7 @@ Um bot de WhatsApp que roda **dentro do seu celular**, com o seu próprio númer
 - **Ajustes**: tema (sistema, claro ou escuro), cor, tamanho do texto, densidade, silêncio, bateria e o bloco de apoio com a chave Pix.
 
 ## Privacidade e apoio
-Nada sai do aparelho: não há nuvem, conta nem cadastro. O BotCraft é grátis, sem anúncio, limite ou assinatura. Se ele te ajudou, o bloco no topo dos Ajustes tem a chave Pix com botão de copiar (`CHAVE_PIX` em `app/src/main/java/studio/botcraft/ui/Apoiar.kt`).
+Nada sai do aparelho: não há nuvem, conta nem cadastro. O BotCraft é grátis, sem anúncio, limite ou assinatura. Se ele te ajudou, o bloco no topo dos Ajustes tem a chave Pix com botão de copiar e um botão para o [Buy Me a Coffee](https://buymeacoffee.com/botcraft), que aceita cartão de qualquer país (`CHAVE_PIX` e `LINK_BMC` em `app/src/main/java/studio/botcraft/ui/Apoiar.kt`).
 
 ## Como funciona por dentro
 O app é nativo (Kotlin, Jetpack Compose, Material 3). Um serviço em primeiro plano hospeda o motor do bot: Node 24 embutido (nodejs-mobile) rodando o [Baileys](https://github.com/WhiskeySockets/Baileys). O app e o Node conversam por arquivos na pasta `work` do aparelho (`cfg.json`, `estado.json`, `grupos.json`, `dados.json` e pedidos como `pair.txt` e `qr.txt`). As imagens e vídeos viram WebP no lado Kotlin (`Figurinhas.kt`, `VideoFigurinha.kt`), e o Node só envia.

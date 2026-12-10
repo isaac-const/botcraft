@@ -361,11 +361,12 @@
     <string name="con_q3">Toque em Conectar um aparelho.</string>
     <string name="con_q4">Aponte a câmera para o QR desta tela.</string>
     <string name="ap_h">O BotCraft é grátis</string>
-    <string name="ap_d">Sem assinatura, sem limite e sem anúncio. Se ele te ajudou, uma doação por Pix mantém o app vivo.</string>
+    <string name="ap_d">Sem assinatura, sem limite e sem anúncio. Se ele te ajudou, uma doação mantém o app vivo. Pix no Brasil, cartão pelo Buy Me a Coffee de qualquer lugar.</string>
     <string name="ap_uso">Doar é opcional e não muda nada no que o bot faz.</string>
     <string name="ap_pix">Chave Pix (aleatória)</string>
     <string name="ap_copiar">Copiar chave Pix</string>
     <string name="ap_copiada">Chave copiada. Obrigado!</string>
+    <string name="ap_bmc">Apoiar no Buy Me a Coffee</string>
     <string name="pr_titulo">Prank</string>
     <string name="pr_cartaoD">Responde citando uma mensagem que a pessoa nunca escreveu, em grupo ou no privado.</string>
     <string name="pr_intro">O bot manda uma resposta num grupo ou no privado citando uma frase que a pessoa escolhida nunca escreveu. Escolha a conversa e a pessoa, escreva o que ela \"disse\" e a sua resposta.</string>

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.9.2] - 2026-12-10
+### Adicionado
+- Botão "Apoiar no Buy Me a Coffee" no bloco de apoio dos Ajustes, para quem está fora do Brasil e não usa Pix.
+
 ## [0.9.1] - 2026-12-10
 ### Adicionado
 - Prank também na conversa privada: "Conversa privada" na lista de conversas, com a lista de quem já falou com o número no privado ou um número digitado (DDD + número).

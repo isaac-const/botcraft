@@ -19,8 +19,6 @@
 - [Getting started](#getting-started)
 - [Commands](#commands)
 - [Features](#features)
-- [Languages](#languages)
-- [Privacy and support](#privacy-and-support)
 - [How it works](#how-it-works)
 - [Building](#building)
 - [Licenses](#licenses)
@@ -61,24 +59,31 @@ Notes on the media commands:
 - **Prank**: the bot replies in a group or private chat quoting a sentence the chosen person never wrote. Pick the chat and the person, write the fake sentence and your reply, check the preview and confirm.
 - **Settings**: theme (system, light, dark), accent color, text size, density, languages, quiet hours and battery.
 
-## Languages
-The app and the bot speak **Portuguese, English, Spanish, French, Hindi, Arabic, Indonesian, Russian, German and Italian** (Arabic with a mirrored right-to-left layout). Two separate choices in Settings: the app language and the bot's reply language, which follows the app by default. `!termo` has word lists in Portuguese, English and Spanish (other languages use the English list).
-
-To add a language, copy `tools/i18n/en.json`, translate it and run `node tools/gerar-textos.cjs`.
-
-## Privacy and support
-Nothing leaves the device: no cloud, account or sign-up. BotCraft is free, with no ads, limits or subscription. If it helped you, Settings has a Pix key (Brazil) and a [Buy Me a Coffee](https://buymeacoffee.com/botcraft) button that accepts cards from any country.
-
 ## How it works
-The app is native (Kotlin, Jetpack Compose, Material 3). A foreground service hosts the bot engine: Node 24 embedded with nodejs-mobile, running Baileys. The app and Node talk through files in the app's `work` folder (`cfg.json`, `estado.json`, `grupos.json`, `dados.json` and requests such as `pair.txt` and `qr.txt`). Images and videos are converted to WebP on the Kotlin side (`Figurinhas.kt`, `VideoFigurinha.kt`), merged when needed (`Juntar.kt`) and transcribed with whisper.cpp (`Transcricao.kt`); Node only sends the results.
+```mermaid
+flowchart LR
+  UI["Compose UI<br/>(Loja / ViewModel)"] -- "cfg.json, pair.txt, qr.txt" --> W[("filesDir/work")]
+  W -- "estado.json, grupos.json" --> UI
+  S["Servico<br/>(foreground)"] --> N["Node 24<br/>nodejs-mobile + Baileys"]
+  N <-- "in/*.s .sa .t .mux, out/*" --> K["Kotlin workers<br/>WebP, MediaCodec, whisper.cpp"]
+  N <--> WA(("WhatsApp"))
+  N --- W
+```
+
+- **UI**: Kotlin, Jetpack Compose, Material 3. State lives in `Loja`, which writes `cfg.json` on every change.
+- **Engine**: `Servico` starts Node once per process and `engine/assets/nodeapp/main.js` runs Baileys, the command handlers (`comandos.js`) and the downloaders (`dl.js`: youtubei.js, tikwm, fxtwitter, Reddit and Instagram endpoints).
+- **IPC**: plain files in `filesDir/work`, written atomically (`.tmp` then rename). Node drops jobs in `in/` and Kotlin answers in `out/`, picked by file extension.
+- **Native work** (`motor/`): stickers to WebP (`Figurinhas`, `VideoFigurinha`), Reddit audio and video muxing with `MediaMuxer` (`Juntar`), speech to text with whisper.cpp over JNI (`Transcricao`, `Whisper`).
+- **Restart**: Node cannot restart inside a process, so `Reinicio` runs in a separate process, relaunches the app and kills the old one.
+- **i18n**: `tools/i18n/<lang>.json` is the single source. `node tools/gerar-textos.cjs` generates `strings.xml` for every language and the engine's `idiomas.json`. To add a language, copy `en.json`, translate it and run the script.
 
 ```
-app/        Android app (interface, service, sticker conversion)
+app/        Android app (UI, service, native workers)
 engine/     bot engine (Node + Baileys) and the commands
-prototipo/  HTML prototype of the interface (design reference)
-spike/      feasibility test of Node with Baileys on Android
-logo/       the logo and the scripts that draw the icons
-tools/      texts for each language (tools/i18n) and the strings.xml generator
+tools/      i18n sources and the strings generator
+prototipo/  HTML prototype of the UI (design reference)
+spike/      Node + Baileys feasibility test on Android
+logo/       logo and the scripts that draw the icons
 ```
 
 ## Building

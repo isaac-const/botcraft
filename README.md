@@ -11,6 +11,9 @@ Não afiliado ao WhatsApp nem à Meta.
 - `spike/`: teste de viabilidade do Node com Baileys no Android.
 - `tools/gerar-textos.cjs`: gera `strings.xml` a partir dos textos do protótipo.
 
+## Conectar
+Duas formas, em abas na tela Conectar: **Código** (digita o número e o código de 8 caracteres no WhatsApp do mesmo celular) e **QR** (para a conta que está em outro celular: o app mostra o QR do WhatsApp, que o Node renova em `estado.json`, e o outro aparelho escaneia em Aparelhos conectados). O QR é desenhado com a biblioteca zxing (só o gerador). A fonte do app é a Nunito (`licencas/Nunito-OFL.txt`).
+
 ## Grupos
 Em conversa privada o bot sempre responde. Em grupo ele só responde onde o dono ligou, de dois jeitos: a tela **Grupos** do app (lista os grupos do número, com busca, interruptor por grupo, "Desligar todos" e atualizar) ou, dentro do grupo, `!ativar` e `!desativar`, que só valem se saírem do número do dono. A escolha fica em `work/dados.json` (`ativos`), e o Node publica a lista em `work/grupos.json`. Ao desconectar o número, a lista e as escolhas são apagadas.
 

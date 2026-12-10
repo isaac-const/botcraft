@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0] - 2026-12-10
+### Adicionado
+- Aba **QR** na tela Conectar, para quem tem a conta do WhatsApp em outro celular: o app mostra o QR do WhatsApp (muda sozinho) e o outro aparelho escaneia. No mesmo celular continua o código.
+- Fonte Nunito (licença OFL, em `licencas/`) em todo o app, como no protótipo.
+### Corrigido
+- O campo do DDI mostrava `con.pais` em vez de "País".
+- O filtro "Desligados" da aba Comandos ficava cortado com a fonte nova.
+- A dica de "últimos usos" dizia só "em um grupo"; agora cita também a conversa privada.
+
 ## [0.4.0] - 2026-12-10
 ### Adicionado
 - Tela **Grupos**: lista os grupos do número com busca, interruptor por grupo, "Desligar todos" e atualizar. Liga e desliga o bot em cada grupo sem digitar comando.

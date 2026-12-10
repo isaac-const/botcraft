@@ -14,8 +14,8 @@
     <string name="pronto">Pronto</string>
     <string name="boas_titulo">O bot que faz o grupo funcionar</string>
     <string name="boas_sub">Liga no seu celular, com o seu número. Você escolhe os comandos.</string>
-    <string name="boas_f1">Roda no seu aparelho. A sessão e as mensagens nunca vão para a nuvem.</string>
-    <string name="boas_f2">Na nuvem fica só a configuração: comandos, menu, idioma e plano.</string>
+    <string name="boas_f1">Roda no seu aparelho. A sessão e as mensagens ficam só no seu celular.</string>
+    <string name="boas_f2">Sem conta e sem servidor nosso: o app não envia nada seu para lugar nenhum.</string>
     <string name="boas_f3">O celular precisa ficar ligado e com o app aberto em segundo plano.</string>
     <string name="boas_riscoT">Antes de conectar: existe risco de banimento</string>
     <string name="boas_riscoD">O bot usa uma biblioteca não oficial. O WhatsApp pode banir o número que você conectar. Se puder, use um número secundário.</string>
@@ -281,7 +281,7 @@
     <string name="aj_reportar">Reportar um problema</string>
     <string name="aj_reportarD">Erro, travamento ou ideia</string>
     <string name="aj_privacidade">Privacidade e dados</string>
-    <string name="aj_privacidadeD">O que fica no aparelho e o que vai para a nuvem</string>
+    <string name="aj_privacidadeD">Tudo fica no seu aparelho</string>
     <string name="aj_termos">Termos de uso</string>
     <string name="aj_contato">Contato do suporte</string>
     <string name="aj_versao">Versão</string>
@@ -289,7 +289,7 @@
     <string name="aj_desconectar">Desconectar este número</string>
     <string name="aj_desconectarD">Apaga a sessão do aparelho. Você conecta de novo quando quiser.</string>
     <string name="aj_apagar">Apagar todos os meus dados</string>
-    <string name="aj_apagarD">Remove a configuração da nuvem e a sessão do aparelho.</string>
+    <string name="aj_apagarD">Remove a sessão e a configuração do aparelho.</string>
     <string name="aj_tipo">Tipo</string>
     <string name="aj_tipoBug">Problema</string>
     <string name="aj_tipoIdeia">Sugestão</string>
@@ -299,12 +299,12 @@
     <string name="aj_semMsgs">Nunca enviamos mensagens, número nem mídias.</string>
     <string name="aj_enviar">Enviar</string>
     <string name="aj_comoApagar">Como apagar tudo</string>
-    <string name="aj_comoApagarD">Apagar remove a configuração da nuvem e a sessão do aparelho. As mensagens e mídias já ficam só no seu celular.</string>
+    <string name="aj_comoApagarD">Apagar remove a sessão e a configuração do aparelho. As mensagens e mídias já ficam só no seu celular.</string>
     <string name="aj_desconectarQ">Desconectar este número\?</string>
     <string name="aj_desconectarC">O bot para de responder e a sessão é apagada do aparelho. Seus ajustes continuam salvos.</string>
     <string name="aj_desconectarB">Desconectar</string>
     <string name="aj_apagarQ">Apagar todos os dados\?</string>
-    <string name="aj_apagarC">Remove a configuração da nuvem e a sessão do aparelho. Não dá para desfazer.</string>
+    <string name="aj_apagarC">Remove a sessão e a configuração do aparelho. Não dá para desfazer.</string>
     <string name="aj_apagarB">Apagar tudo</string>
     <string name="aj_naoConstruido">Ainda não existe no protótipo</string>
     <string name="aj_enviado">Obrigado. (Exemplo: nada foi enviado.)</string>

@@ -58,5 +58,11 @@
  "ap.uso": "Doar é opcional e não muda nada no que o bot faz.",
  "ap.pix": "Chave Pix (aleatória)",
  "ap.copiar": "Copiar chave Pix",
- "ap.copiada": "Chave copiada. Obrigado!"
+ "ap.copiada": "Chave copiada. Obrigado!",
+ "boas.f1": "Roda no seu aparelho. A sessão e as mensagens ficam só no seu celular.",
+ "boas.f2": "Sem conta e sem servidor nosso: o app não envia nada seu para lugar nenhum.",
+ "aj.privacidadeD": "Tudo fica no seu aparelho",
+ "aj.apagarD": "Remove a sessão e a configuração do aparelho.",
+ "aj.comoApagarD": "Apagar remove a sessão e a configuração do aparelho. As mensagens e mídias já ficam só no seu celular.",
+ "aj.apagarC": "Remove a sessão e a configuração do aparelho. Não dá para desfazer."
 }

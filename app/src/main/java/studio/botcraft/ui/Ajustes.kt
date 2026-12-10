@@ -67,11 +67,9 @@ private fun Bot(l: Loja, ir: (String) -> Unit, nada: () -> Unit) {
 @Composable
 private fun Dados(nada: () -> Unit) {
     Grupo(t("aj.g.local")) {
-        Linha(Icons.Rounded.PhoneAndroid, t("aj.aparelho"), t("aj.aparelhoD")); Divisoria()
-        Linha(Icons.Rounded.Cloud, t("aj.nuvem"), t("aj.nuvemD") + " (" + t("aj.naoConstruido").lowercase() + ")")
+        Linha(Icons.Rounded.PhoneAndroid, t("aj.aparelho"), t("aj.aparelhoD"))
     }
     Grupo(t("aj.g.copia")) {
-        Linha(Icons.Rounded.Sync, t("aj.sync"), t("aj.syncD", "—"), aoClicar = nada); Divisoria()
         Linha(Icons.Rounded.FileUpload, t("aj.exportar"), t("aj.exportarD"), aoClicar = nada); Divisoria()
         Linha(Icons.Rounded.FileDownload, t("aj.importar"), t("aj.importarD"), aoClicar = nada); Divisoria()
         Linha(Icons.Rounded.Info, t("aj.backupAviso"), aviso = true)
@@ -117,7 +115,7 @@ private fun Ajuda(nada: () -> Unit) {
         Linha(Icons.Rounded.PrivacyTip, t("aj.privacidade"), t("aj.privacidadeD"), aoClicar = { priv = true })
     }
     if (priv) AlertDialog({ priv = false }, confirmButton = { TextButton({ priv = false }) { Text(t("fechar")) } }, title = { Text(t("aj.privacidade")) },
-        text = { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { Text(t("aj.aparelhoD")); Text(t("aj.nuvemD")); Text(t("aj.semMsgs")) } })
+        text = { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { Text(t("aj.aparelhoD")); Text(t("aj.semMsgs")) } })
 }
 
 @Composable

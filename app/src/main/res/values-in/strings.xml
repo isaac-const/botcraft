@@ -386,4 +386,22 @@
     <string name="pr_buscaPessoa">Cari nama atau nomor</string>
     <string name="pr_usarNumero">Pakai nomor %1$s</string>
     <string name="pr_semResultado">Tidak ada yang cocok dengan nama atau nomor itu.</string>
+    <string name="pk_mod">Moderasi</string>
+    <string name="c_todos">Menandai semua orang di grup: !semua rapat jam 19.00. Khusus admin.</string>
+    <string name="c_boasvindas">Menyalakan atau mematikan pesan sambutan. Teks sendiri: !selamatdatang Selamat datang, \@nome! Khusus admin.</string>
+    <string name="c_despedida">Menyalakan atau mematikan pesan saat ada yang keluar. Teks sendiri: !perpisahan \@nome keluar. Khusus admin.</string>
+    <string name="c_antilink">Menghapus tautan dari non-admin. Nyala atau mati. Bot harus jadi admin grup.</string>
+    <string name="c_bloquear">Menghapus pesan dengan kata itu: !blokir kata. Tanpa teks, menampilkan kata yang diblokir. Khusus admin.</string>
+    <string name="c_desbloquear">Membuka blokir kata: !bukablokir kata. Khusus admin.</string>
+    <string name="an_todos">semua,tagall</string>
+    <string name="an_boasvindas">selamatdatang</string>
+    <string name="an_despedida">perpisahan</string>
+    <string name="an_antilink">antilink</string>
+    <string name="an_bloquear">blokir</string>
+    <string name="an_desbloquear">bukablokir</string>
+    <string name="up_canal">Pembaruan</string>
+    <string name="up_notifT">BotCraft %1$s sudah rilis</string>
+    <string name="up_notifD">Ketuk untuk melihat yang baru dan memperbarui.</string>
+    <string name="up_avisoAtu">Beri tahu versi baru</string>
+    <string name="up_avisoAtuD">Notifikasi saat versi baru rilis (dicek sekali sehari).</string>
 </resources>

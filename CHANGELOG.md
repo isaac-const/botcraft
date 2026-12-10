@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.0] - 2026-12-10
+### Adicionado
+- Moderação de grupo, um pacote novo de comandos só para admin: `!boasvindas` e `!despedida` (ligam e desligam a mensagem de quem entra e de quem sai; texto próprio com `@nome` e `@grupo`), `!antilink` (apaga links de quem não é admin), `!bloquear` e `!desbloquear` (palavras que o bot apaga; sem texto, lista as bloqueadas) e `!todos` (marca todo mundo). Para apagar mensagens o número do bot precisa ser admin do grupo; se não for, o bot avisa.
+- Aviso de versão nova em segundo plano: uma checagem por dia, mesmo com o bot desligado, e uma notificação "Nova versão X" que abre a tela Novidades. Dá para desligar em Ajustes.
+### Alterado
+- O release passa a ser assinado com uma chave própria, guardada fora do repositório. Quem instalou a 0.15.0 ou antes (chave de teste) precisa desinstalar e instalar de novo uma única vez; as próximas atualizações entram por cima.
+
 ## [0.15.0] - 2026-12-10
 ### Adicionado
 - Instalação da atualização direto pelo app: o botão "Atualizar agora" baixa o APK com barra de progresso, tamanho e velocidade, e abre a confirmação de instalação do Android. Na primeira vez o Android pede para liberar "Instalar apps desconhecidos" para o BotCraft; ao voltar, o download começa sozinho. Dá para cancelar, e há "Abrir no GitHub" se o download falhar.

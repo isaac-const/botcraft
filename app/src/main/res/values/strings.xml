@@ -386,4 +386,22 @@
     <string name="pr_buscaPessoa">Search a name or number</string>
     <string name="pr_usarNumero">Use the number %1$s</string>
     <string name="pr_semResultado">Nobody with that name or number.</string>
+    <string name="pk_mod">Moderation</string>
+    <string name="c_todos">Tags everyone in the group: !everyone meeting at 7pm. Admins only.</string>
+    <string name="c_boasvindas">Turns the welcome message on or off. Custom text: !welcome Welcome, \@nome! Admins only.</string>
+    <string name="c_despedida">Turns the message for when someone leaves on or off. Custom text: !goodbye \@nome left. Admins only.</string>
+    <string name="c_antilink">Deletes links from non-admins. Turns on or off. The bot must be a group admin.</string>
+    <string name="c_bloquear">Deletes messages with the word: !blockword word. With no text, lists the blocked ones. Admins only.</string>
+    <string name="c_desbloquear">Frees a blocked word: !unblockword word. Admins only.</string>
+    <string name="an_todos">everyone,tagall</string>
+    <string name="an_boasvindas">welcome</string>
+    <string name="an_despedida">goodbye</string>
+    <string name="an_antilink">antilink</string>
+    <string name="an_bloquear">blockword</string>
+    <string name="an_desbloquear">unblockword</string>
+    <string name="up_canal">Updates</string>
+    <string name="up_notifT">BotCraft %1$s is out</string>
+    <string name="up_notifD">Tap to see what\'s new and update.</string>
+    <string name="up_avisoAtu">Notify me of new versions</string>
+    <string name="up_avisoAtuD">A notification when a new version is out (checked once a day).</string>
 </resources>

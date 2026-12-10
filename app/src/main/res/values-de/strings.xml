@@ -386,4 +386,22 @@
     <string name="pr_buscaPessoa">Name oder Nummer suchen</string>
     <string name="pr_usarNumero">Nummer %1$s verwenden</string>
     <string name="pr_semResultado">Niemand mit diesem Namen oder dieser Nummer.</string>
+    <string name="pk_mod">Moderation</string>
+    <string name="c_todos">Markiert alle in der Gruppe: !alle Treffen um 19 Uhr. Nur Admins.</string>
+    <string name="c_boasvindas">Schaltet die Willkommensnachricht an oder aus. Eigener Text: !willkommen Willkommen, \@nome! Nur Admins.</string>
+    <string name="c_despedida">Schaltet die Nachricht beim Verlassen an oder aus. Eigener Text: !tschuess \@nome ist gegangen. Nur Admins.</string>
+    <string name="c_antilink">Löscht Links von Nicht-Admins. An oder aus. Der Bot muss Gruppen-Admin sein.</string>
+    <string name="c_bloquear">Löscht Nachrichten mit dem Wort: !sperren Wort. Ohne Text werden die gesperrten aufgelistet. Nur Admins.</string>
+    <string name="c_desbloquear">Gibt ein gesperrtes Wort frei: !entsperren Wort. Nur Admins.</string>
+    <string name="an_todos">alle</string>
+    <string name="an_boasvindas">willkommen</string>
+    <string name="an_despedida">tschuess</string>
+    <string name="an_antilink">antilink</string>
+    <string name="an_bloquear">sperren</string>
+    <string name="an_desbloquear">entsperren</string>
+    <string name="up_canal">Updates</string>
+    <string name="up_notifT">BotCraft %1$s ist da</string>
+    <string name="up_notifD">Tippen, um die Neuerungen zu sehen und zu aktualisieren.</string>
+    <string name="up_avisoAtu">Über neue Versionen informieren</string>
+    <string name="up_avisoAtuD">Eine Benachrichtigung bei neuer Version (einmal täglich geprüft).</string>
 </resources>

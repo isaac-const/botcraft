@@ -20,12 +20,14 @@ object Catalogo {
         Pacote("fig", listOf(c("s", listOf("s", "fig")), c("fs", listOf("fs")), c("cs", listOf("cs")), c("sa", listOf("sa")), c("fsa", listOf("fsa")), c("csa", listOf("csa")), c("midia", listOf("midia")))),
         Pacote("midia", listOf(c("dl", listOf("dl", "baixar")), c("t", listOf("t", "transcrever")), c("traduzir", listOf("traduzir", "tr")))),
         Pacote("grupo", listOf(c("menu", listOf("menu", "ajuda")), c("lembretes", listOf("lembrar")))),
+        Pacote("mod", listOf(c("todos", listOf("todos", "marcar"), admin = true), c("boasvindas", listOf("boasvindas"), admin = true), c("despedida", listOf("despedida"), admin = true),
+            c("antilink", listOf("antilink"), admin = true), c("bloquear", listOf("bloquear"), admin = true), c("desbloquear", listOf("desbloquear", "liberar"), admin = true))),
         Pacote("diver", listOf(c("sorteio", listOf("sorteio")), c("ship", listOf("ship")), c("roleta", listOf("roleta")), c("dado", listOf("dado")), c("moeda", listOf("moeda")), c("escolher", listOf("escolher")), c("bola", listOf("bola")))),
         Pacote("jogos", listOf(c("saldo", listOf("saldo")), c("diaria", listOf("diaria")), c("ranking", listOf("ranking")), c("apostas", listOf("apostar")), c("termo", listOf("termo")))),
     )
     fun padrao(k: String): List<String>? = pacotes.flatMap { it.cmds }.firstOrNull { it.k == k }?.aliases
     /** Comandos que o motor já executa de verdade. Os demais só aparecem na lista. */
-    val implementados = setOf("s", "fs", "cs", "sa", "fsa", "csa", "midia", "dl", "t", "traduzir", "menu", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "escolher", "bola", "saldo", "diaria", "ranking", "apostas", "termo")
+    val implementados = setOf("s", "fs", "cs", "sa", "fsa", "csa", "midia", "dl", "t", "traduzir", "menu", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "escolher", "bola", "todos", "boasvindas", "despedida", "antilink", "bloquear", "desbloquear", "saldo", "diaria", "ranking", "apostas", "termo")
 }
 
 /** Grupo do WhatsApp do usuário. O bot só responde nos grupos com ativo = true. */

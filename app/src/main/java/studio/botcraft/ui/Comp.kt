@@ -40,7 +40,7 @@ fun txl(c: Context, cod: String, k: String, vararg a: Any): String {
 val Int.dens: Float @Composable get() = this * LocalDensidade.current
 
 fun iconeDe(nome: String): ImageVector = when (nome) {
-    "fig" -> Icons.Rounded.StickyNote2; "midia" -> Icons.Rounded.PermMedia; "grupo" -> Icons.Rounded.Groups
+    "fig" -> Icons.Rounded.StickyNote2; "midia" -> Icons.Rounded.PermMedia; "grupo" -> Icons.Rounded.Groups; "mod" -> Icons.Rounded.Shield
     "diver" -> Icons.Rounded.Casino; "jogos" -> Icons.Rounded.Paid; "alertas" -> Icons.Rounded.NotificationsActive; "todos" -> Icons.Rounded.Apps
     else -> Icons.Rounded.Bolt
 }
@@ -51,7 +51,7 @@ fun corPacote(id: String): Pair<Color, Color> {
     val e = LocalExtras.current; val m = MaterialTheme.colorScheme
     return when (id) {
         "fig", "midia" -> m.primaryContainer to m.onPrimaryContainer
-        "grupo" -> e.coral; "diver" -> e.menta; "jogos" -> e.rosa; else -> e.neutro
+        "grupo", "mod" -> e.coral; "diver" -> e.menta; "jogos" -> e.rosa; else -> e.neutro
     }
 }
 

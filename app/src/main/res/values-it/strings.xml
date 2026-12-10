@@ -386,4 +386,22 @@
     <string name="pr_buscaPessoa">Cerca un nome o un numero</string>
     <string name="pr_usarNumero">Usa il numero %1$s</string>
     <string name="pr_semResultado">Nessuno con questo nome o numero.</string>
+    <string name="pk_mod">Moderazione</string>
+    <string name="c_todos">Tagga tutti nel gruppo: !tutti riunione alle 19. Solo admin.</string>
+    <string name="c_boasvindas">Attiva o disattiva il messaggio di benvenuto. Testo tuo: !benvenuto Benvenuto, \@nome! Solo admin.</string>
+    <string name="c_despedida">Attiva o disattiva il messaggio quando qualcuno esce. Testo tuo: !addio \@nome è uscito. Solo admin.</string>
+    <string name="c_antilink">Cancella i link di chi non è admin. Attiva o disattiva. Il bot deve essere admin del gruppo.</string>
+    <string name="c_bloquear">Cancella i messaggi con la parola: !blocca parola. Senza testo, elenca quelle bloccate. Solo admin.</string>
+    <string name="c_desbloquear">Sblocca una parola: !sblocca parola. Solo admin.</string>
+    <string name="an_todos">tutti</string>
+    <string name="an_boasvindas">benvenuto</string>
+    <string name="an_despedida">addio</string>
+    <string name="an_antilink">antilink</string>
+    <string name="an_bloquear">blocca</string>
+    <string name="an_desbloquear">sblocca</string>
+    <string name="up_canal">Aggiornamenti</string>
+    <string name="up_notifT">BotCraft %1$s è disponibile</string>
+    <string name="up_notifD">Tocca per vedere le novità e aggiornare.</string>
+    <string name="up_avisoAtu">Avvisa delle nuove versioni</string>
+    <string name="up_avisoAtuD">Una notifica quando esce una nuova versione (controllo una volta al giorno).</string>
 </resources>

@@ -372,4 +372,16 @@
     <string name="pr_buscaPessoa">ابحث عن اسم أو رقم</string>
     <string name="pr_usarNumero">استخدام الرقم %1$s</string>
     <string name="pr_semResultado">لا أحد بهذا الاسم أو الرقم.</string>
+    <string name="pk_mod">الإشراف</string>
+    <string name="c_todos">يذكر الجميع في المجموعة: !everyone اجتماع الساعة 7 مساءً. للمشرفين فقط.</string>
+    <string name="c_boasvindas">يشغّل رسالة الترحيب أو يوقفها. نص خاص: !welcome أهلاً، \@nome! للمشرفين فقط.</string>
+    <string name="c_despedida">يشغّل رسالة المغادرة أو يوقفها. نص خاص: !goodbye غادر \@nome. للمشرفين فقط.</string>
+    <string name="c_antilink">يحذف الروابط ممن ليس مشرفًا. تشغيل أو إيقاف. يجب أن يكون البوت مشرفًا في المجموعة.</string>
+    <string name="c_bloquear">يحذف الرسائل التي فيها الكلمة: !blockword كلمة. بدون نص يعرض الكلمات المحظورة. للمشرفين فقط.</string>
+    <string name="c_desbloquear">يفك حظر كلمة: !unblockword كلمة. للمشرفين فقط.</string>
+    <string name="up_canal">التحديثات</string>
+    <string name="up_notifT">صدر BotCraft %1$s</string>
+    <string name="up_notifD">اضغط لرؤية الجديد والتحديث.</string>
+    <string name="up_avisoAtu">التنبيه بالإصدارات الجديدة</string>
+    <string name="up_avisoAtuD">إشعار عند صدور إصدار جديد (يُفحص مرة في اليوم).</string>
 </resources>

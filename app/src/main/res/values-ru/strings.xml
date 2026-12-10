@@ -372,4 +372,16 @@
     <string name="pr_buscaPessoa">Поиск по имени или номеру</string>
     <string name="pr_usarNumero">Использовать номер %1$s</string>
     <string name="pr_semResultado">Никого с таким именем или номером.</string>
+    <string name="pk_mod">Модерация</string>
+    <string name="c_todos">Отмечает всех в группе: !everyone встреча в 19:00. Только админы.</string>
+    <string name="c_boasvindas">Включает или выключает приветствие. Свой текст: !welcome Добро пожаловать, \@nome! Только админы.</string>
+    <string name="c_despedida">Включает или выключает сообщение о выходе. Свой текст: !goodbye \@nome ушёл. Только админы.</string>
+    <string name="c_antilink">Удаляет ссылки от не-админов. Включить или выключить. Бот должен быть админом группы.</string>
+    <string name="c_bloquear">Удаляет сообщения с этим словом: !blockword слово. Без текста показывает заблокированные. Только админы.</string>
+    <string name="c_desbloquear">Разблокирует слово: !unblockword слово. Только админы.</string>
+    <string name="up_canal">Обновления</string>
+    <string name="up_notifT">Вышел BotCraft %1$s</string>
+    <string name="up_notifD">Нажмите, чтобы посмотреть новое и обновить.</string>
+    <string name="up_avisoAtu">Уведомлять о новых версиях</string>
+    <string name="up_avisoAtuD">Уведомление при выходе новой версии (проверка раз в день).</string>
 </resources>

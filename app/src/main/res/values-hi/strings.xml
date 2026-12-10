@@ -372,4 +372,16 @@
     <string name="pr_buscaPessoa">नाम या नंबर खोजें</string>
     <string name="pr_usarNumero">नंबर %1$s इस्तेमाल करें</string>
     <string name="pr_semResultado">इस नाम या नंबर वाला कोई नहीं।</string>
+    <string name="pk_mod">मॉडरेशन</string>
+    <string name="c_todos">ग्रुप में सबको टैग करता है: !everyone शाम 7 बजे मीटिंग। सिर्फ़ एडमिन।</string>
+    <string name="c_boasvindas">स्वागत संदेश चालू या बंद करता है। अपना टेक्स्ट: !welcome स्वागत है, \@nome! सिर्फ़ एडमिन।</string>
+    <string name="c_despedida">कोई जाए तो संदेश चालू या बंद करता है। अपना टेक्स्ट: !goodbye \@nome चला गया। सिर्फ़ एडमिन।</string>
+    <string name="c_antilink">जो एडमिन नहीं हैं उनके लिंक मिटाता है। चालू या बंद करें। बॉट ग्रुप का एडमिन होना चाहिए।</string>
+    <string name="c_bloquear">शब्द वाले संदेश मिटाता है: !blockword शब्द। टेक्स्ट के बिना ब्लॉक किए शब्द दिखाता है। सिर्फ़ एडमिन।</string>
+    <string name="c_desbloquear">ब्लॉक किया शब्द खोलता है: !unblockword शब्द। सिर्फ़ एडमिन।</string>
+    <string name="up_canal">अपडेट</string>
+    <string name="up_notifT">BotCraft %1$s आ गया है</string>
+    <string name="up_notifD">नया क्या है देखने और अपडेट करने के लिए टैप करें।</string>
+    <string name="up_avisoAtu">नए वर्ज़न की सूचना</string>
+    <string name="up_avisoAtuD">नया वर्ज़न आने पर नोटिफ़िकेशन (दिन में एक बार जाँच)।</string>
 </resources>

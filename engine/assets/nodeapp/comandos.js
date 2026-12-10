@@ -276,5 +276,7 @@ module.exports = (env) => {
     }
   }
 
-  return { H, meta, ehAdmin, enviar, tique, idDe, arroba, hoje: () => hoje(), norm };
+  const mod = require('./moderacao.js')({ db, cfg, sock, log, enviar, meta, ehAdmin, idDe, arroba, resp, fim, T, U, norm });
+  Object.assign(H, mod.H);
+  return { H, meta, ehAdmin, enviar, tique, idDe, arroba, hoje: () => hoje(), norm, moderar: mod.moderar, aoMudarParticipantes: mod.aoMudarParticipantes };
 };

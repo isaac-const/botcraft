@@ -362,7 +362,7 @@
     <string name="con_q4">Aponte a câmera para o QR desta tela.</string>
     <string name="ap_h">O BotCraft é grátis</string>
     <string name="ap_d">Sem assinatura, sem limite e sem anúncio. Se ele te ajudou, uma doação por Pix mantém o app vivo.</string>
-    <string name="ap_uso">Doar é opcional e não muda nada no que o bot faz. O app usa uma conexão não oficial com o WhatsApp, e a doação não muda o risco de bloqueio do número.</string>
+    <string name="ap_uso">Doar é opcional e não muda nada no que o bot faz.</string>
     <string name="ap_pix">Chave Pix (aleatória)</string>
     <string name="ap_copiar">Copiar chave Pix</string>
     <string name="ap_copiada">Chave copiada. Obrigado!</string>

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.4] - 2026-12-10
+### Adicionado
+- As figurinhas saem com o pacote "BotCraft" e o autor github.com/isaac-const/botcraft (EXIF do WhatsApp), nas estáticas e nas animadas com áudio.
+### Alterado
+- O bloco de doação nos Ajustes ficou cerca de 25% menor e sem a frase sobre a conexão não oficial.
+
 ## [0.8.3] - 2026-12-10
 ### Corrigido
 - A dobradura da marca sumia no canto de cima (mesma cor do corpo); agora aparece mais clara e um pouco maior, em todos os ícones.

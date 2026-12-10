@@ -57,7 +57,7 @@ class Loja(app: Application) : AndroidViewModel(app) {
             val cs = pacotes.value.firstOrNull { it.id == s.id }?.cmds?.filter { it.on && it.k in Catalogo.implementados }.orEmpty()
             if (cs.isNotEmpty()) {
                 sb.append("\n\n*").append(s.nome.ifBlank { txl(ctx, lg, "pk.${s.id}") }).append("*")
-                cs.forEach { sb.append("\n").append(pre).append(apelidoNoIdioma(it, lg)) }
+                cs.forEach { sb.append("\n`").append(pre).append(apelidoNoIdioma(it, lg)).append("` - ").append(txl(ctx, lg, "m.${it.k}")) }
             }
         }
         return sb.append("\n\n").append(txl(ctx, lg, "menu.chamar")).append("\n\n").append(txl(ctx, lg, "menu.rodape")).append("\n").append(Atualizacao.LINK_REPO).toString()

@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,8 +58,10 @@ fun TelaMenu(l: Loja) {
                         val cs = pacotes.first { it.id == s.id }.cmds.filter { it.on && it.k in Catalogo.implementados }
                         if (cs.isNotEmpty()) {
                             Text(nome(s).uppercase(), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, color = m.primary, letterSpacing = 0.8.sp)
-                            cs.forEach { c -> Text(prefixo + c.aliases.first(), Modifier.fillMaxWidth().heightIn(min = 32.dp).clickable { editando = c.k }.wrapContentHeight(Alignment.CenterVertically),
-                                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)) }
+                            cs.forEach { c -> Text(androidx.compose.ui.text.buildAnnotatedString {
+                                withStyle(androidx.compose.ui.text.SpanStyle(fontFamily = FontFamily.Monospace, background = m.onSurface.copy(alpha = .12f))) { append(prefixo + c.aliases.first()) }
+                                append(" - " + t("m.${c.k}")) }, Modifier.fillMaxWidth().heightIn(min = 32.dp).clickable { editando = c.k }.wrapContentHeight(Alignment.CenterVertically),
+                                style = MaterialTheme.typography.bodyMedium) }
                         }
                     }
                     Text(t("menu.chamar"), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = m.onSurfaceVariant)

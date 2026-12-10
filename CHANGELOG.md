@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.11.1] - 2026-12-10
+### Alterado
+- O `!menu` mostra cada comando entre crases (`!s`) seguido de uma descrição curta depois de um traço, no idioma do bot. A prévia do app segue o mesmo formato.
+
 ## [0.11.0] - 2026-12-10
 ### Adicionado
 - Verificação diária de atualização pelos releases do GitHub (ao abrir o app). Se houver versão nova, a Início mostra um cartão com o número, as novidades e o botão "Baixar atualização" (ou "Ignorar").

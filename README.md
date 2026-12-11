@@ -42,10 +42,17 @@ The default command names are in Portuguese. Every command also answers to its n
 | | `!t` | Transcribes a voice message to text, on the phone, with Whisper |
 | Group | `!menu` | Shows the command menu (your own opening message and sections) |
 | | `!lembretes` `!traduzir` | Reminders and translation of a quoted message |
+| | `!regras` | Shows the group rules (admins set them with `!regras <text>`) |
+| | `!topativos` | Ranking of who talks the most, with levels (counts from when the bot was turned on) |
 | | `!ativar` `!desativar` | Turn the bot on or off in a group (owner only) |
 | Fun | `!sorteio` `!ship` `!aleatorio` `!roleta` `!dado` `!moeda` | Raffle, ship, random person, a spinning wheel with your own options (`!roleta Ana, Bia, Caio` sends an animated sticker), dice, coin |
 | Games | `!saldo` `!diaria` `!ranking` `!apostas` `!blackjack` `!termo` | Coins, daily bonus, ranking, bets, blackjack against the dealer (`!blackjack 50`, then `!pedir`, `!parar` or `!dobrar`) and a daily word game |
+| | `!velha` | Tic-tac-toe between two people, with an optional coin bet (`!velha @person 50`, then `!velha 1` to `!velha 9`) |
+| | `!transferir` `!roubar` | Send coins to someone, or try to steal them (40% chance, fine if it fails, 30 min wait) |
 | Moderation | `!boasvindas` `!despedida` `!antilink` `!bloquear` `!desbloquear` `!todos` | Welcome and goodbye messages, link and word filter, tag everyone (admins only) |
+| | `!banir` `!promover` `!rebaixar` | Remove someone, make them admin, take admin away (tag the person or reply to their message; the bot must be an admin) |
+| | `!advertir` `!perdoar` | Warnings: the third one removes the person; `!perdoar` takes one back |
+| | `!fantasmas` | Lists who has not sent a message in N days (`!fantasmas 7`) |
 
 Notes on the media commands:
 - Stickers are saved with the pack name "BotCraft" and this repository as the author.

@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.18.0] - 2026-12-11
+### Adicionado
+- Administração de grupo: `!banir`, `!promover` e `!rebaixar` (marque a pessoa ou responda a mensagem dela), `!advertir` (na terceira advertência a pessoa é removida) e `!perdoar`. O bot precisa ser admin do grupo.
+- `!regras`: mostra as regras do grupo; admins definem com `!regras texto`.
+- `!fantasmas 7`: lista quem não manda mensagem há 7 dias (ou o número que você escolher). Só conta desde que o bot foi ligado no grupo.
+- `!topativos`: ranking de quem mais fala no grupo, com nível.
+- `!velha @pessoa`: jogo da velha entre duas pessoas, com aposta opcional de moedas (`!velha @pessoa 50`, depois `!velha 1` a `!velha 9`). Jogo parado devolve as moedas.
+- `!transferir @pessoa 100` envia moedas e `!roubar @pessoa` tenta roubar (40% de chance, multa se falhar, espera de 30 minutos).
+- Textos novos nos 10 idiomas.
+
 ## [0.17.0] - 2026-12-10
 ### Adicionado
 - `!blackjack`: partida contra a banca com as moedas do grupo. `!blackjack 50` (ou `tudo`) começa, e depois `!pedir`, `!parar` ou `!dobrar`. Blackjack paga 3 para 2, empate devolve a aposta e a partida fica salva (30 minutos sem jogar devolvem a aposta).

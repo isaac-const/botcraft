@@ -388,4 +388,26 @@
     <string name="cmd_conflitoT">दोहराए गए नाम</string>
     <string name="cmd_conflitoD">%1$s एक से ज़्यादा कमांड में है: %2$s। किसी एक का उपनाम बदलें।</string>
     <string name="cmd_apelidoUsado">यह पहले से %1$s में है।</string>
+    <string name="c_banir">किसी को ग्रुप से हटाएँ: !ban \@व्यक्ति (या उसके संदेश का जवाब दें)। सिर्फ़ एडमिन; बॉट का एडमिन होना ज़रूरी है।</string>
+    <string name="m_banir">किसी को ग्रुप से हटाता है</string>
+    <string name="c_promover">किसी को ग्रुप एडमिन बनाएँ: !promote \@व्यक्ति। सिर्फ़ एडमिन; बॉट का एडमिन होना ज़रूरी है।</string>
+    <string name="m_promover">किसी को एडमिन बनाता है</string>
+    <string name="c_rebaixar">किसी का एडमिन पद हटाएँ: !demote \@व्यक्ति। सिर्फ़ एडमिन; बॉट का एडमिन होना ज़रूरी है।</string>
+    <string name="m_rebaixar">किसी का एडमिन पद हटाता है</string>
+    <string name="c_advertir">चेतावनी दें: !warn \@व्यक्ति कारण। तीसरी चेतावनी पर व्यक्ति को हटा दिया जाता है। सिर्फ़ एडमिन।</string>
+    <string name="m_advertir">चेतावनी देता है (3 पर बाहर)</string>
+    <string name="c_perdoar">एक चेतावनी हटाएँ: !forgive \@व्यक्ति। सिर्फ़ एडमिन।</string>
+    <string name="m_perdoar">एक चेतावनी हटाता है</string>
+    <string name="c_regras">ग्रुप के नियम दिखाता है: !rules। एडमिन !rules नियमों का पाठ से बदलते हैं।</string>
+    <string name="m_regras">ग्रुप के नियम दिखाता है</string>
+    <string name="c_fantasmas">बताता है कि कौन कई दिनों से संदेश नहीं भेज रहा: !ghosts 7। सिर्फ़ एडमिन। गिनती तब से जब से बॉट ग्रुप में चालू है।</string>
+    <string name="m_fantasmas">कौन ग्रुप में चुप है</string>
+    <string name="c_topativos">ग्रुप में सबसे ज़्यादा बोलने वालों की रैंकिंग, लेवल के साथ: !topactive। बॉट चालू होने से गिनती।</string>
+    <string name="m_topativos">सबसे ज़्यादा बोलने वालों की रैंकिंग</string>
+    <string name="c_velha">दो लोगों के बीच टिक-टैक-टो: !tictactoe \@व्यक्ति (या सिक्के लगाने के लिए !tictactoe \@व्यक्ति 50), फिर !tictactoe 1 से 9।</string>
+    <string name="m_velha">दो लोगों का टिक-टैक-टो</string>
+    <string name="c_transferir">किसी को सिक्के भेजें: !transfer \@व्यक्ति 100।</string>
+    <string name="m_transferir">किसी को सिक्के भेजता है</string>
+    <string name="c_roubar">किसी के सिक्के चुराने की कोशिश: !steal \@व्यक्ति। 40% बार सफल; असफल हुए तो जुर्माना। 30 मिनट का इंतज़ार।</string>
+    <string name="m_roubar">सिक्के चुराने की कोशिश</string>
 </resources>

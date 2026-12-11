@@ -388,4 +388,26 @@
     <string name="cmd_conflitoT">Повторяющиеся названия</string>
     <string name="cmd_conflitoD">%1$s используется в нескольких командах: %2$s. Измените название одной из них.</string>
     <string name="cmd_apelidoUsado">Уже используется в %1$s.</string>
+    <string name="c_banir">Удаляет человека из группы: !ban \@человек (или ответьте на его сообщение). Только админы; бот должен быть админом.</string>
+    <string name="m_banir">Удаляет человека из группы</string>
+    <string name="c_promover">Делает человека админом: !promote \@человек. Только админы; бот должен быть админом.</string>
+    <string name="m_promover">Делает человека админом</string>
+    <string name="c_rebaixar">Снимает права админа: !demote \@человек. Только админы; бот должен быть админом.</string>
+    <string name="m_rebaixar">Снимает права админа</string>
+    <string name="c_advertir">Выдаёт предупреждение: !warn \@человек причина. На третьем человека удаляют. Только админы.</string>
+    <string name="m_advertir">Выдаёт предупреждение (3 и вылет)</string>
+    <string name="c_perdoar">Снимает одно предупреждение: !forgive \@человек. Только админы.</string>
+    <string name="m_perdoar">Снимает одно предупреждение</string>
+    <string name="c_regras">Показывает правила группы: !rules. Админ меняет их так: !rules текст правил.</string>
+    <string name="m_regras">Показывает правила группы</string>
+    <string name="c_fantasmas">Показывает, кто не писал несколько дней: !ghosts 7. Только админы. Считает с момента включения бота в группе.</string>
+    <string name="m_fantasmas">Кто пропал из группы</string>
+    <string name="c_topativos">Рейтинг самых активных в группе с уровнем: !topactive. Считает с момента включения бота.</string>
+    <string name="m_topativos">Рейтинг самых активных</string>
+    <string name="c_velha">Крестики-нолики вдвоём: !tictactoe \@человек (или !tictactoe \@человек 50, чтобы поставить монеты), затем !tictactoe от 1 до 9.</string>
+    <string name="m_velha">Крестики-нолики вдвоём</string>
+    <string name="c_transferir">Отправляет монеты: !transfer \@человек 100.</string>
+    <string name="m_transferir">Отправляет монеты</string>
+    <string name="c_roubar">Пытается украсть монеты: !steal \@человек. Удаётся в 40% случаев; при провале платите штраф. Пауза 30 минут.</string>
+    <string name="m_roubar">Пытается украсть монеты</string>
 </resources>

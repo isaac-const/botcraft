@@ -29,6 +29,18 @@ module.exports = (env) => {
     return m.m;
   }
   const ehAdmin = (m, quem) => !!m.participants.find((x) => (x.id === quem || x.phoneNumber === quem || x.lid === quem) && x.admin);
+  // Quem é o alvo do comando: a pessoa marcada ou a dona da mensagem respondida. Devolve o participante do grupo, ou null.
+  const idsDe = (p) => [p.id, p.lid, p.phoneNumber].filter(Boolean).map(idDe);
+  const acharP = (m, j) => m.participants.find((p) => idsDe(p).includes(idDe(j)));
+  const euIds = () => [sock().user?.id, sock().user?.lid].filter(Boolean).map(idDe);
+  const souEu = (p) => idsDe(p).some((x) => euIds().includes(x));
+  const canon = (m, j) => acharP(m, j)?.id || j;
+  const esquecer = (jid) => metas.delete(jid);
+  async function alvo(c) {
+    const ctx = c.msg.message.extendedTextMessage?.contextInfo, m = await meta(c.jid);
+    for (const j of [...(c.mencionados || []), ctx?.participant]) { const p = j && acharP(m, j); if (p) return p; }
+    return null;
+  }
   async function enviar(jid, conteudo, opc) { const r = await sock().sendMessage(jid, conteudo, opc); if (r?.key?.id) enviado(r.key.id); return r; }
   const fim = async (v, c, texto, mencoes) => { await resp(c, texto, mencoes); return v; };
   const resp = (c, texto, mencoes = []) => enviar(c.jid, { text: texto, mentions: mencoes }, { quoted: c.msg });
@@ -329,6 +341,7 @@ module.exports = (env) => {
   // Chamado a cada 15 s: lembretes pedidos.
   async function tique() {
     const agora = Date.now(), c = cfg(), on = (k) => c.comandos.find((x) => x.k === k)?.on;
+    if (on('velha')) await gr.tique().catch((e) => log('velha: ' + e.message));
     if (on('lembretes')) {
       const vencidos = db.d.lemb.filter((x) => x.quando <= agora);
       if (vencidos.length) { db.d.lemb = db.d.lemb.filter((x) => x.quando > agora); db.salvar(); }
@@ -336,7 +349,8 @@ module.exports = (env) => {
     }
   }
 
-  const mod = require('./moderacao.js')({ db, cfg, sock, log, enviar, meta, ehAdmin, idDe, arroba, resp, fim, T, U, norm });
-  Object.assign(H, mod.H);
-  return { H, meta, ehAdmin, enviar, tique, idDe, arroba, hoje: () => hoje(), norm, moderar: mod.moderar, aoMudarParticipantes: mod.aoMudarParticipantes };
+  const mod = require('./moderacao.js')({ db, cfg, sock, log, enviar, meta, ehAdmin, idDe, arroba, resp, fim, T, U, norm, alvo, souEu, esquecer });
+  const gr = require('./grupo.js')({ db, sock, enviar, meta, alvo, canon, souEu, idDe, arroba, resp, fim, T, U, N });
+  Object.assign(H, mod.H, gr.H);
+  return { H, meta, ehAdmin, enviar, tique, idDe, arroba, hoje: () => hoje(), norm, moderar: mod.moderar, contar: gr.contar, aoMudarParticipantes: mod.aoMudarParticipantes };
 };

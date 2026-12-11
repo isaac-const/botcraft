@@ -388,4 +388,26 @@
     <string name="cmd_conflitoT">أوامر مكررة</string>
     <string name="cmd_conflitoD">%1$s مستخدم في أكثر من أمر: %2$s. غيّر اسم أحدها.</string>
     <string name="cmd_apelidoUsado">مستخدم بالفعل في %1$s.</string>
+    <string name="c_banir">يزيل شخصًا من المجموعة: !ban \@الشخص (أو ردّ على رسالته). للمشرفين فقط؛ يجب أن يكون البوت مشرفًا.</string>
+    <string name="m_banir">يزيل شخصًا من المجموعة</string>
+    <string name="c_promover">يجعل شخصًا مشرفًا: !promote \@الشخص. للمشرفين فقط؛ يجب أن يكون البوت مشرفًا.</string>
+    <string name="m_promover">يجعل شخصًا مشرفًا</string>
+    <string name="c_rebaixar">يسحب الإشراف من شخص: !demote \@الشخص. للمشرفين فقط؛ يجب أن يكون البوت مشرفًا.</string>
+    <string name="m_rebaixar">يسحب الإشراف من شخص</string>
+    <string name="c_advertir">يعطي إنذارًا: !warn \@الشخص السبب. عند الإنذار الثالث يُزال الشخص. للمشرفين فقط.</string>
+    <string name="m_advertir">يعطي إنذارًا (3 ويُزال)</string>
+    <string name="c_perdoar">يلغي إنذارًا واحدًا: !forgive \@الشخص. للمشرفين فقط.</string>
+    <string name="m_perdoar">يلغي إنذارًا</string>
+    <string name="c_regras">يعرض قواعد المجموعة: !rules. يغيّرها المشرف بـ !rules نص القواعد.</string>
+    <string name="m_regras">يعرض قواعد المجموعة</string>
+    <string name="c_fantasmas">يعرض من لم يرسل رسائل منذ أيام: !ghosts 7. للمشرفين فقط. يحسب منذ تشغيل البوت في المجموعة.</string>
+    <string name="m_fantasmas">من اختفى من المجموعة</string>
+    <string name="c_topativos">ترتيب الأكثر كتابة في المجموعة مع المستوى: !topactive. يحسب منذ تشغيل البوت.</string>
+    <string name="m_topativos">ترتيب الأكثر نشاطًا</string>
+    <string name="c_velha">إكس أو بين شخصين: !tictactoe \@الشخص (أو !tictactoe \@الشخص 50 للمراهنة بالعملات)، ثم !tictactoe من 1 إلى 9.</string>
+    <string name="m_velha">إكس أو بين شخصين</string>
+    <string name="c_transferir">يرسل عملات لشخص: !transfer \@الشخص 100.</string>
+    <string name="m_transferir">يرسل عملات لشخص</string>
+    <string name="c_roubar">يحاول سرقة عملات من شخص: !steal \@الشخص. ينجح 40% من المرات؛ وإن فشل تدفع غرامة. انتظار 30 دقيقة.</string>
+    <string name="m_roubar">يحاول سرقة عملات</string>
 </resources>

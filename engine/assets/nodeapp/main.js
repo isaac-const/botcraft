@@ -157,6 +157,7 @@ const lerCfg = () => { try { const m = fs.statSync(f('cfg.json')).mtimeMs; if (m
         const jid = msg.key.remoteJid; if (!jid || jid === 'status@broadcast' || jid.endsWith('@newsletter')) continue;
         const grupo = B.isJidGroup(jid), eu = msg.key.fromMe;
         const bruto = (m.conversation || m.extendedTextMessage?.text || m.imageMessage?.caption || m.videoMessage?.caption || '').trim();
+        if (grupo && db.d.ativos?.[jid]) C.contar(jid, eu ? sock.user?.id : msg.key.participant, eu ? '' : msg.pushName, m); // atividade do grupo
         if (grupo && !eu && db.d.ativos?.[jid] && msg.key.participant && await C.moderar(msg, jid, bruto, bruto.startsWith(cfg.prefixo))) continue; // anti-link e palavras bloqueadas
         if (!bruto.startsWith(cfg.prefixo)) continue;
         // Em grupo o bot só responde onde o dono ligou com !ativar (só o dono liga e desliga).

@@ -19,18 +19,20 @@ object Catalogo {
     val pacotes = listOf(
         Pacote("fig", listOf(c("s", listOf("s", "fig")), c("fs", listOf("fs")), c("cs", listOf("cs")), c("sa", listOf("sa")), c("fsa", listOf("fsa")), c("csa", listOf("csa")), c("midia", listOf("midia")))),
         Pacote("midia", listOf(c("dl", listOf("dl", "baixar")), c("t", listOf("t", "transcrever")), c("traduzir", listOf("traduzir", "tr")))),
-        Pacote("grupo", listOf(c("menu", listOf("menu", "ajuda")), c("lembretes", listOf("lembrar")))),
+        Pacote("grupo", listOf(c("menu", listOf("menu", "ajuda")), c("lembretes", listOf("lembrar")), c("topativos", listOf("topativos", "atividade")), c("regras", listOf("regras")))),
         Pacote("mod", listOf(c("todos", listOf("todos", "marcar"), admin = true), c("boasvindas", listOf("boasvindas"), admin = true), c("despedida", listOf("despedida"), admin = true),
-            c("antilink", listOf("antilink"), admin = true), c("bloquear", listOf("bloquear"), admin = true), c("desbloquear", listOf("desbloquear", "liberar"), admin = true))),
+            c("antilink", listOf("antilink"), admin = true), c("bloquear", listOf("bloquear"), admin = true), c("desbloquear", listOf("desbloquear", "liberar"), admin = true),
+            c("banir", listOf("banir", "ban", "remover"), admin = true), c("promover", listOf("promover"), admin = true), c("rebaixar", listOf("rebaixar"), admin = true),
+            c("advertir", listOf("advertir", "adv"), admin = true), c("perdoar", listOf("perdoar"), admin = true), c("fantasmas", listOf("fantasmas"), admin = true))),
         Pacote("diver", listOf(c("sorteio", listOf("sorteio")), c("ship", listOf("ship")), c("roleta", listOf("roleta")), c("aleatorio", listOf("aleatorio")), c("dado", listOf("dado")), c("moeda", listOf("moeda")))),
-        Pacote("jogos", listOf(c("saldo", listOf("saldo")), c("diaria", listOf("diaria")), c("ranking", listOf("ranking")), c("apostas", listOf("apostar")), c("blackjack", listOf("blackjack", "bj", "pedir", "parar", "dobrar")), c("termo", listOf("termo")))),
+        Pacote("jogos", listOf(c("saldo", listOf("saldo")), c("diaria", listOf("diaria")), c("ranking", listOf("ranking")), c("apostas", listOf("apostar")), c("blackjack", listOf("blackjack", "bj", "pedir", "parar", "dobrar")), c("velha", listOf("velha")), c("transferir", listOf("transferir", "pix")), c("roubar", listOf("roubar")), c("termo", listOf("termo")))),
     )
     /** Chamadas (apelidos) usadas por mais de um comando: o bot só atende uma, então a pessoa precisa corrigir. Devolve chamada -> comandos. */
     fun conflitos(pacotes: List<Pacote>): Map<String, List<String>> =
         pacotes.flatMap { it.cmds }.flatMap { c -> c.aliases.map { it.lowercase() to c.k } }.groupBy({ it.first }, { it.second }).mapValues { it.value.distinct() }.filter { it.value.size > 1 }
     fun padrao(k: String): List<String>? = pacotes.flatMap { it.cmds }.firstOrNull { it.k == k }?.aliases
     /** Comandos que o motor já executa de verdade. Os demais só aparecem na lista. */
-    val implementados = setOf("s", "fs", "cs", "sa", "fsa", "csa", "midia", "dl", "t", "traduzir", "menu", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "aleatorio", "todos", "boasvindas", "despedida", "antilink", "bloquear", "desbloquear", "saldo", "diaria", "ranking", "apostas", "blackjack", "termo")
+    val implementados = setOf("s", "fs", "cs", "sa", "fsa", "csa", "midia", "dl", "t", "traduzir", "menu", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "aleatorio", "todos", "boasvindas", "despedida", "antilink", "bloquear", "desbloquear", "saldo", "diaria", "ranking", "apostas", "blackjack", "termo", "banir", "promover", "rebaixar", "advertir", "perdoar", "fantasmas", "topativos", "regras", "velha", "transferir", "roubar")
 }
 
 /** Grupo do WhatsApp do usuário. O bot só responde nos grupos com ativo = true. */

@@ -27,8 +27,11 @@ function conteudo(proto, sticker, audio) {
 async function enviarFigurinhaComAudio(B, sock, jid, webp, ogg, segundos) {
   remendar(B.proto);
   const up = { upload: sock.waUploadToServer };
-  const fig = await B.prepareWAMessageMedia({ sticker: Buffer.from(webp) }, up);
-  const aud = await B.prepareWAMessageMedia({ audio: Buffer.from(ogg), mimetype: 'audio/ogg; codecs=opus', seconds: segundos }, up);
+  // os dois envios para o servidor andam juntos (antes um esperava o outro terminar)
+  const [fig, aud] = await Promise.all([
+    B.prepareWAMessageMedia({ sticker: Buffer.from(webp) }, up),
+    B.prepareWAMessageMedia({ audio: Buffer.from(ogg), mimetype: 'audio/ogg; codecs=opus', seconds: segundos }, up),
+  ]);
   const sticker = fig.stickerMessage, audio = aud.audioMessage;
   if (!sticker || !audio) throw new Error('upload de mídia não retornou sticker/áudio');
   audio.ptt = null; audio.waveform = null; sticker.isAnimated = true; // o original capturado não marca ptt nem waveform

@@ -7,6 +7,7 @@ import kotlin.math.max
 /** Converte as imagens que o Node deixa em work/in para WebP 512x512 em work/out. */
 class Figurinhas(private val dir: File) : Thread("figurinhas") {
     @Volatile var parar = false
+    private val videos = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "video").apply { isDaemon = true } }
     override fun run() {
         File(dir, "in").mkdirs(); File(dir, "out").mkdirs()
         while (!parar) {
@@ -18,12 +19,16 @@ class Figurinhas(private val dir: File) : Thread("figurinhas") {
                 }
                 if (f.extension == "mux") { val mov = File(dir, "tmp/" + f.name); File(dir, "tmp").mkdirs(); f.renameTo(mov); Thread({ Juntar.processar(dir, mov) }, "juntar").start(); return@forEach }
                 if (f.extension == "rol") { Roleta(dir).processar(f); f.delete(); return@forEach }
-                if (f.extension in setOf("sa", "fsa", "csa")) { VideoFigurinha(dir).processar(f); f.delete(); return@forEach }
+                if (f.extension in setOf("sa", "fsa", "csa")) { // vídeo demora: fila própria, para não travar as figurinhas de imagem
+                    val mov = File(dir, "tmp/" + f.name); File(dir, "tmp").mkdirs(); f.renameTo(mov)
+                    videos.execute { try { VideoFigurinha(dir).processar(mov) } finally { mov.delete() } }; return@forEach
+                }
                 try { converter(f) } catch (_: Throwable) {}
                 f.delete()
             }
-            sleep(200)
+            sleep(100)
         }
+        videos.shutdownNow()
     }
     private fun converter(f: File) {
         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }

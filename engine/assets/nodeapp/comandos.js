@@ -43,6 +43,7 @@ module.exports = (env) => {
   }
   async function enviar(jid, conteudo, opc) { const r = await sock().sendMessage(jid, conteudo, opc); if (r?.key?.id) enviado(r.key.id); return r; }
   const fim = async (v, c, texto, mencoes) => { await resp(c, texto, mencoes); return v; };
+  const reagir = (c, t) => sock().sendMessage(c.jid, { react: { text: t, key: c.msg.key } }).catch(() => {});
   const resp = (c, texto, mencoes = []) => enviar(c.jid, { text: texto, mentions: mencoes }, { quoted: c.msg });
 
   // ---- mídia: baixa e (para figurinha/foto) manda o Kotlin converter ----
@@ -58,8 +59,8 @@ module.exports = (env) => {
     const id = Date.now() + '-' + Math.random().toString(36).slice(2, 6), ent = path.join(work, 'in');
     fs.writeFileSync(path.join(ent, id + '.part'), buf); fs.renameSync(path.join(ent, id + '.part'), path.join(ent, id + '.' + modo));
     const ext = modo === 'midia' ? 'png' : 'webp', o = path.join(work, 'out', id + '.' + ext);
-    for (let i = 0; i < 60; i++) {
-      await sleep(250);
+    for (let i = 0; i < 150; i++) {
+      await sleep(100);
       if (fs.existsSync(o)) { const w = fs.readFileSync(o); fs.unlinkSync(o); return ext === 'webp' ? comPacote(w) : w; }
     }
     return null;
@@ -81,11 +82,11 @@ module.exports = (env) => {
     fs.writeFileSync(path.join(ent, id + '.part'), await baixar(alvo)); fs.renameSync(path.join(ent, id + '.part'), path.join(ent, id + '.' + c.cmd.k));
     const arq = (e) => path.join(sai, id + '.' + e);
     let r = null;
-    for (let i = 0; i < 960 && !r; i++) { await sleep(500); if (fs.existsSync(arq('fim'))) r = JSON.parse(fs.readFileSync(arq('fim'), 'utf8')); }
+    for (let i = 0; i < 2400 && !r; i++) { await sleep(200); if (fs.existsSync(arq('fim'))) r = JSON.parse(fs.readFileSync(arq('fim'), 'utf8')); }
     const limpar = () => { for (const e of ['fim', 'webp', 'ogg']) try { fs.unlinkSync(arq(e)); } catch {} };
     if (!r || !r.ok) { log('figurinha com áudio: ' + (r ? r.erro : 'demorou demais')); limpar(); return fim(false, c, T('vidFalhou') + ' (' + (r ? r.erro : 'timeout') + ')'); }
     const webp = comPacote(fs.readFileSync(arq('webp'))), ogg = r.audio ? fs.readFileSync(arq('ogg')) : null; limpar();
-    log(`figurinha animada: webp ${webp.length} B, áudio ${ogg ? ogg.length + ' B' : 'nenhum (vídeo sem som)'}`);
+    log(`figurinha animada em ${r.ms || '?'} ms (quadros ${r.msq || '?'} ms): webp ${webp.length} B, áudio ${ogg ? ogg.length + ' B' : 'nenhum (vídeo sem som)'}`);
     try {
       if (ogg) { const id = await enviarFigurinhaComAudio(B, sock(), c.jid, webp, ogg, r.s); log('figurinha com áudio enviada ' + id); }
       else await enviar(c.jid, { sticker: webp }, { quoted: c.msg }); // vídeo sem som: vai só a figurinha animada
@@ -110,8 +111,6 @@ module.exports = (env) => {
       const m = c.msg.message, q = (m.extendedTextMessage?.contextInfo || m.imageMessage?.contextInfo || m.videoMessage?.contextInfo)?.quotedMessage;
       const url = achaLink(c.args) || achaLink(q?.conversation || q?.extendedTextMessage?.text || q?.imageMessage?.caption || q?.videoMessage?.caption);
       if (!url) return fim(false, c, T('dlUso', { c: U(c) }));
-      const reagir = (t) => sock().sendMessage(c.jid, { react: { text: t, key: c.msg.key } }).catch(() => {});
-      await reagir('⏳');
       try {
         const r = await baixarLink(url, log, async (video, audio) => { // Reddit: o celular junta vídeo e áudio
           const id = Date.now() + '-' + Math.random().toString(36).slice(2, 6), tmp = path.join(work, 'tmp'), sai = path.join(work, 'out');
@@ -131,9 +130,8 @@ module.exports = (env) => {
         const grande = r.buffer.length > 15 * 1024 * 1024; // o WhatsApp recusa vídeo comum acima de uns 16 MB: vai como documento
         if (grande) await enviar(c.jid, { document: r.buffer, mimetype: 'video/mp4', fileName: r.nome, caption: r.titulo.slice(0, 200) }, { quoted: c.msg });
         else await enviar(c.jid, { video: r.buffer, mimetype: 'video/mp4', caption: r.titulo.slice(0, 200) }, { quoted: c.msg });
-        await reagir('✅'); return true;
+        return true;
       } catch (e) {
-        await reagir('❌');
         if (e instanceof Aviso) return fim(false, c, T(e.message));
         log('dl falhou: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e));
         return fim(false, c, T('dlFalhou'));
@@ -143,8 +141,6 @@ module.exports = (env) => {
     async t(c) {
       const alvo = achar(c, 'audioMessage') || achar(c, 'videoMessage');
       if (!alvo) return fim(false, c, T('tUso', { c: U(c) }));
-      const reagir = (t) => sock().sendMessage(c.jid, { react: { text: t, key: c.msg.key } }).catch(() => {});
-      await reagir('⏳');
       const id = Date.now() + '-' + Math.random().toString(36).slice(2, 6), ent = path.join(work, 'in'), sai = path.join(work, 'out');
       try {
         fs.writeFileSync(path.join(ent, id + '.part'), await baixar(alvo)); fs.renameSync(path.join(ent, id + '.part'), path.join(ent, id + '.t'));
@@ -155,10 +151,9 @@ module.exports = (env) => {
           else if (fs.existsSync(path.join(sai, id + '.err'))) erro = fs.readFileSync(path.join(sai, id + '.err'), 'utf8');
         }
         for (const e of ['txt', 'err']) try { fs.unlinkSync(path.join(sai, id + '.' + e)); } catch {}
-        if (erro || texto === null) { log('transcrição: ' + (erro || 'demorou demais')); await reagir('❌'); return fim(false, c, erro === 'sem áudio' ? T('tSemAudio') : T('tFalhou')); }
-        await reagir(texto ? '✅' : '❌');
+        if (erro || texto === null) { log('transcrição: ' + (erro || 'demorou demais')); return fim(false, c, erro === 'sem áudio' ? T('tSemAudio') : T('tFalhou')); }
         return fim(!!texto, c, texto ? T('tTitulo', { texto }) : T('tVazio'));
-      } catch (e) { log('transcrição falhou: ' + (e && e.message)); await reagir('❌'); return fim(false, c, T('tFalhou2')); }
+      } catch (e) { log('transcrição falhou: ' + (e && e.message)); return fim(false, c, T('tFalhou2')); }
     },
     async traduzir(c) {
       let alvo = lg(), resto = c.args;
@@ -173,6 +168,14 @@ module.exports = (env) => {
         try { const [t, de] = await f(); await resp(c, `🌐 ${de || '?'} → ${alvo}\n${t}`); return true; } catch (e) { log('tradução: ' + e.message); }
       }
       await resp(c, T('trFalhou')); return false;
+    },
+    // !ping: mede quanto o WhatsApp leva para entregar a resposta e diz há quanto tempo o bot está no ar.
+    async ping(c) {
+      const t0 = Date.now(), r = await resp(c, '🏓 Pong!'), ms = Date.now() - t0, up = Math.floor(process.uptime());
+      const dur = up < 60 ? up + ' s' : up < 3600 ? Math.floor(up / 60) + ' min' : up < 86400 ? Math.floor(up / 3600) + ' h ' + Math.floor(up % 3600 / 60) + ' min' : Math.floor(up / 86400) + ' d ' + Math.floor(up % 86400 / 3600) + ' h';
+      const texto = T('pong', { ms, t: dur });
+      try { await sock().sendMessage(c.jid, { text: texto, edit: r.key }); } catch { await resp(c, texto); }
+      return true;
     },
     async menu(c) { await resp(c, cfg().menu || T('menuVazio')); return true; },
     async lembretes(c) {
@@ -347,6 +350,15 @@ module.exports = (env) => {
       if (vencidos.length) { db.d.lemb = db.d.lemb.filter((x) => x.quando > agora); db.salvar(); }
       for (const l of vencidos) { try { await enviar(l.jid, { text: I.T(cfg().idioma || 'pt', 'lembAviso', { quem: arroba(l.quem), texto: l.texto }), mentions: [l.quem] }); } catch (e) { log('lembrete falhou: ' + e.message); } }
     }
+  }
+
+  // Reação na mensagem de quem pediu: ⏳ assim que o bot começa, ✅ quando deu certo, ❌ quando não deu. Só nos comandos que demoram.
+  for (const k of ['s', 'fs', 'cs', 'sa', 'fsa', 'csa', 'midia', 'dl', 't', 'roleta']) {
+    const f = H[k];
+    H[k] = async (c) => {
+      const inicio = reagir(c, '⏳'); let ok = false;
+      try { ok = await f(c); return ok; } finally { await inicio; reagir(c, ok ? '✅' : '❌'); }
+    };
   }
 
   const mod = require('./moderacao.js')({ db, cfg, sock, log, enviar, meta, ehAdmin, idDe, arroba, resp, fim, T, U, norm, alvo, souEu, esquecer });

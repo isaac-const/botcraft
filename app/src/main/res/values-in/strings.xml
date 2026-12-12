@@ -444,4 +444,7 @@
     <string name="an_velha">tictactoe</string>
     <string name="an_transferir">transfer</string>
     <string name="an_roubar">curi</string>
+    <string name="c_ping">Memeriksa apakah bot merespons: !ping menampilkan waktu respons.</string>
+    <string name="m_ping">Menampilkan waktu respons bot</string>
+    <string name="an_ping">ping</string>
 </resources>

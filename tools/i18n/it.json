@@ -591,5 +591,9 @@
  "an.topativos": "topattivi",
  "an.velha": "tris",
  "an.transferir": "trasferisci",
- "an.roubar": "ruba"
+ "an.roubar": "ruba",
+ "c.ping": "Controlla se il bot risponde: !ping mostra il tempo di risposta.",
+ "m.ping": "Mostra il tempo di risposta del bot",
+ "bot.pong": "🏓 Pong! {ms} ms · attivo da {t}",
+ "an.ping": "ping"
 }

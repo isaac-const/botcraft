@@ -591,5 +591,9 @@
  "an.topativos": "topactifs",
  "an.velha": "morpion",
  "an.transferir": "transferer",
- "an.roubar": "voler"
+ "an.roubar": "voler",
+ "c.ping": "Vérifie que le bot répond : !ping affiche le temps de réponse.",
+ "m.ping": "Affiche le temps de réponse du bot",
+ "bot.pong": "🏓 Pong ! {ms} ms · actif depuis {t}",
+ "an.ping": "ping"
 }

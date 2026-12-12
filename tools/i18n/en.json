@@ -591,5 +591,9 @@
  "an.topativos": "topactive,leaderboard",
  "an.velha": "tictactoe,ttt",
  "an.transferir": "transfer,send",
- "an.roubar": "steal"
+ "an.roubar": "steal",
+ "c.ping": "Checks that the bot is responding: !ping shows the response time.",
+ "m.ping": "Shows the bot's response time",
+ "bot.pong": "🏓 Pong! {ms} ms · online for {t}",
+ "an.ping": "ping"
 }

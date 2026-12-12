@@ -444,4 +444,7 @@
     <string name="an_velha">morpion</string>
     <string name="an_transferir">transferer</string>
     <string name="an_roubar">voler</string>
+    <string name="c_ping">Vérifie que le bot répond : !ping affiche le temps de réponse.</string>
+    <string name="m_ping">Affiche le temps de réponse du bot</string>
+    <string name="an_ping">ping</string>
 </resources>

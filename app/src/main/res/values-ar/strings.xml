@@ -410,4 +410,6 @@
     <string name="m_transferir">يرسل عملات لشخص</string>
     <string name="c_roubar">يحاول سرقة عملات من شخص: !steal \@الشخص. ينجح 40% من المرات؛ وإن فشل تدفع غرامة. انتظار 30 دقيقة.</string>
     <string name="m_roubar">يحاول سرقة عملات</string>
+    <string name="c_ping">يتحقق من أن البوت يستجيب: !ping يعرض زمن الاستجابة.</string>
+    <string name="m_ping">يعرض زمن استجابة البوت</string>
 </resources>

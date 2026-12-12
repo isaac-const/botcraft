@@ -410,4 +410,6 @@
     <string name="m_transferir">Отправляет монеты</string>
     <string name="c_roubar">Пытается украсть монеты: !steal \@человек. Удаётся в 40% случаев; при провале платите штраф. Пауза 30 минут.</string>
     <string name="m_roubar">Пытается украсть монеты</string>
+    <string name="c_ping">Проверяет, отвечает ли бот: !ping показывает время ответа.</string>
+    <string name="m_ping">Показывает время ответа бота</string>
 </resources>

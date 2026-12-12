@@ -444,4 +444,7 @@
     <string name="an_velha">tictactoe</string>
     <string name="an_transferir">senden</string>
     <string name="an_roubar">stehlen</string>
+    <string name="c_ping">Prüft, ob der Bot antwortet: !ping zeigt die Antwortzeit.</string>
+    <string name="m_ping">Zeigt die Antwortzeit des Bots</string>
+    <string name="an_ping">ping</string>
 </resources>

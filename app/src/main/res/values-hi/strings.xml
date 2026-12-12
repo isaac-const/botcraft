@@ -410,4 +410,6 @@
     <string name="m_transferir">किसी को सिक्के भेजता है</string>
     <string name="c_roubar">किसी के सिक्के चुराने की कोशिश: !steal \@व्यक्ति। 40% बार सफल; असफल हुए तो जुर्माना। 30 मिनट का इंतज़ार।</string>
     <string name="m_roubar">सिक्के चुराने की कोशिश</string>
+    <string name="c_ping">जाँचता है कि बॉट जवाब दे रहा है: !ping जवाब का समय दिखाता है।</string>
+    <string name="m_ping">बॉट के जवाब का समय दिखाता है</string>
 </resources>

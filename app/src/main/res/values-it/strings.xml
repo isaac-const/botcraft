@@ -444,4 +444,7 @@
     <string name="an_velha">tris</string>
     <string name="an_transferir">trasferisci</string>
     <string name="an_roubar">ruba</string>
+    <string name="c_ping">Controlla se il bot risponde: !ping mostra il tempo di risposta.</string>
+    <string name="m_ping">Mostra il tempo di risposta del bot</string>
+    <string name="an_ping">ping</string>
 </resources>

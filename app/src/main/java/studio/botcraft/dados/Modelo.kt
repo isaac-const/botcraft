@@ -19,7 +19,7 @@ object Catalogo {
     val pacotes = listOf(
         Pacote("fig", listOf(c("s", listOf("s", "fig")), c("fs", listOf("fs")), c("cs", listOf("cs")), c("sa", listOf("sa")), c("fsa", listOf("fsa")), c("csa", listOf("csa")), c("midia", listOf("midia")))),
         Pacote("midia", listOf(c("dl", listOf("dl", "baixar")), c("t", listOf("t", "transcrever")), c("traduzir", listOf("traduzir", "tr")))),
-        Pacote("grupo", listOf(c("menu", listOf("menu", "ajuda")), c("lembretes", listOf("lembrar")), c("topativos", listOf("topativos", "atividade")), c("regras", listOf("regras")))),
+        Pacote("grupo", listOf(c("menu", listOf("menu", "ajuda")), c("ping", listOf("ping")), c("lembretes", listOf("lembrar")), c("topativos", listOf("topativos", "atividade")), c("regras", listOf("regras")))),
         Pacote("mod", listOf(c("todos", listOf("todos", "marcar"), admin = true), c("boasvindas", listOf("boasvindas"), admin = true), c("despedida", listOf("despedida"), admin = true),
             c("antilink", listOf("antilink"), admin = true), c("bloquear", listOf("bloquear"), admin = true), c("desbloquear", listOf("desbloquear", "liberar"), admin = true),
             c("banir", listOf("banir", "ban", "remover"), admin = true), c("promover", listOf("promover"), admin = true), c("rebaixar", listOf("rebaixar"), admin = true),
@@ -32,7 +32,7 @@ object Catalogo {
         pacotes.flatMap { it.cmds }.flatMap { c -> c.aliases.map { it.lowercase() to c.k } }.groupBy({ it.first }, { it.second }).mapValues { it.value.distinct() }.filter { it.value.size > 1 }
     fun padrao(k: String): List<String>? = pacotes.flatMap { it.cmds }.firstOrNull { it.k == k }?.aliases
     /** Comandos que o motor já executa de verdade. Os demais só aparecem na lista. */
-    val implementados = setOf("s", "fs", "cs", "sa", "fsa", "csa", "midia", "dl", "t", "traduzir", "menu", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "aleatorio", "todos", "boasvindas", "despedida", "antilink", "bloquear", "desbloquear", "saldo", "diaria", "ranking", "apostas", "blackjack", "termo", "banir", "promover", "rebaixar", "advertir", "perdoar", "fantasmas", "topativos", "regras", "velha", "transferir", "roubar")
+    val implementados = setOf("s", "fs", "cs", "sa", "fsa", "csa", "midia", "dl", "t", "traduzir", "menu", "ping", "lembretes", "sorteio", "ship", "roleta", "dado", "moeda", "aleatorio", "todos", "boasvindas", "despedida", "antilink", "bloquear", "desbloquear", "saldo", "diaria", "ranking", "apostas", "blackjack", "termo", "banir", "promover", "rebaixar", "advertir", "perdoar", "fantasmas", "topativos", "regras", "velha", "transferir", "roubar")
 }
 
 /** Grupo do WhatsApp do usuário. O bot só responde nos grupos com ativo = true. */

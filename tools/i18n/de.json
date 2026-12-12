@@ -591,5 +591,9 @@
  "an.topativos": "topaktiv",
  "an.velha": "tictactoe",
  "an.transferir": "senden",
- "an.roubar": "stehlen"
+ "an.roubar": "stehlen",
+ "c.ping": "Prüft, ob der Bot antwortet: !ping zeigt die Antwortzeit.",
+ "m.ping": "Zeigt die Antwortzeit des Bots",
+ "bot.pong": "🏓 Pong! {ms} ms · online seit {t}",
+ "an.ping": "ping"
 }

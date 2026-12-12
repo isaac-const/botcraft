@@ -591,5 +591,9 @@
  "an.topativos": "topactivos",
  "an.velha": "gato,tresenraya",
  "an.transferir": "transferir",
- "an.roubar": "robar"
+ "an.roubar": "robar",
+ "c.ping": "Comprueba si el bot responde: !ping muestra el tiempo de respuesta.",
+ "m.ping": "Muestra el tiempo de respuesta del bot",
+ "bot.pong": "🏓 ¡Pong! {ms} ms · activo hace {t}",
+ "an.ping": "ping"
 }

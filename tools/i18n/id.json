@@ -591,5 +591,9 @@
  "an.topativos": "topaktif",
  "an.velha": "tictactoe",
  "an.transferir": "transfer",
- "an.roubar": "curi"
+ "an.roubar": "curi",
+ "c.ping": "Memeriksa apakah bot merespons: !ping menampilkan waktu respons.",
+ "m.ping": "Menampilkan waktu respons bot",
+ "bot.pong": "🏓 Pong! {ms} ms · aktif selama {t}",
+ "an.ping": "ping"
 }

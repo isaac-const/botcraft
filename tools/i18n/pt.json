@@ -591,5 +591,9 @@
  "an.topativos": "topativos,atividade",
  "an.velha": "velha",
  "an.transferir": "transferir,pix",
- "an.roubar": "roubar"
+ "an.roubar": "roubar",
+ "c.ping": "Testa se o bot está respondendo: !ping mostra o tempo de resposta.",
+ "m.ping": "Mostra o tempo de resposta do bot",
+ "bot.pong": "🏓 Pong! {ms} ms · no ar há {t}",
+ "an.ping": "ping"
 }

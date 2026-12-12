@@ -33,6 +33,8 @@
 ## Commands
 The default command names are in Portuguese. Every command also answers to its name in all supported languages at the same time (for example `!sorteio` and `!raffle`). You can turn each command on or off, rename its aliases and change the prefix (`!`, `.` or `/`). If two commands end up with the same name, the Commands screen flags it so you can fix it.
 
+Slow commands (stickers, `!midia`, `!dl`, `!t`, `!roleta`) react to your message: ⏳ while working, ✅ when done, ❌ if it failed.
+
 | Area | Commands | What they do |
 | --- | --- | --- |
 | Stickers | `!s` `!fs` `!cs` | Image to sticker: keep the proportion, stretch to 1:1, crop to 1:1 |
@@ -41,6 +43,7 @@ The default command names are in Portuguese. Every command also answers to its n
 | Media | `!dl <link>` | Downloads a video from YouTube, TikTok, X, Reddit or Instagram |
 | | `!t` | Transcribes a voice message to text, on the phone, with Whisper |
 | Group | `!menu` | Shows the command menu (your own opening message and sections) |
+| | `!ping` | Shows how fast the bot answers and how long it has been running |
 | | `!lembretes` `!traduzir` | Reminders and translation of a quoted message |
 | | `!regras` | Shows the group rules (admins set them with `!regras <text>`) |
 | | `!topativos` | Ranking of who talks the most, with levels (counts from when the bot was turned on) |

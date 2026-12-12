@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.19.0] - 2026-12-12
+### Adicionado
+- `!ping`: mostra em quantos milissegundos o bot respondeu e há quanto tempo está no ar.
+- Reação de andamento: nas figurinhas (`!s`, `!fs`, `!cs`, `!sa`, `!fsa`, `!csa`), `!midia`, `!dl`, `!t` e `!roleta` o bot reage à sua mensagem com ⏳ ao começar, ✅ quando termina e ❌ se não deu certo.
+### Alterado
+- Figurinha de vídeo (`!sa`, `!fsa`, `!csa`) bem mais rápida: o vídeo agora é lido em sequência por um decodificador só (antes cada quadro abria um decodificador novo), o áudio é preparado ao mesmo tempo que os quadros e os dois arquivos sobem juntos para o WhatsApp. Num vídeo de 8 s com som, o tempo no emulador caiu de 16 s para 6 s.
+- Vídeos e imagens têm filas separadas: uma figurinha de vídeo demorada não segura mais o `!s` de quem pediu depois.
+- `!dl` baixa o vídeo do YouTube em 4 partes ao mesmo tempo, e o Reddit baixa vídeo e áudio juntos.
+- O bot confere o resultado da figurinha a cada 0,1 s (antes 0,25 s), então responde um pouco antes.
+
 ## [0.18.0] - 2026-12-11
 ### Adicionado
 - Administração de grupo: `!banir`, `!promover` e `!rebaixar` (marque a pessoa ou responda a mensagem dela), `!advertir` (na terceira advertência a pessoa é removida) e `!perdoar`. O bot precisa ser admin do grupo.

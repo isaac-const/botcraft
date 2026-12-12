@@ -24,11 +24,15 @@ async function pegar(url, opc = {}, tentativas = 3) {
 async function baixarArquivo(url, tamanho) {
   if (tamanho && tamanho > LIMITE) throw new Aviso('dlGrande');
   if (!tamanho) { const r = await pegar(url); const b = Buffer.from(await r.arrayBuffer()); if (b.length > LIMITE) throw new Aviso('dlGrande'); return b; }
-  const partes = []; const PASSO = 4 * 1024 * 1024;
-  for (let i = 0; i < tamanho; i += PASSO) {
-    const r = await pegar(url, { headers: { Range: `bytes=${i}-${Math.min(tamanho - 1, i + PASSO - 1)}` } });
-    partes.push(Buffer.from(await r.arrayBuffer()));
-  }
+  const PASSO = 4 * 1024 * 1024, n = Math.ceil(tamanho / PASSO), partes = new Array(n); let prox = 0, falhou = false;
+  // 4 pedaços ao mesmo tempo: em vez de esperar um por vez, a banda do celular é usada inteira
+  await Promise.all(Array.from({ length: Math.min(4, n) }, async () => {
+    while (prox < n && !falhou) {
+      const i = prox++, ini = i * PASSO;
+      try { const r = await pegar(url, { headers: { Range: `bytes=${ini}-${Math.min(tamanho - 1, ini + PASSO - 1)}` } }); partes[i] = Buffer.from(await r.arrayBuffer()); }
+      catch (e) { falhou = true; throw e; }
+    }
+  }));
   return Buffer.concat(partes);
 }
 
@@ -120,13 +124,15 @@ async function reddit(url, log, muxar) {
     throw new Aviso('dlRdSem');
   }
   const base = rv.fallback_url.split('?')[0].replace(/\/[^/]+$/, '');
-  const video = await baixarArquivo(rv.fallback_url.split('?')[0], 0);
-  let audio = null;
-  if (rv.has_audio !== false) {
+  // vídeo e áudio vêm em arquivos separados: baixa os dois ao mesmo tempo
+  const baixaAudio = async () => {
+    if (rv.has_audio === false) return null;
     for (const nome of ['CMAF_AUDIO_128.mp4', 'CMAF_AUDIO_64.mp4', 'DASH_AUDIO_128.mp4', 'DASH_audio.mp4']) {
-      try { audio = await baixarArquivo(`${base}/${nome}`, 0); break; } catch {}
+      try { return await baixarArquivo(`${base}/${nome}`, 0); } catch {}
     }
-  }
+    return null;
+  };
+  const [video, audio] = await Promise.all([baixarArquivo(rv.fallback_url.split('?')[0], 0), baixaAudio()]);
   log(`dl reddit ${id}: vídeo ${video.length} B, áudio ${audio ? audio.length + ' B' : 'nenhum'}`);
   if (!audio) return { buffer: video, titulo, nome: `reddit-${id}.mp4` };
   let junto = null;
